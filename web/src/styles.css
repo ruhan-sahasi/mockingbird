@@ -724,6 +724,12 @@ li {
   text-indent: -0.41em;
 }
 
+/* The highlight reaches a little past the first letter, back into the quote mark. A positioned
+   mark paints after the highlight, so the highlight never covers it. */
+.quote-open {
+  position: relative;
+}
+
 /* In one column the names no longer hang, so a line marks where each part of the answer starts. */
 @media (width < 49.5em) {
   .item + .item {

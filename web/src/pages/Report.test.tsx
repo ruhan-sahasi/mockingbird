@@ -57,6 +57,20 @@ describe('ReportView', () => {
     expect(text).not.toContain('Not enough evidence')
   })
 
+  it('highlights each quote, its quotation marks outside the highlight', () => {
+    expect(render(graded(SCORED)).html).toContain(
+      '<li class="quote"><span class="quote-open">“</span><mark>I wrote the cutover plan ' +
+        'myself</mark>”</li>',
+    )
+  })
+
+  it('draws the score as marks that repeat the words, hidden from screen readers', () => {
+    const { html } = render(graded(SCORED))
+    const meter = /<span class="meter" aria-hidden="true">(.*?)<\/span><\/p>/.exec(html)?.[1]
+    const steps = [...(meter ?? '').matchAll(/data-filled="(true|false)"/g)].map((m) => m[1])
+    expect(steps).toEqual(['true', 'true', 'true', 'false'])
+  })
+
   it('never shows a quote that failed the check against the transcript', () => {
     const { text } = render(graded(SCORED, NO_EVIDENCE))
     expect(text).not.toContain('I fixed the whole company')
