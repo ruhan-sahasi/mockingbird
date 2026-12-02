@@ -125,6 +125,14 @@ describe('ReportView', () => {
     expect(text).toBe('Your report')
   })
 
+  it('has an h1 for focus to land on after a page change, whatever it shows', () => {
+    for (const result of [null, { status: 'grading' } as const, graded(SCORED)]) {
+      expect(render(result).html).toContain(
+        '<h1 class="report-title wide" tabindex="-1">Your report</h1>',
+      )
+    }
+  })
+
   it('says it is grading while the report is on its way', () => {
     const { text } = render({ status: 'grading' })
     expect(text).toContain('Grading your answers.')

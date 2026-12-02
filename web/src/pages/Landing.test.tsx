@@ -39,11 +39,35 @@ describe('Landing', () => {
     expect(html).not.toContain('<button')
   })
 
+  it('tells a phone to use a laptop before the example, so it is the first thing read', () => {
+    const html = render({ phone: true })
+    expect(html.indexOf(PHONE)).toBeGreaterThan(-1)
+    expect(html.indexOf(PHONE)).toBeLessThan(html.indexOf('An example exchange'))
+  })
+
+  it('has the wordmark as its h1, for focus to land on after a page change', () => {
+    expect(render()).toContain('<h1 class="wordmark" tabindex="-1">Mockingbird</h1>')
+  })
+
   it.each([
     ['visitor_limit', "You've used today's demo. Come back tomorrow."],
     ['daily_budget', 'The demo is resting for today. Come back tomorrow.'],
   ] as const)('shows the %s message', (limit, message) => {
     expect(render({ limit })).toContain(message)
+  })
+
+  it('starts focus on the limit message and reads it out, for a visitor turned away', () => {
+    expect(render({ limit: 'daily_budget' })).toContain(
+      '<p class="notice" role="status" tabindex="-1" data-focus-start="true">',
+    )
+  })
+
+  it('says under Start that the browser will ask for the mic, and ties that to the button', () => {
+    const html = render()
+    expect(html).toMatch(/<button[^>]*aria-describedby="start-hint"[^>]*>Start the interview</)
+    expect(html).toContain(
+      '<p class="hint" id="start-hint">Your browser will ask to use your microphone.</p>',
+    )
   })
 
   it('captions the example exchange as an example, so it never reads as a live question', () => {

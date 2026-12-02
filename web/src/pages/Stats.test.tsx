@@ -120,6 +120,12 @@ describe('StatsView', () => {
     expect(render(null).text).toBe('Latency')
   })
 
+  it('has an h1 for focus to land on after a page change, whatever it shows', () => {
+    for (const html of [render(null).html, render(STATS).html, render(null, true).html]) {
+      expect(html).toContain('<h1 class="report-title wide" tabindex="-1">Latency</h1>')
+    }
+  })
+
   it('names each table with the heading beside it, in a box the page can scroll', () => {
     const { html } = render(STATS)
     // The heading's id, then the same id on the table right after it. The box around the table
