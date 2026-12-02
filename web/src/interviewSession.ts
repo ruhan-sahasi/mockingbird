@@ -12,6 +12,9 @@
 // marks a cut-in, and how far into the reply it came. Each number goes to the server as a timing text frame as soon as it is known,
 // if the socket is open then, and is dropped otherwise.
 //
+// The page hears both voices too: when the interviewer is heard, and when the VAD hears the
+// candidate, so the screen can show that the mic is working.
+//
 // The server's text frames and close codes are in server/tests/fixtures/wire_protocol.json, which
 // the tests on both sides read.
 
@@ -53,6 +56,11 @@ export type SessionDeps = {
 export type SessionEvents = {
   onPhase(phase: Phase): void
   onSpeaking(speaking: boolean): void
+  /**
+   * The mic's VAD heard the candidate start or stop speaking. `at` is on the `now()` clock and
+   * already backdated to when the change really happened, as turn timing backdates it.
+   */
+  onCandidateSpeaking(speaking: boolean, at: number): void
   onLimit(reason: LimitReason): void
   onEnded(interviewId: string): void
 }
@@ -112,7 +120,12 @@ export function runInterview(deps: SessionDeps, events: SessionEvents): Session 
 
   async function run() {
     try {
-      mic = await deps.startMic(onFrame, (e) => timer.vad(e))
+      mic = await deps.startMic(onFrame, (e) => {
+        timer.vad(e)
+        if (cancelled) return
+        const lateMs = (e.speaking ? e.loudMs : e.quietMs) ?? 0
+        events.onCandidateSpeaking(e.speaking, deps.now() - lateMs)
+      })
     } catch (error) {
       fail(micProblem(error))
       return

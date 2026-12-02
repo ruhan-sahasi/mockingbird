@@ -196,22 +196,25 @@ const STATES: Record<string, () => ReactNode> = {
   'landing-visitor-limit': () => <Landing phone={false} limit="visitor_limit" onStart={nothing} />,
   'landing-daily-budget': () => <Landing phone={false} limit="daily_budget" onStart={nothing} />,
   'interview-mic': () => (
-    <InterviewScreen phase={{ name: 'mic' }} speaking={false} now={0} onEnd={nothing} />
+    <InterviewScreen phase={{ name: 'mic' }} speaking={false} hearing={false} now={0} onEnd={nothing} />
   ),
   'interview-starting': () => (
-    <InterviewScreen phase={{ name: 'starting' }} speaking={false} now={0} onEnd={nothing} />
+    <InterviewScreen phase={{ name: 'starting' }} speaking={false} hearing={false} now={0} onEnd={nothing} />
   ),
   'interview-calling': () => (
-    <InterviewScreen phase={{ name: 'calling' }} speaking={false} now={0} onEnd={nothing} />
+    <InterviewScreen phase={{ name: 'calling' }} speaking={false} hearing={false} now={0} onEnd={nothing} />
   ),
   'interview-listening': () => (
-    <InterviewScreen phase={LIVE} speaking={false} now={NOW} onEnd={nothing} />
+    <InterviewScreen phase={LIVE} speaking={false} hearing={false} now={NOW} onEnd={nothing} />
+  ),
+  'interview-hearing': () => (
+    <InterviewScreen phase={LIVE} speaking={false} hearing now={NOW} onEnd={nothing} />
   ),
   'interview-speaking': () => (
-    <InterviewScreen phase={LIVE} speaking now={NOW} onEnd={nothing} />
+    <InterviewScreen phase={LIVE} speaking hearing={false} now={NOW} onEnd={nothing} />
   ),
   'interview-ending': () => (
-    <InterviewScreen phase={{ name: 'ending' }} speaking={false} now={0} onEnd={nothing} />
+    <InterviewScreen phase={{ name: 'ending' }} speaking={false} hearing={false} now={0} onEnd={nothing} />
   ),
   'interview-failed-with-report': () => (
     <InterviewScreen
@@ -222,6 +225,7 @@ const STATES: Record<string, () => ReactNode> = {
         reportId: 'sample',
       }}
       speaking={false}
+      hearing={false}
       now={0}
       onEnd={nothing}
     />
@@ -234,6 +238,7 @@ const STATES: Record<string, () => ReactNode> = {
           'Microphone access is blocked for this page. Allow it in your browser’s site settings, then start again. No interview was started, so your demo is still unused.',
       }}
       speaking={false}
+      hearing={false}
       now={0}
       onEnd={nothing}
     />
@@ -256,7 +261,7 @@ function subscribe(onChange: () => void): () => void {
   return () => window.removeEventListener('hashchange', onChange)
 }
 
-function Gallery() {
+export function Gallery() {
   const name = useSyncExternalStore(subscribe, () => window.location.hash.slice(1))
   const draw = STATES[name]
   if (draw) return draw()

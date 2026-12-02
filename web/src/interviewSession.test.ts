@@ -90,6 +90,7 @@ function setup(overrides: Partial<SessionDeps> = {}, started: StartResult = STAR
     calls: [] as string[],
     phases: [] as Phase[],
     speaking: [] as boolean[],
+    candidate: [] as [boolean, number][],
     limits: [] as LimitReason[],
     ended: [] as string[],
     timers: [] as { run: () => void; ms: number }[],
@@ -143,6 +144,7 @@ function setup(overrides: Partial<SessionDeps> = {}, started: StartResult = STAR
   const session = runInterview(deps, {
     onPhase: (phase) => void h.phases.push(phase),
     onSpeaking: (on) => void h.speaking.push(on),
+    onCandidateSpeaking: (on, at) => void h.candidate.push([on, at]),
     onLimit: (reason) => void h.limits.push(reason),
     onEnded: (id) => void h.ended.push(id),
   })
@@ -308,6 +310,21 @@ describe('the server', () => {
     h.onSpeaking!(true)
     h.onSpeaking!(false)
     expect(h.speaking).toEqual([true, false])
+  })
+
+  it('passes on when the mic hears the candidate, backdated to when it really changed', async () => {
+    const { h } = await live()
+    h.clock = 5000
+    h.onVad!({ speaking: true, loudMs: 60 })
+    h.clock = 9000
+    h.onVad!({ speaking: false, quietMs: 300 })
+    h.clock = 9500
+    h.onVad!({ speaking: true })
+    expect(h.candidate).toEqual([
+      [true, 4940],
+      [false, 8700],
+      [true, 9500],
+    ])
   })
 })
 
@@ -499,10 +516,12 @@ describe('leaving the page', () => {
     session.stop()
     h.socket!.text(WIRE.server_to_browser.ended)
     h.onSpeaking!(true)
+    h.onVad!({ speaking: true })
 
     assertAllReleased(h)
     expect(h.phases).toHaveLength(before)
     expect(h.ended).toEqual([])
     expect(h.speaking).toEqual([])
+    expect(h.candidate).toEqual([])
   })
 })

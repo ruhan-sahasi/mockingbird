@@ -20,6 +20,7 @@ type Props = {
 export default function Interview({ onLimit, onEnded }: Props) {
   const [phase, setPhase] = useState<Phase>({ name: 'mic' })
   const [speaking, setSpeaking] = useState(false)
+  const [hearing, setHearing] = useState(false)
   const [now, setNow] = useState(() => performance.now())
   const session = useRef<Session | null>(null)
 
@@ -41,6 +42,7 @@ export default function Interview({ onLimit, onEnded }: Props) {
       {
         onPhase: setPhase,
         onSpeaking: setSpeaking,
+        onCandidateSpeaking: (on) => setHearing(on),
         onLimit: (reason) => limitReached(reason),
         onEnded: (id) => callEnded(id),
       },
@@ -62,6 +64,7 @@ export default function Interview({ onLimit, onEnded }: Props) {
     <InterviewScreen
       phase={phase}
       speaking={speaking}
+      hearing={hearing}
       now={now}
       onEnd={() => session.current?.end()}
     />
@@ -72,13 +75,15 @@ type ScreenProps = {
   phase: Phase
   /** Whether the interviewer's voice is playing. */
   speaking: boolean
+  /** Whether the mic hears the candidate. */
+  hearing: boolean
   /** The page clock (performance.now()), for the countdown. */
   now: number
   onEnd(): void
 }
 
 /** What the interview page draws for a phase of the call. It runs nothing itself. */
-export function InterviewScreen({ phase, speaking, now, onEnd }: ScreenProps) {
+export function InterviewScreen({ phase, speaking, hearing, now, onEnd }: ScreenProps) {
   return (
     <main className="page interview">
       <Masthead as="text" />
@@ -101,7 +106,7 @@ export function InterviewScreen({ phase, speaking, now, onEnd }: ScreenProps) {
         <section className="call">
           {phase.name === 'live' ? (
             <>
-              <p className="presence" data-speaking={speaking}>
+              <p className="presence" data-speaking={speaking} data-hearing={hearing}>
                 <span className="presence-dot" aria-hidden="true" />
                 {speaking ? 'The interviewer is speaking' : 'Listening'}
               </p>
