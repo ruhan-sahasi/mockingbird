@@ -678,16 +678,17 @@ li {
   margin-left: 0.25em;
 }
 
+/* The steps are set like type: four upright marks as tall as the capitals of "of 4", standing on
+   its baseline a space after it, so they read as part of the line. */
 .meter {
   display: inline-flex;
-  gap: 2px;
-  margin-left: 0.7rem;
-  align-self: center;
+  gap: 0.15em;
+  margin-left: 0.45em;
 }
 
 .meter-step {
-  width: 0.75rem;
-  height: 0.3125rem;
+  width: 0.3em;
+  height: 0.7em;
   border-radius: 1px;
   background: var(--mid);
 }
