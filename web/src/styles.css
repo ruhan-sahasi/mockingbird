@@ -124,9 +124,12 @@ li {
 
 /* Page frame. On a wide screen a page is two columns: a narrow margin where labels hang, the way
    speaker names hang in a transcript, and a main column of readable width. The block is
-   centered, so the text sits right of center with its labels to its left. Under 44rem there is
-   one column, and each label sits above its content. Both columns keep their names there, so
-   nothing has to be placed again. */
+   centered, so the text sits right of center with its labels to its left. Narrower than 49.5em
+   there is one column, and each label sits above its content. Both columns keep their names
+   there, so nothing has to be placed again.
+
+   A media query measures in the browser's own text size, not the page's 18px, so 49.5em is
+   792px at the default size: where the margin, the gutter and a 30rem main column still fit. */
 
 .page {
   --margin: 9rem;
@@ -143,7 +146,7 @@ li {
   padding: 2rem 1.25rem 5rem;
 }
 
-@media (max-width: 44rem) {
+@media (width < 49.5em) {
   .page {
     grid-template-columns: [margin-start main-start] minmax(0, 1fr) [margin-end main-end];
   }
@@ -302,7 +305,7 @@ li {
 }
 
 /* In one column each speaker's name sits above their words, and the note follows the answer. */
-@media (max-width: 44rem) {
+@media (width < 49.5em) {
   .example > .label {
     margin-top: 1.5rem;
   }
@@ -340,7 +343,7 @@ li {
 
 /* On a short screen (a 1366 by 768 laptop, say) the gaps close up, so Start is still in view
    when the page opens. */
-@media (max-height: 780px) and (min-width: 44rem) {
+@media (height <= 780px) and (width >= 49.5em) {
   .landing {
     padding-top: 1.25rem;
   }
@@ -559,7 +562,7 @@ li {
 }
 
 /* In one column the lane names stay beside their lanes, at the start of each. */
-@media (max-width: 44rem) {
+@media (width < 49.5em) {
   .span.tape {
     grid-template-columns: [margin-start] auto [margin-end main-start] minmax(0, 1fr) [main-end];
     column-gap: 0.75rem;
@@ -722,7 +725,7 @@ li {
 }
 
 /* In one column the names no longer hang, so a line marks where each part of the answer starts. */
-@media (max-width: 44rem) {
+@media (width < 49.5em) {
   .item + .item {
     margin-top: 1.5rem;
     padding-top: 1.5rem;
@@ -886,7 +889,7 @@ li {
 
 /* In one column the column heads may wrap and sit on the ink line, and the hop numbers move
    inside the row, each hop name hanging clear of its number. */
-@media (max-width: 44rem) {
+@media (width < 49.5em) {
   .stats-name {
     margin-bottom: 0.75rem;
   }
