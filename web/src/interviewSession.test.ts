@@ -91,6 +91,7 @@ function setup(overrides: Partial<SessionDeps> = {}, started: StartResult = STAR
     phases: [] as Phase[],
     speaking: [] as boolean[],
     candidate: [] as [boolean, number][],
+    cutIns: [] as number[],
     limits: [] as LimitReason[],
     ended: [] as string[],
     timers: [] as { run: () => void; ms: number }[],
@@ -145,6 +146,7 @@ function setup(overrides: Partial<SessionDeps> = {}, started: StartResult = STAR
     onPhase: (phase) => void h.phases.push(phase),
     onSpeaking: (on) => void h.speaking.push(on),
     onCandidateSpeaking: (on, at) => void h.candidate.push([on, at]),
+    onCutIn: (at) => void h.cutIns.push(at),
     onLimit: (reason) => void h.limits.push(reason),
     onEnded: (id) => void h.ended.push(id),
   })
@@ -292,6 +294,15 @@ describe('the server', () => {
     expect(h.flushed).toBe(1)
     expect(h.phase()).toMatchObject({ name: 'live' })
     expect(h.ended).toEqual([])
+  })
+
+  it('tells the page the interviewer was cut off when the server flushes, at that moment', async () => {
+    const { h } = await live()
+    h.clock = 9000
+
+    h.socket!.text(WIRE.server_to_browser.flush)
+
+    expect(h.cutIns).toEqual([9000])
   })
 
   it('sends the page to the report on its ended frame, and lets go of everything', async () => {
@@ -515,6 +526,7 @@ describe('leaving the page', () => {
 
     session.stop()
     h.socket!.text(WIRE.server_to_browser.ended)
+    h.socket!.text(WIRE.server_to_browser.flush)
     h.onSpeaking!(true)
     h.onVad!({ speaking: true })
 
@@ -523,5 +535,6 @@ describe('leaving the page', () => {
     expect(h.ended).toEqual([])
     expect(h.speaking).toEqual([])
     expect(h.candidate).toEqual([])
+    expect(h.cutIns).toEqual([])
   })
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { marks, noteSpeaking, played, speakingAt, type Turn } from './tape'
+import { cutOff, marks, noteSpeaking, played, speakingAt, type Turn } from './tape'
 
 describe('noteSpeaking', () => {
   it('opens a turn when the interviewer starts speaking', () => {
@@ -44,6 +44,35 @@ describe('noteSpeaking', () => {
   it('merges nothing by default', () => {
     expect(noteSpeaking([{ from: 1000, to: 4000 }], true, 4001)).toHaveLength(2)
   })
+
+  it('never carries on a turn the candidate cut off', () => {
+    const cut: Turn[] = [{ from: 1000, to: 4000, cut: true }]
+    expect(noteSpeaking(cut, true, 4100, 1200)).toEqual([
+      { from: 1000, to: 4000, cut: true },
+      { from: 4100, to: null },
+    ])
+  })
+})
+
+describe('cutOff', () => {
+  it('ends the turn still going where the candidate cut in', () => {
+    expect(cutOff([{ from: 1000, to: null }], 3000)).toEqual([{ from: 1000, to: 3000, cut: true }])
+  })
+
+  it('keeps where the audio stopped if it had already gone quiet', () => {
+    expect(cutOff([{ from: 1000, to: 2500 }], 3000)).toEqual([{ from: 1000, to: 2500, cut: true }])
+  })
+
+  it('changes nothing with no turn, or a turn already cut', () => {
+    expect(cutOff([], 3000)).toEqual([])
+    const cut: Turn[] = [{ from: 1000, to: 2500, cut: true }]
+    expect(cutOff(cut, 3000)).toBe(cut)
+  })
+
+  it('leaves the turn as cut when the speakers then report the audio stopped', () => {
+    const cut = cutOff([{ from: 1000, to: null }], 3000)
+    expect(noteSpeaking(cut, false, 3040, 1200)).toBe(cut)
+  })
 })
 
 describe('speakingAt', () => {
@@ -59,6 +88,10 @@ describe('speakingAt', () => {
 
   it('is false before the voice has spoken at all', () => {
     expect(speakingAt([], 5000, 1200)).toBe(false)
+  })
+
+  it('does not hold a turn the candidate cut off', () => {
+    expect(speakingAt([{ from: 1000, to: 4000, cut: true }], 4001, 1200)).toBe(false)
   })
 })
 

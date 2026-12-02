@@ -16,7 +16,7 @@ import Masthead from '../Masthead'
 import { usePageTitle } from '../page'
 import { LANDING_HASH, reportHash } from '../route'
 import { openSocket } from '../socket'
-import { HOLD_MS, marks, noteSpeaking, played, speakingAt, type Turn } from '../tape'
+import { cutOff, HOLD_MS, marks, noteSpeaking, played, speakingAt, type Turn } from '../tape'
 
 type Props = {
   onLimit(reason: LimitReason): void
@@ -54,6 +54,7 @@ export default function Interview({ onLimit, onEnded }: Props) {
         onCandidateSpeaking: (on, at) => {
           setCandidate((turns) => noteSpeaking(turns, on, at, HOLD_MS))
         },
+        onCutIn: (at) => setInterviewer((turns) => cutOff(turns, at)),
         onLimit: (reason) => limitReached(reason),
         onEnded: (id) => callEnded(id),
       },
@@ -166,8 +167,8 @@ export function InterviewScreen({ phase, interviewer, candidate, now, onEnd }: S
 /**
  * Who has the floor while the call is live, in words. Until the interviewer has first been heard
  * it is still being called, even though the clock has started with the call's audio. After that
- * the interviewer counts as speaking until it has been quiet for HOLD_MS. Whether the mic hears
- * the candidate shows on the tape.
+ * the interviewer counts as speaking until it has been quiet for HOLD_MS, or until the candidate
+ * cuts it off. Whether the mic hears the candidate shows on the tape.
  */
 function Status({ interviewer, now }: { interviewer: readonly Turn[]; now: number }) {
   if (interviewer.length === 0) {

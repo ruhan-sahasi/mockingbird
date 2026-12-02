@@ -6,22 +6,26 @@
 // Every time here is in ms on the page clock (performance.now()), the clock the call's phase and
 // its countdown already use.
 
-/** A stretch where one voice spoke: when it started, and when it stopped, or null while it is
- * still speaking. */
-export type Turn = { from: number; to: number | null }
+/**
+ * A stretch where one voice spoke: when it started, and when it stopped, or null while it is still
+ * speaking. `cut` marks an interviewer turn the candidate cut off: it is over where it stopped,
+ * with no hold, and nothing carries it on.
+ */
+export type Turn = { from: number; to: number | null; cut?: boolean }
 
 /**
  * How long the interviewer still counts as speaking after its audio stops, and the longest gap
  * inside one turn. The player says the audio stopped after 0.4 s of quiet, which a pause between
  * two sentences of one reply already passes; without this the page would say "Listening" there,
- * a cue to start talking, and draw one reply as several. Turn timing keeps the raw events.
+ * a cue to start talking, and draw one reply as several. A cut-in is not a pause, so it ends the
+ * hold at once (cutOff). Turn timing keeps the raw events.
  */
 export const HOLD_MS = 1200
 
 /**
  * The turns after a voice starts or stops speaking at `at`. A start less than `mergeMs` after the
- * last turn ended carries that turn on instead of opening a new one. Being told the state it is
- * already in changes nothing, so the same list comes back.
+ * last turn ended carries that turn on instead of opening a new one, unless that turn was cut off.
+ * Being told the state it is already in changes nothing, so the same list comes back.
  */
 export function noteSpeaking(
   turns: readonly Turn[],
@@ -32,7 +36,7 @@ export function noteSpeaking(
   const last = turns.at(-1)
   if (last === undefined) return speaking ? [{ from: at, to: null }] : turns
   if (speaking && last.to !== null) {
-    const carryOn = at - last.to < mergeMs
+    const carryOn = !last.cut && at - last.to < mergeMs
     return carryOn
       ? [...turns.slice(0, -1), { from: last.from, to: null }]
       : [...turns, { from: at, to: null }]
@@ -41,10 +45,24 @@ export function noteSpeaking(
   return turns
 }
 
-/** Whether a voice counts as speaking at `now`: it is, or it stopped less than `holdMs` ago. */
+/**
+ * Whether a voice counts as speaking at `now`: it is, or it stopped less than `holdMs` ago and was
+ * not cut off.
+ */
 export function speakingAt(turns: readonly Turn[], now: number, holdMs: number): boolean {
   const last = turns.at(-1)
-  return last !== undefined && (last.to === null || now - last.to < holdMs)
+  return last !== undefined && (last.to === null || (!last.cut && now - last.to < holdMs))
+}
+
+/**
+ * The interviewer's turns after the candidate cuts it off at `at`: the server has stopped the
+ * reply, so the turn ends there, or where the audio had already gone quiet, and counts as over at
+ * once. With no turn to cut, the same list comes back.
+ */
+export function cutOff(turns: readonly Turn[], at: number): readonly Turn[] {
+  const last = turns.at(-1)
+  if (last === undefined || last.cut) return turns
+  return [...turns.slice(0, -1), { from: last.from, to: last.to ?? at, cut: true }]
 }
 
 /**

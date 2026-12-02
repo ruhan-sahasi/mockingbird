@@ -12,8 +12,8 @@
 // marks a cut-in, and how far into the reply it came. Each number goes to the server as a timing text frame as soon as it is known,
 // if the socket is open then, and is dropped otherwise.
 //
-// The page hears both voices too: when the interviewer is heard, and when the VAD hears the
-// candidate, so the screen can show that the mic is working.
+// The page hears both voices too: when the interviewer is heard, when the server cuts it off, and
+// when the VAD hears the candidate, so the screen can show that the mic is working.
 //
 // The server's text frames and close codes are in server/tests/fixtures/wire_protocol.json, which
 // the tests on both sides read.
@@ -61,6 +61,11 @@ export type SessionEvents = {
    * already backdated to when the change really happened, as turn timing backdates it.
    */
   onCandidateSpeaking(speaking: boolean, at: number): void
+  /**
+   * The candidate talked over the interviewer and the server cut its reply off: the speakers have
+   * dropped what was queued, so the interviewer has stopped to listen. `at` is on the `now()` clock.
+   */
+  onCutIn(at: number): void
   onLimit(reason: LimitReason): void
   onEnded(interviewId: string): void
 }
@@ -168,6 +173,7 @@ export function runInterview(deps: SessionDeps, events: SessionEvents): Session 
           if (message?.type === 'flush') {
             report(timer.flushed())
             player?.flush()
+            events.onCutIn(deps.now())
           } else if (message?.type === 'ended') leaveFor(() => events.onEnded(id))
           return
         }
