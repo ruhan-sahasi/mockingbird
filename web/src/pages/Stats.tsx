@@ -10,6 +10,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { getStats, type Spread, type Stats as StatsData } from '../api'
 import Masthead from '../Masthead'
 import { usePageTitle } from '../page'
+import { overflows, scrollerProps } from '../scroller'
 
 const DAYS = 7
 
@@ -144,8 +145,7 @@ export function StatsView({
 /**
  * A box around a table that may be wider than a narrow screen, which scrolls it sideways (in one
  * column). While the table is wider than the box, the box is a region named like the table that
- * the keyboard can reach and scroll: Safari gives a scrolling box no focus by itself. Otherwise
- * it is a plain box, and no stop for the keyboard.
+ * the keyboard can reach and scroll (scroller.ts). Otherwise it is a plain box.
  */
 function Scroller({ labelledBy, children }: { labelledBy: string; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null)
@@ -154,7 +154,7 @@ function Scroller({ labelledBy, children }: { labelledBy: string; children: Reac
     const element = box.current
     if (element === null) return
     const observer = new ResizeObserver(() => {
-      setScrolls(element.scrollWidth > element.clientWidth)
+      setScrolls(overflows(element))
     })
     observer.observe(element)
     for (const child of element.children) observer.observe(child)
@@ -164,7 +164,7 @@ function Scroller({ labelledBy, children }: { labelledBy: string; children: Reac
     <div
       ref={box}
       className="stats-scroll"
-      {...(scrolls && { tabIndex: 0, role: 'region', 'aria-labelledby': labelledBy })}
+      {...scrollerProps(scrolls, labelledBy)}
     >
       {children}
     </div>
