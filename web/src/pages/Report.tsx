@@ -5,61 +5,47 @@
 // server says 404. pollReport keeps asking through those for a while (NOT_FOUND_GRACE_MS), and
 // the page says it is still looking rather than that there is no report.
 //
-// When the report arrives on a page that was waiting for it (grading, not found yet, or a check
-// that failed), focus moves to its first line, so a screen reader says the report is there. Until
-// then, what the page says is in one live region, there from the first paint, so each change to
-// it is read out.
+// What the page knows while it waits, and when the report takes focus, are worked out step by
+// step in reportPoll.ts. Until the report arrives, what the page says is in one live region, there
+// from the first paint, so each change to it is read out.
 
-import { useEffect, useRef, useState, type Ref } from 'react'
-import { pollReport, type ItemReport, type QuestionReport, type ReportResult } from '../api'
+import { useEffect, useReducer, useRef, type Ref } from 'react'
+import { pollReport, type ItemReport, type QuestionReport } from '../api'
 import Masthead from '../Masthead'
 import { usePageTitle } from '../page'
+import { FIRST_POLL, focusesReport, nextPoll, type Shown } from '../reportPoll'
 import { LANDING_HASH } from '../route'
 import Score from '../Score'
 
-/** What the page shows: an answer from the server, or "not_yet" for a 404 within the grace. */
-export type Shown = ReportResult | { status: 'not_yet' }
-
 export default function Report({ id }: { id: string }) {
-  // null until the server first answers. App keys this page by id, so another report starts over.
-  const [result, setResult] = useState<Shown | null>(null)
-  const [retrying, setRetrying] = useState(false)
+  // App keys this page by id, so another report starts over from FIRST_POLL.
+  const [poll, dispatch] = useReducer(nextPoll, FIRST_POLL)
   usePageTitle('Your report')
 
   const lede = useRef<HTMLParagraphElement>(null)
-  // Every answer before the last one means the page is waiting, a failed check included.
-  const waited = useRef(false)
   useEffect(() => {
-    if (result?.status === 'graded' && waited.current) lede.current?.focus()
-  }, [result])
+    if (focusesReport(poll)) lede.current?.focus()
+  }, [poll])
 
   useEffect(() => {
     const controller = new AbortController()
     pollReport(id, controller.signal, {
-      onGrading: () => {
-        waited.current = true
-        setResult({ status: 'grading' })
-        setRetrying(false)
+      onGrading: () => dispatch({ type: 'grading' }),
+      onNotYet: () => dispatch({ type: 'not_yet' }),
+      onRetry: () => dispatch({ type: 'retry' }),
+    }).then(
+      (result) => dispatch({ type: 'done', result }),
+      () => {
+        // Aborted: the page has gone.
       },
-      onNotYet: () => {
-        waited.current = true
-        setResult({ status: 'not_yet' })
-        setRetrying(false)
-      },
-      onRetry: () => {
-        waited.current = true
-        setRetrying(true)
-      },
-    }).then(setResult, () => {
-      // Aborted: the page has gone.
-    })
+    )
     return () => controller.abort()
   }, [id])
 
   return (
     <main className="page report">
       <Masthead />
-      <ReportView result={result} retrying={retrying} ledeRef={lede} />
+      <ReportView result={poll.result} retrying={poll.retrying} ledeRef={lede} />
     </main>
   )
 }

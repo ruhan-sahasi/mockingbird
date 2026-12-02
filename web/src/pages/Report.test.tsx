@@ -1,7 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import type { ItemReport, Report } from '../api'
-import { ReportView, type Shown } from './Report'
+import type { Shown } from '../reportPoll'
+import { ReportView } from './Report'
 
 const QUESTION = 'Tell me about a time you got feedback you did not agree with.'
 
@@ -197,7 +198,17 @@ describe('ReportView', () => {
     )
   })
 
-  it('lets its first line take focus, for a report that arrives while the page waits', () => {
+  it('lets code focus its first line, for a report that arrives while the page waits', () => {
     expect(render(graded(SCORED)).html).toContain('<p class="lede" tabindex="-1">')
   })
+
+  it.each(['not_found', 'no_answers', 'grading_failed'] as const)(
+    'never says a %s report is still trying after a failed check, since nothing more will come',
+    (status) => {
+      const shown: Shown = status === 'not_found' ? { status } : { status, questions: [] }
+      const html = renderToStaticMarkup(<ReportView result={shown} retrying />)
+      expect(html).not.toContain('Still trying.')
+      expect(html).toContain('<p class="call-leave"><a href="#/">Back to the first page</a></p>')
+    },
+  )
 })
