@@ -215,10 +215,6 @@ li {
   max-width: 34rem;
 }
 
-.notice p + p {
-  margin-top: 1rem;
-}
-
 /* Buttons. The main one is a charcoal slab with almost square corners. Pointing at it underlines
    its label, the way links answer, and pressing it moves it down a pixel. Disabled, it keeps its
    shape as a slate outline, so the page's button still reads as one before consent is given. The
