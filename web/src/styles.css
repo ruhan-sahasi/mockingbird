@@ -790,33 +790,38 @@ li {
   }
 }
 
-/* Stats */
+/* Stats. Plain tables set like the report: each table's name hangs in the margin level with its
+   column heads, the figures line up in tabular digits, and a rule runs under every row. The
+   server hops happen in order, so they are numbered, and under them one bar shows where the time
+   goes. */
 
 .stats .lede {
   margin-top: 1rem;
-  font-size: 1rem;
   color: var(--slate);
+}
+
+.stats-section {
+  margin-top: 3rem;
+}
+
+.stats-name {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .stats-table {
   width: 100%;
-  margin-top: 2.5rem;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
 
-.stats-table caption {
-  padding-bottom: 0.5rem;
-  font-weight: 600;
-  text-align: left;
-}
-
 .stats-table th,
 .stats-table td {
-  padding: 0.5rem 0 0.5rem 1rem;
+  padding: 0.55rem 0 0.55rem 1.25rem;
   border-bottom: 1px solid var(--rule);
   text-align: right;
-  vertical-align: top;
+  vertical-align: baseline;
 }
 
 .stats-table th:first-child {
@@ -824,11 +829,15 @@ li {
   text-align: left;
 }
 
+/* The column heads sit on one ink line. On a wide screen each stays on one line, so the row has
+   one baseline for the table's name to sit on. */
 .stats-table thead th {
-  border-bottom: 2px solid var(--ink);
+  padding-top: 0;
+  border-bottom-color: var(--ink);
   font-size: var(--text-small);
   font-weight: 500;
   color: var(--slate);
+  white-space: nowrap;
 }
 
 .stats-table tbody th {
@@ -839,7 +848,136 @@ li {
   white-space: nowrap;
 }
 
+/* The hop numbers hang in the gutter, so the hop names line up with the other table's. */
+.stats-hops tbody {
+  counter-reset: hop;
+}
+
+.stats-hops tbody tr {
+  counter-increment: hop;
+}
+
+.stats-hops tbody th {
+  position: relative;
+}
+
+.stats-hops tbody th::before {
+  content: counter(hop);
+  position: absolute;
+  right: calc(100% + 0.75rem);
+  color: var(--slate);
+}
+
+/* Where the time goes: the hop medians end to end in ink, 2px of paper between them, the bar
+   rounded at both ends. Each hop's number sits under the start of its part, unless the part is
+   narrower than the number needs; the table has every number. */
+.time-bar {
+  margin-top: 2.25rem;
+}
+
+.time-bar-caption {
+  font-size: var(--text-small);
+  color: var(--slate);
+}
+
+.time-bar-parts,
+.time-bar-numbers {
+  display: flex;
+  gap: 2px;
+}
+
+.time-bar-parts {
+  height: 0.5rem;
+  margin-top: 0.75rem;
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.time-bar-part,
+.time-bar-slot {
+  flex-basis: 0;
+  min-width: 2px;
+}
+
+.time-bar-part {
+  background: var(--ink);
+}
+
+.time-bar-slot {
+  container-type: inline-size;
+}
+
+.time-bar-number {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: var(--text-small);
+  line-height: 1.2;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+}
+
+@container (width < 1.25rem) {
+  .time-bar-number {
+    visibility: hidden;
+  }
+}
+
+/* Where the system sets the colors it drops backgrounds, so the parts are drawn in its text
+   color. */
+@media (forced-colors: active) {
+  .time-bar-part {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
 .stats-note {
-  margin-top: 1.5rem;
+  margin-top: 3rem;
   max-width: 36rem;
+}
+
+.stats-note + .stats-note {
+  margin-top: 1rem;
+}
+
+/* In one column the column heads may wrap and sit on the ink line, and the hop numbers move
+   inside the row, each hop name hanging clear of its number. */
+@media (max-width: 44rem) {
+  .stats-name {
+    margin-bottom: 0.75rem;
+  }
+
+  /* Four columns need about 21rem of small type: a 360px phone has it once the row names may
+     break with a hyphen. Anything narrower scrolls the table sideways rather than the page. */
+  .stats-section {
+    overflow-x: auto;
+  }
+
+  .stats-table {
+    font-size: var(--text-small);
+  }
+
+  .stats-table th,
+  .stats-table td {
+    padding-left: 0.5rem;
+  }
+
+  .stats-table tbody th {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+
+  .stats-table thead th {
+    white-space: normal;
+    vertical-align: bottom;
+  }
+
+  .stats-hops th:first-child {
+    padding-left: 1.5rem;
+  }
+
+  .stats-hops tbody th::before {
+    right: auto;
+    left: 0;
+  }
 }

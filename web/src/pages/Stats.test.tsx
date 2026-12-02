@@ -120,6 +120,51 @@ describe('StatsView', () => {
     expect(render(null).text).toBe('Latency')
   })
 
+  it('names each table with a heading the table points to', () => {
+    const { html } = render(STATS)
+    for (const name of ['Measured in the browser', 'Server hops']) {
+      const id = new RegExp(`<h2[^>]* id="([^"]+)"[^>]*>${name}</h2>`).exec(html)?.[1]
+      expect(id).toBeTruthy()
+      expect(html).toMatch(new RegExp(`<table class="stats-table[^"]*" aria-labelledby="${id}">`))
+    }
+  })
+
+  it('draws the hop medians as one bar, in hop order, sized as the table shows them', () => {
+    const { html, text } = render(STATS)
+    // 913 + 410 + 2 + 380 + 96, the column as shown, not the 1800.3 the raw medians make.
+    expect(text).toContain('Sum of the five hop medians: 1801 ms')
+    const parts = [...html.matchAll(/class="time-bar-part" style="flex-grow:(\d+)"/g)].map(
+      (part) => Number(part[1]),
+    )
+    expect(parts).toEqual([913, 410, 2, 380, 96])
+    const numbers = [...html.matchAll(/class="time-bar-number">(\d)</g)].map((n) => n[1])
+    expect(numbers).toEqual(['1', '2', '3', '4', '5'])
+  })
+
+  it('hides the bar itself from screen readers, which read the table and the caption', () => {
+    const { html } = render(STATS)
+    expect(html).toMatch(/<p class="time-bar-caption">[^<]*<\/p><div aria-hidden="true">/)
+  })
+
+  it('draws no part for a hop that rounds to 0 ms, and keeps the other numbers', () => {
+    const { html, text } = render({
+      ...STATS,
+      hops_ms: { ...STATS.hops_ms, first_token_to_first_chunk: 0.4 },
+    })
+    const numbers = [...html.matchAll(/class="time-bar-number">(\d)</g)].map((n) => n[1])
+    expect(numbers).toEqual(['1', '2', '4', '5'])
+    expect(text).toContain('Sum of the five hop medians: 1799 ms')
+  })
+
+  it('draws no bar while any hop has no median', () => {
+    const { html, text } = render({
+      ...STATS,
+      hops_ms: { ...STATS.hops_ms, request_to_first_token: null },
+    })
+    expect(html).not.toContain('time-bar')
+    expect(text).not.toContain('Sum of the five hop medians')
+  })
+
   it('has no apostrophes and no em or en dashes in its copy', () => {
     for (const { html } of [
       render({ ...STATS, consider_ducking: true, cut_in_rate: null }),

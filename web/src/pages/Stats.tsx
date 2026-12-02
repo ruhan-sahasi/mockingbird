@@ -1,11 +1,12 @@
 // The latency stats over every call in the last 7 days, from GET /api/stats. The page asks once
 // and shows the numbers in plain tables: the two the browser measures, then the median of each
 // server hop, the cut-in rate, and one sentence when interrupt to silence is slow enough that
-// the interviewer audio should be ducked in the browser.
+// the interviewer audio should be ducked in the browser. Under the hops, one bar shows where
+// the time goes.
 //
 // The numbers are about all the calls together, so the page needs no Start and names no one.
 
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { getStats, type Spread, type Stats as StatsData } from '../api'
 import Masthead from '../Masthead'
 import { usePageTitle } from '../page'
@@ -34,6 +35,7 @@ export default function Stats() {
   )
 }
 
+// In the order they happen in a reply, which is the order the table numbers them.
 const HOPS: [keyof StatsData['hops_ms'], string][] = [
   ['last_candidate_audio_to_request', 'Last candidate speech at the server to brain request'],
   ['request_to_first_token', 'Brain request to first token from Claude'],
@@ -53,6 +55,8 @@ export function StatsView({
   stats: StatsData | null
   failed?: boolean
 }) {
+  const browserId = useId()
+  const hopsId = useId()
   return (
     <>
       <h1 className="report-title wide" tabIndex={-1}>
@@ -71,41 +75,51 @@ export function StatsView({
       ) : (
         <>
           <p className="lede">{traced(stats.turns)}</p>
-          <table className="stats-table">
-            <caption>Measured in the browser</caption>
-            <thead>
-              <tr>
-                <th scope="col">Measure</th>
-                <th scope="col">Median</th>
-                <th scope="col">95th percentile</th>
-                <th scope="col">Turns measured</th>
-              </tr>
-            </thead>
-            <tbody>
-              <SpreadRow
-                label="End of speech to interviewer audible"
-                spread={stats.stop_to_audible_ms}
-              />
-              <SpreadRow label="Interrupt to silence" spread={stats.interrupt_to_silence_ms} />
-            </tbody>
-          </table>
-          <table className="stats-table">
-            <caption>Server hops</caption>
-            <thead>
-              <tr>
-                <th scope="col">Hop</th>
-                <th scope="col">Median</th>
-              </tr>
-            </thead>
-            <tbody>
-              {HOPS.map(([hop, label]) => (
-                <tr key={hop}>
-                  <th scope="row">{label}</th>
-                  <td>{ms(stats.hops_ms[hop])}</td>
+          {/* Each table's name hangs in the margin, level with its column heads. */}
+          <section className="stats-section span">
+            <h2 className="stats-name label" id={browserId}>
+              Measured in the browser
+            </h2>
+            <table className="stats-table" aria-labelledby={browserId}>
+              <thead>
+                <tr>
+                  <th scope="col">Measure</th>
+                  <th scope="col">Median</th>
+                  <th scope="col">95th percentile</th>
+                  <th scope="col">Turns measured</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                <SpreadRow
+                  label="End of speech to interviewer audible"
+                  spread={stats.stop_to_audible_ms}
+                />
+                <SpreadRow label="Interrupt to silence" spread={stats.interrupt_to_silence_ms} />
+              </tbody>
+            </table>
+          </section>
+          <section className="stats-section span">
+            <h2 className="stats-name label" id={hopsId}>
+              Server hops
+            </h2>
+            <table className="stats-table stats-hops" aria-labelledby={hopsId}>
+              <thead>
+                <tr>
+                  <th scope="col">Hop</th>
+                  <th scope="col">Median</th>
+                </tr>
+              </thead>
+              <tbody>
+                {HOPS.map(([hop, label]) => (
+                  <tr key={hop}>
+                    <th scope="row">{label}</th>
+                    <td>{ms(stats.hops_ms[hop])}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <TimeBar medians={HOPS.map(([hop]) => stats.hops_ms[hop])} />
+          </section>
           <p className="stats-note">
             Cut-in rate: {percent(stats.cut_in_rate)}. A cut-in is the candidate talking over a
             reply within 1.5 s of hearing it start, as the page times it. For a reply the page sent
@@ -131,6 +145,45 @@ function SpreadRow({ label, spread }: { label: string; spread: Spread }) {
       <td>{ms(spread.p95)}</td>
       <td>{spread.n}</td>
     </tr>
+  )
+}
+
+/**
+ * Where the time goes: each hop's median, in the order the hops happen, as a part of one bar,
+ * numbered like the table rows. It works from the medians as the table shows them, whole ms, so
+ * the sum in its caption is the sum of the column above it. The medians come from different
+ * turns, so they need not add up to any one reply, and the caption says only what the bar is.
+ * The bar repeats the table, so screen readers skip it and read the caption.
+ *
+ * Nothing is drawn while any hop has no median, since the parts would not be the whole. A hop
+ * whose median rounds to 0 ms has no part, and the others keep their numbers.
+ */
+function TimeBar({ medians }: { medians: readonly (number | null)[] }) {
+  const shown = medians.map((median) => (median === null ? null : Math.round(median)))
+  if (shown.some((median) => median === null)) return null
+  const parts = (shown as number[])
+    .map((median, i) => ({ number: i + 1, median }))
+    .filter((part) => part.median > 0)
+  if (parts.length === 0) return null
+  const sum = parts.reduce((total, part) => total + part.median, 0)
+  return (
+    <div className="time-bar">
+      <p className="time-bar-caption">Sum of the five hop medians: {sum} ms</p>
+      <div aria-hidden="true">
+        <div className="time-bar-parts">
+          {parts.map((part) => (
+            <span key={part.number} className="time-bar-part" style={{ flexGrow: part.median }} />
+          ))}
+        </div>
+        <div className="time-bar-numbers">
+          {parts.map((part) => (
+            <span key={part.number} className="time-bar-slot" style={{ flexGrow: part.median }}>
+              <span className="time-bar-number">{part.number}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
   )
 }
 
