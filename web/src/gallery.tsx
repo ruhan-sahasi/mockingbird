@@ -10,6 +10,7 @@ import { StrictMode, useSyncExternalStore, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './theme'
 import type { Report, Stats } from './api'
+import { DROPPED, micProblem } from './interviewSession'
 import Masthead from './Masthead'
 import { InterviewScreen } from './pages/Interview'
 import Landing from './pages/Landing'
@@ -285,12 +286,7 @@ const STATES: Record<string, () => ReactNode> = {
   ),
   'interview-failed-with-report': () => (
     <InterviewScreen
-      phase={{
-        name: 'failed',
-        message:
-          'The connection dropped, so the interview ended early. What you said before that is still graded.',
-        reportId: 'sample',
-      }}
+      phase={{ name: 'failed', message: DROPPED, reportId: 'sample' }}
       interviewer={[]}
       candidate={[]}
       now={0}
@@ -299,11 +295,7 @@ const STATES: Record<string, () => ReactNode> = {
   ),
   'interview-failed': () => (
     <InterviewScreen
-      phase={{
-        name: 'failed',
-        message:
-          'Microphone access is blocked for this page. Allow it in your browser’s site settings, then start again. No interview was started, so your demo is still unused.',
-      }}
+      phase={{ name: 'failed', message: micProblem(new DOMException('', 'NotAllowedError')) }}
       interviewer={[]}
       candidate={[]}
       now={0}
