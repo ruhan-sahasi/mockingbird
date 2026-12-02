@@ -1,7 +1,7 @@
 /* The look is written down in docs/superpowers/specs/2026-12-02-web-visual-design.md.
 
    Two voices, two typefaces: Schibsted Grotesk sets the interface and the interviewer, and
-   Newsreader italic sets only the candidate's own words, on every page. */
+   Newsreader sets only the candidate's own words, upright and at one size on every page. */
 
 :root {
   color-scheme: light dark;
@@ -278,11 +278,11 @@ li {
 .example-answer {
   margin: 1.5rem 0 0;
   font-family: var(--serif);
-  font-style: italic;
+  font-synthesis: none;
   font-size: var(--text-large);
   line-height: 1.45;
   /* The opening quote mark hangs, so the words line up with the question above. */
-  text-indent: -0.4em;
+  text-indent: -0.41em;
 }
 
 .example-score {
@@ -760,18 +760,18 @@ li {
 .quotes {
   list-style: none;
   display: grid;
-  gap: 0.4rem;
+  gap: 0.75rem;
   margin: 0.75rem 0 0;
   padding: 0;
 }
 
 .quote {
   font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.111rem;
-  line-height: 1.5;
+  font-synthesis: none;
+  font-size: var(--text-large);
+  line-height: 1.45;
   /* The opening quote mark hangs, so the words line up with the reason above them. */
-  text-indent: -0.4em;
+  text-indent: -0.41em;
 }
 
 /* In one column the names no longer hang, so a line marks where each part of the answer starts. */
