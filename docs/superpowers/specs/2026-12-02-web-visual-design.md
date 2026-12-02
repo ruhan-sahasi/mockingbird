@@ -1,8 +1,9 @@
 # Mockingbird web: visual design
 
-The look of the four pages (landing, interview, report, stats), written down before it is built
-so each commit can be checked against one plan. The copy, routes and behavior of the app stay as
-they are except where this says otherwise.
+The look of the four pages (landing, interview, report, stats). It was written down before the
+build so each commit could be checked against one plan, then revised after two design reviews, and
+it now describes what was built. The copy, routes and behavior of the app stay as they were except
+where this says otherwise.
 
 ## What it is for
 
@@ -18,63 +19,74 @@ answer held up, in their own words.
 ## Principles
 
 1. **Two voices, two typefaces.** The interface and the interviewer speak in a grotesk. The
-   candidate's own words are the only thing set in an italic serif, on every page.
+   candidate's own words are the only thing set in a serif, upright, at one size on every page.
+   Each device does one job: the serif says whose voice it is, the quotation marks say it is
+   verbatim, and the yellow says it is evidence.
 2. **Evidence is highlighted, like a reviewer marking a transcript.** One pale yellow sits behind
    the candidate's quoted words. It is the only color, and it means one thing: words you said that
-   earned a score. Text selection uses it too, because selecting is the same act of marking words.
+   earned a score. It is not a brand color, so nothing else wears it: not the tab icon, not text
+   selection.
 3. **A transcript, not a dashboard.** Who is speaking, or which part is being scored, hangs in a
    narrow margin column, the way speaker names hang in a transcript. The content runs in one
    readable column. No cards, no shadows, no gradients.
-4. **One memorable thing per page:** the example exchange on the landing page, the two lane tape
-   on the interview page, the highlighted quotes in the report, the time bar on the stats page.
-   Everything around it stays quiet.
+4. **One memorable thing per page:** the marked example exchange on the landing page, the two lane
+   tape on the interview page, the highlighted quotes in the report, the time bar on the stats
+   page. Everything around it stays quiet.
 5. **Show what is really happening.** During a call the page follows the mic and the speakers,
    not timers, so a dead mic looks dead.
+6. **Nothing moves on its own.** Nothing fades, slides, sweeps, breathes or pulses. The tape grows
+   because the call does.
 
 ## Color
 
-From the Northern Mockingbird: grey plumage, charcoal wings, white wing patches, a pale yellow eye.
+From the Northern Mockingbird: cool grey plumage, charcoal wings, white wing patches, a pale yellow
+eye. The greys lean a little blue, never warm, so the page never reads as cream.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--paper` | `#f1f2ee` | `#1a1c1b` | page background, a cool feather grey (not cream) |
-| `--ink` | `#1c1e1d` | `#e8eae5` | text, buttons, focus rings, filled marks |
-| `--slate` | `#5b625e` | `#9ca39e` | secondary text, labels, the tape's remaining track |
-| `--mid` | `#878d88` | `#636864` | empty meter steps, the candidate lane on the tape |
-| `--rule` | `#d3d7d0` | `#343835` | lines between questions and table rows |
-| `--iris` | `#f2d35b` | `#5b532e` | the highlight behind evidence, and selection |
-| `--wing` | `#ffffff` | `#232624` | the consent checkbox face |
+| `--paper` | `#e9edf0` | `#191c1e` | page background, a cool feather grey |
+| `--ink` | `#1b1f22` | `#e6eaed` | text, buttons, focus rings, filled marks, the tape |
+| `--slate` | `#5d646a` | `#9ea6ab` | secondary text, the tape's remaining track |
+| `--mid` | `#81878c` | `#676d71` | empty score steps |
+| `--rule` | `#d4d8db` | `#33383c` | lines between table rows and, in one column, report items |
+| `--iris` | `#f2d35b` | `#776014` | the highlight behind evidence, and nothing else |
+| `--wing` | `#ffffff` | `#22262a` | the consent checkbox face |
 
-Contrast (WCAG): ink on paper 14.9 (dark 14.1); slate on paper 5.6 (dark 6.7); paper on the ink
-button 14.9; ink on iris 11.4 (dark 6.4); mid on paper 3.0 in both. Rule is never used for
-anything a reader must see to understand the page. In dark mode the highlight is a solid color
-(iris at 30% over paper), so overlapping highlights never double up.
+Contrast (WCAG): ink on paper 14.1 (dark 14.2); slate on paper 5.1 (dark 6.9); paper on the ink
+button 14.1; ink on iris 11.3 (dark 5.0); mid on paper 3.1 (dark 3.3). Rule is never used for
+anything a reader must see to understand the page. The dark iris is the light one dimmed, as a
+solid color, not mixed into the paper, which had turned it khaki.
 
 Interactive color is ink, not a brand hue: the Start button is a charcoal slab with paper text.
-Links are ink with a 1px underline set 0.2em below the text.
+Links are ink with a 1px slate underline set 0.2em below the text; pointing at one turns the line
+ink and 2px.
 
 ## Type
 
-- **Schibsted Grotesk** (variable, 400 to 900): the interface and the interviewer. Display sizes at
-  600 to 700 with tracking from -0.02em to -0.03em; text at 400 with normal tracking. Tabular
-  figures for every number that changes or lines up (times, scores, ms).
-- **Newsreader italic** (variable, optical sizes 6 to 72): the candidate's words only. Optical
-  sizing follows the font size, so a large quote and a small one are each drawn for their size.
+- **Schibsted Grotesk** (variable, 400 to 900): the interface and the interviewer. Page titles at
+  600 with -0.01em tracking, the example question at 500, text at 400. Nothing is set tight and
+  bold as a display headline. Tabular figures for every number that changes or lines up (times,
+  scores, ms), except the countdown's colon.
+- **Newsreader** (variable, weight axis only, upright): the candidate's words only. Its words are
+  only ever set at one size, so it loads without optical sizes or an italic (58 KB for Latin).
+  `font-synthesis: none`, so a missing face shows instead of being faked.
 
 Both are self-hosted through fontsource, as before: no third-party font service.
 
-Scale at an 18px root (from the classic 14, 16, 18, 21, 24, 36, 48 scale): 0.889rem (16px) for
-labels, hints and captions; 1rem for text; 1.167rem (21px) for ledes and messages; 1.333rem
-(24px) for the live status and the example answer; 2rem (36px) for the countdown; 2.667rem
-(48px) for page titles and the example question. Body line height 1.55 in the grotesk and 1.5 to
-1.6 in the serif. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`.
+Scale at an 18px root (from the classic 16, 18, 21, 24, 36 steps): 0.889rem (16px) for notes,
+hints and captions; 1rem for text, speaker names and item names; 1.167rem (21px) for the wordmark
+and messages; 1.333rem (24px) for both voices (questions, answers and quotes) and the live call's
+status line and countdown; 2rem (36px) for page titles. Body line height 1.55 in the grotesk and
+1.45 in the serif. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`.
 
 ## Layout
 
-A margin grid. On screens 44rem and wider a page is two columns: a 9rem margin for labels and a
+A margin grid. On screens 49.5em and wider a page is two columns: a 9rem margin for labels and a
 main column of at most 36rem, 2rem apart. The block is centered, so the text column sits right of
-center, with the labels hanging to its left. Under 44rem it is one column and each label sits
-above its content.
+center, with the labels hanging to its left. Narrower, it is one column and each label sits above
+its content. A media query measures in the browser's own text size, not the page's 18px, so 49.5em
+is 792px at the default size: where the margin, the gutter and a 30rem main column still fit. The
+queries use range syntax, so 792px matches exactly one layout.
 
 ```
 Mockingbird
@@ -84,7 +96,9 @@ label        content content content
              content with no label
 ```
 
-Page padding is 2.5rem at the top and 1.25rem at the sides. The wordmark and page titles start at
+Every label shares the first baseline of the content beside it (the rows are a subgrid with
+`align-items: baseline`), so a 16px label and a 24px line still sit on one line. Page padding is
+2rem at the top, 1.25rem at the sides and 5rem at the bottom. The wordmark and page titles start at
 the left edge of the margin column.
 
 ### Landing
@@ -93,77 +107,88 @@ the left edge of the margin column.
 Mockingbird
 
               An example exchange
-Interviewer   Tell me about a time you changed
-              how your team did something.
+Interviewer   Tell me about a time you changed how your team
+              did something.
+Candidate     "So our releases kept slipping, and I, I asked the team for two
+              weeks to try smaller ones. I wrote the checklist myself and ran
+Action, 3 of 4 the first four releases with it."   <- the last sentence is highlighted
 
-Candidate     "Our releases kept slipping, so I asked the team for two weeks
-Action         to try smaller ones. I wrote the checklist myself and ran the
-3 of 4 ||||    first four releases with it."    <- the last sentence is highlighted
-
-              A practice behavioral interview you answer out loud. An interviewer asks
-              about your past work and follows up on what you say, then a grader scores
-              your answer with quotes from it.
-
-              Use headphones. Through speakers, the interviewer hears itself and cuts
-              its own lines short.
+              A practice behavioral interview you answer out loud: an interviewer
+              asks about your past work and follows up on what you say, then a
+              grader scores your answer with quotes from it.
+              Use headphones. Through speakers, the interviewer hears itself and
+              cuts its own lines short.
 
               [ ] Your voice is recorded and sent to Vapi and Claude to run and grade ...
               [ Start the interview ]   Your browser will ask to use your microphone.
 ```
 
-- The example is a `figure` whose visible `figcaption` says "An example exchange", so it cannot
-  be mistaken for a live question. The speakers are "Interviewer" and "Candidate", not "You".
+- The example is a `figure` whose visible `figcaption` (1rem, slate) says "An example exchange",
+  so it cannot be mistaken for a live question. The speakers are "Interviewer" and "Candidate",
+  not "You", in the margin at 1rem 600 ink.
 - The question is not one in `server/data/questions.yaml`, so the example never answers a
   question a visitor is then asked. A test reads the bank and checks this.
-- The question is set at `clamp(1.75rem, 1rem + 3vw, 2.667rem)` with line height 1.08, 600. The
-  answer is Newsreader italic at 1.333rem. The sentence that earned the score is highlighted, and
-  its score sits in the margin under the speaker label: "Action", "3 of 4" and the same ink meter
-  the report uses.
-- Order: example, description, headphones note, consent, Start with its hint. At 1440 by 790 the
-  bottom of Start is above the fold.
-- On a phone, the laptop message comes directly under the wordmark, before the example. A limit
-  message takes the place of the consent and Start block.
+- Both voices are set at 1.333rem, like a printed interview: the question in the grotesk at 500,
+  line height 1.3, the answer in Newsreader at line height 1.45 with its opening quote hung by its
+  measured width (0.41em). The answer reads as spoken, false start and all; the highlighted
+  sentence stays clean, so the example shows the grader picking out the line that counts.
+- The grader's note, "Action, 3 of 4" in small slate, sits in the margin level with the answer's
+  last line, beside the sentence it scores. Its line box is the answer's line height and sits on
+  the answer's last line, so the two baselines meet. In one column it follows the answer.
+- Order: example, description (1rem), headphones note (slate), consent, Start with its hint. The
+  bottom of Start is at 693px, above the fold at 1440 by 790. On screens 780px tall or less the
+  gaps close up and it is at 634px, in view on a 1366 by 768 laptop, whose browser shows about
+  657px of page.
+- On a phone, the laptop message comes directly under the wordmark, before the example, and
+  there is no consent or Start. A limit message takes the place of the consent and Start block.
 
 ### Interview
 
 ```
 Mockingbird
 
-             (o) The interviewer is speaking
+             The interviewer is speaking                      3:42 left
 
-Interviewer  ####  ######      ###
-             ======================-------------------------|   3:42 left
-You                ##########        ######
-
+Interviewer  ####  ######      ###  #|
+             =========================|-----------------------------|
+You                ##########     #####|
+                                      ^ playhead
              [ End interview ]   You can talk over the interviewer. It stops and listens.
 ```
 
-- **Status line**, 1.333rem, with a 0.75rem dot. While the interviewer speaks the dot is filled ink
-  with a soft ink halo (ink at 15%, not yellow). While listening it is an ink ring, which fills and
-  grows to 1.25 times its size only while the mic hears the candidate. Waiting phases show a slate
-  ring that breathes.
+- **Status line**, 1.333rem, words only: "The interviewer is speaking", "Listening", or a waiting
+  sentence. There is no dot, ring or pulse.
+- **The countdown** sits at the right of the status line, on its baseline, over the tape's end:
+  "3:42" at 1.333rem 500 in tabular figures, then "left" in slate. The colon is set apart with
+  normal figures, so it keeps its own width instead of a figure's, and sits 0.09em higher, centered
+  on the figures. It keeps `role="timer"` and `aria-live="off"`.
 - **The tape**: the whole interview, left to right, scaled from the call's own cap (`cap_s`, 300 s
   for the demo and 1200 s for a full interview). The part already played is a 2px ink line; the
-  rest is a 1px slate line that ends in a 1rem ink tick at the cap. The interviewer's turns are ink
-  blocks above the line and the candidate's are `--mid` blocks below it, so an empty lower lane
-  while you talk means the mic is not hearing you. Lane labels hang in the margin. The tape is
-  `aria-hidden`: the status line and the countdown say the same things in words.
-- **The countdown** sits at the right end of the tape: "3:42" at 2rem 600 in tabular figures, then
-  "left" in slate. It keeps `role="timer"` and `aria-live="off"`.
-- **Honest status.** The player says the interviewer stopped after 0.4s of quiet, which would flip
+  rest is a 1px slate line along its bottom edge, so it lands on whole pixels, ending in an ink
+  tick at the cap. The interviewer's turns are ink blocks in a 1.5rem lane above the line and the
+  candidate's are ink blocks in a lane below it: which lane a block is in already says whose it
+  is. Lane names hang in the margin at 1rem 600, centered on their lanes.
+- **The playhead** is a 2px ink line through both lanes at now. A turn still going ends at the
+  playhead and is drawn at least 0.375rem wide, so a lane answers the moment its voice starts,
+  even on a 20 minute call where a second is under a pixel. A finished turn is at least 2px wide.
+  An empty lower lane while you talk means the mic is not hearing you.
+- The tape is `aria-hidden`: the status line and the countdown say the same things in words.
+  Under `forced-colors: active` it is drawn in the system's text color.
+- **Honest status.** The player says the interviewer stopped after 0.4 s of quiet, which would flip
   the status to "Listening" between two sentences of one reply and cue the candidate to start.
   So, in the view and the tape only (turn timing keeps the raw events): "The interviewer is
-  speaking" holds for 1.2s after its audio stops, and turns less than 1.2s apart are drawn as one.
-  Until the interviewer has first spoken, the status still says "Calling the interviewer…", even
-  though the clock has started with the call's audio.
+  speaking" holds for 1.2 s after its audio stops, and a voice's turns less than 1.2 s apart are
+  drawn as one. Until the interviewer has first spoken, the status still says "Calling the
+  interviewer…", even though the clock has started with the call's audio.
 - The candidate's speech comes from the mic's VAD, which the session already runs for turn timing.
-  The session passes it on as a new event, backdated the way timing backdates it.
-- A visually hidden h1 says "Interview in progress".
+  The session passes it on as an event, backdated the way timing backdates it.
+- A visually hidden h1 says "Interview in progress", and "Interview ended" once it has.
 
 ### Waiting and failure
 
-- Waiting phases (mic, starting, calling, ending) show the status line alone. While the browser is
-  asking for the mic, "Back to the first page" is shown too, since nothing has started yet.
+- Waiting phases (mic, starting, calling, ending) show the status line in words, with nothing
+  that moves. While the browser is asking for the mic, "Back to the first page" is shown under it,
+  since nothing has started yet. While the interviewer is being called, End interview is.
 - A failure message is set at 1.167rem in the main column. When the call left a report, "See the
   report" is the charcoal button and "Back to the first page" a plain link under it. The tab title
   changes to "Interview ended, Mockingbird".
@@ -188,56 +213,94 @@ Not enough
 evidence
 ```
 
-- Item name (1rem 600) and score hang in the margin, top aligned with the first line of the
-  rationale. The score is "3 of 4" in words with a four step meter beside it: filled steps ink,
-  empty steps `--mid`. The meter is `aria-hidden`; the words carry the score.
-- Quotes are Newsreader italic at 1.111rem, line height 1.5, 0.4rem apart, each on the highlight.
-  The opening quote mark hangs outside the text column.
-- 2rem between items. Between questions, 4rem and one `--rule` line across both columns. Under
-  44rem, a 1px rule also separates items, since the labels no longer hang.
-- Status pages (looking, grading, not found, no answers, grading failed) show one sentence. While
-  something is still happening, the breathing dot comes with it. The three dead ends (not found,
-  no answers, grading failed) end with "Back to the first page".
+- The title is 2rem 600. Each question opens with a 1px ink rule across both columns and 4rem
+  above it, its number in the margin and its text at 1.333rem 600.
+- Item name (1rem 600) and score hang in the margin, on the baseline of the rationale's first
+  line. The score is "3 of 4" in words, then four upright marks as tall as the capitals of "of 4"
+  (0.3em by 0.7em, 0.15em apart), standing on its baseline: scored marks ink, the rest `--mid`.
+  The marks are `aria-hidden`; the words carry the score.
+- Quotes are Newsreader at 1.333rem, line height 1.45, 0.75rem apart, each on the highlight, so
+  the candidate's voice has the same size as on the landing page. The opening quote mark hangs by
+  its measured width.
+- 2rem between items. In one column a 1px `--rule` line also separates items, since the labels no
+  longer hang.
+- Status pages (looking, grading, not found, no answers, grading failed) show one sentence. The
+  waiting ones already say the page updates by itself, so they need no moving sign of life. The
+  three dead ends (not found, no answers, grading failed) end with "Back to the first page".
 - When the graded report arrives on a page that was waiting, focus moves to its lede, so a screen
   reader hears that the report is ready.
 
 ### Stats
 
-- Tables set in tabular figures, numbers right aligned, a 1px `--rule` line under every row.
-- The five server hops happen in order, so they are numbered 1 to 5 (by CSS counters, so the row
-  text stays as it is).
-- Under the hops table, one bar shows where the time goes: each hop's median as a segment, ink
-  segments separated by paper gaps, numbered 1 to 5 under the bar. Medians do not add up to a
-  reply, so the caption says exactly what the bar is: "Sum of the five hop medians: 1800 ms".
-  A number is hidden when its segment is narrower than 1.25rem; the table has every number. No bar
-  is drawn when any hop is n/a. The bar is `aria-hidden`.
+```
+Mockingbird
+
+Latency
+             46 interviewer replies traced in the last 7 days.
+
+Measured in  Measure                       Median   95th percentile   Turns measured
+the browser  ---------------------------------------------------------------------
+             End of speech to ...         1420 ms           2310 ms               41
+
+Server hops  Hop                                                              Median
+             ---------------------------------------------------------------------
+          1  Last candidate speech at the server to brain request             913 ms
+          2  ...
+
+             Sum of the five hop medians: 1801 ms
+             (=========================== =========== | ========== ===)
+             1                            2             4          5
+```
+
+- Each table's name is an h2 in the margin, level with its column heads, and the table points to
+  it with `aria-labelledby`. On a wide screen the column heads stay on one line, so the row has
+  one baseline for the name to sit on.
+- Tables are set in tabular figures, numbers right aligned, a 1px ink line under the column heads
+  and a 1px `--rule` line under every row.
+- The five server hops happen in order, so they are numbered 1 to 5 in slate, hanging in the
+  gutter (by CSS counters, so the row text stays as it is). In one column the numbers move inside
+  the row and the hop names hang clear of them.
+- Under the hops table, one thin bar shows where the time goes: each hop's median, in hop order,
+  as an ink part 0.5rem tall, 2px of paper between parts, the bar rounded at both ends, each part
+  at least 2px wide. Each hop's number sits under the start of its part, hidden (by a container
+  query) when the part is narrower than 1.25rem; the table has every number. The bar works from
+  the medians as the table shows them, whole ms, so its caption, "Sum of the five hop medians: 1801
+  ms", is the sum of the column above it. Medians come from different turns and need not add up
+  to any one reply, so the caption says only what the bar is. A hop that rounds to 0 ms has no
+  part, and the others keep their numbers. No bar is drawn while any hop is n/a. The bar is
+  `aria-hidden`; its caption is read.
+- On a phone the tables drop to small type and the row names may hyphenate, so four columns fit
+  at 360px. Anything narrower scrolls the table sideways, not the page.
 
 ## Components
 
-- **Wordmark:** "Mockingbird" in the grotesk at 700, 1.167rem, tracking -0.02em. On the landing
+- **Wordmark:** "Mockingbird" in the grotesk at 600, 1.167rem, normal tracking. On the landing
   page it is the h1. Elsewhere it links to the first page, except during a call.
-- **Favicon:** an opening quote mark in ink on a yellow square: the candidate's words, highlighted.
-- **Button:** charcoal slab, paper text, 600, radius 0.375rem, padding 0.85rem by 1.5rem. Hover
-  darkens nothing and lifts nothing; it lightens the slab slightly toward slate. Active presses
-  1px. Disabled is transparent with a 1.5px slate ring, slate text and a not-allowed cursor, so
-  it still reads as the page's button. The quiet button (End interview) is transparent with a
-  1.5px ink ring.
-- **Checkbox:** the native input with `appearance: none`, 1.15rem, 1.5px ink border, wing face;
-  checked is an ink square with a paper tick drawn with `::before`. The global focus ring lands on
-  the input itself. Under `forced-colors: active` it falls back to the native checkbox.
+- **Favicon:** the interview page's tape in miniature: the interviewer's block above a line, the
+  candidate's below it, in ink, with no tile and no yellow. Every edge is on an even unit, so it
+  stays sharp at 16px, and it switches to the light ink on a dark tab bar.
+- **Button:** charcoal slab, paper text, 600, line height 1.25, a 2px corner, padding 0.85rem by
+  1.5rem. Pointing at it underlines its label (1px, 0.2em below), the way links answer; the fill
+  does not change and nothing fades. Active presses 1px. Disabled is transparent with a 2px slate
+  ring, slate text and a not-allowed cursor, so it still reads as the page's button. The quiet
+  button (End interview) is transparent with a 2px ink ring. Every ring is drawn inside, so a
+  button keeps its size when it changes state.
+- **Checkbox:** the native input with `appearance: none`, 1.111rem, a 2px inside ink ring, a 2px
+  corner and the wing face; checked is an ink square with a paper tick drawn with `::before`. It
+  sits centered on the first line of the consent text. The global focus ring lands on the input
+  itself. Under `forced-colors: active` it falls back to the native checkbox.
 - **Focus:** a 3px ink outline 3px out, everywhere. Elements focused by code (`tabindex="-1"`)
   show no ring unless the keyboard brought focus there.
-- **Highlight:** `mark` elements and report quotes. The fill runs from a little above the x-height
-  to just below the baseline, like a marker stroke, not a full box; quotes that wrap keep it on
-  every line.
+- **Highlight:** `mark` elements. The fill runs from a little above the x-height to just below the
+  baseline, like a marker stroke, not a full box, and reaches 0.1em past the first and last letter.
+  Quotes that wrap keep it on every line, each line its own stroke (`box-decoration-break: clone`).
+  It is there from the first paint.
 
 ## Motion
 
-Only these move: the highlight sweeping once behind the example answer on the landing page
-(600ms, after 400ms, ease out), the breathing dot on waiting states, the dot growing while the
-candidate speaks, the tape growing with time, and a 1px press on buttons. With
-`prefers-reduced-motion: reduce` the highlight is simply there, nothing breathes, and the dot
-fills without growing. Nothing fades or slides in on load.
+Nothing animates. The tape grows and the playhead moves because the call goes on, every 250ms;
+that is data, not decoration, so it stays with `prefers-reduced-motion: reduce`. A button moves
+down 1px while pressed. Nothing fades, slides, sweeps, breathes or pulses, on load or after.
 
 ## Accessibility
 
@@ -246,20 +309,48 @@ fills without growing. Nothing fades or slides in on load.
 - Each page sets the tab title: "Mockingbird", "Interview in progress, Mockingbird", "Interview
   ended, Mockingbird", "Your report, Mockingbird", "Latency, Mockingbird".
 - The Start button is described by its hint (`aria-describedby`).
+- The stats tables are named by their margin headings.
 - Every color pair a reader needs is 4.5:1 or better for text and 3:1 for UI parts.
+- Under `forced-colors: active` the checkbox is native and the tape and the time bar use the
+  system's text color.
 
 ## Copy
 
-Unchanged except the example exchange, the tab titles, the visually hidden interview heading, the
-countdown's "left", the time bar caption, and "Back to the first page" on the report dead ends.
-New copy has no em or en dashes and no apostrophes.
+Unchanged except the example exchange and its note, the tab titles, the visually hidden interview
+heading, the countdown's "left", the time bar caption, and "Back to the first page" on the report
+dead ends. New copy has no em or en dashes and no apostrophes.
 
 ## What this avoids
 
 A generic "clean, beautiful interview practice app" would likely use Inter or Geist on white, an
 indigo or violet accent, a centered hero with a big headline over a gradient, three feature cards
 with icons, rounded cards with soft shadows, a mic button with a glowing pulse, and a dashboard of
-score cards with circular progress rings. This design uses a grotesk with character and an italic
-serif tied to meaning, feather grey and one yellow with one meaning, a transcript excerpt where a
-slogan would go, no cards, a two lane tape instead of a glowing mic, and scores in the margin
-instead of rings.
+score cards with circular progress rings. Asked to avoid those, a generator lands on a second set
+of defaults: a bold, tightly tracked headline over an italic serif, a highlighter sweeping in on
+load, a pulsing status dot, a near-black UI-kit button with a 6px corner, a warm off-white page,
+and a glyph in a rounded colored square for an icon.
+
+This design uses a grotesk with character set at reading sizes, an upright serif tied to one
+meaning, cool grey and one yellow with one meaning, a transcript excerpt where a slogan would go,
+no cards, a two lane tape with a playhead instead of a glowing mic, scores set as a line of type in
+the margin instead of rings, and nothing that moves on its own.
+
+## Calls made after review
+
+Two reviews (one looking for what reads as generated, one for craft) were folded in. Where they
+disagreed, or where a finding was set aside, this is what was decided:
+
+- **The candidate's lane is ink, not slate.** Which lane a block sits in already says whose turn it
+  is, and the lane the candidate watches to check the mic should not be the faint one.
+- **Text selection is the system's, not the yellow.** Selecting the interviewer's question is not
+  evidence. The contrast problem a yellow selection had (slate text on it) goes with it.
+- **Page titles are 2rem everywhere**, including the report and stats, not 2.667rem.
+- **Tape lanes are 1.5rem**, between the 0.5rem blocks and 2rem lanes the two reviews proposed:
+  strong enough to be the page's main thing, not so heavy that turns read as a barcode.
+- **The dark highlight is `#776014`**, a step brighter than the `#6a5516` proposed, which still read
+  brown; ink on it is 5.0:1.
+- **The marker band keeps a stroke per line** (`clone`), with the 0.1em reach at each line's ends,
+  rather than one sliced strip: it reads as each line marked by hand.
+- **The checkbox tick stays a `::before`** on the `appearance: none` input rather than an SVG
+  background per theme: it draws in every current browser, and forced colors fall back to the
+  native box.
