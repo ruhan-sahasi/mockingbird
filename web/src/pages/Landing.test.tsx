@@ -56,6 +56,12 @@ describe('Landing', () => {
     expect(BANK).not.toContain(question)
   })
 
+  it('highlights the sentence that earned the example score, with the grader note beside it', () => {
+    const html = render()
+    expect(html).toMatch(/<mark>I wrote the checklist myself[^<]*\.<\/mark>/)
+    expect(html).toContain('<p class="example-note">Action, 3 of 4</p>')
+  })
+
   it('shows no limit message when there is no limit', () => {
     const html = render()
     expect(html).not.toContain('Come back tomorrow.')

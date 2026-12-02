@@ -6,7 +6,7 @@ import { useState } from 'react'
 import type { LimitReason } from '../api'
 import Masthead from '../Masthead'
 import { usePageTitle } from '../page'
-import Score from '../Score'
+import { MAX_SCORE } from '../Score'
 
 type Props = {
   phone: boolean
@@ -79,9 +79,10 @@ export default function Landing({ phone, limit, onStart }: Props) {
 }
 
 /**
- * One exchange as the report would mark it: a question, an answer, the sentence of the answer that
- * earned a score highlighted, and that score. The question is not one the interviewer asks
- * (server/data/questions.yaml), so the example never answers a question a visitor then gets.
+ * One exchange as the report would mark it: a question, an answer as it was spoken, the sentence
+ * that earned a score highlighted, and the grader's note on it in the margin beside that sentence.
+ * The question is not one the interviewer asks (server/data/questions.yaml), so the example never
+ * answers a question a visitor then gets.
  */
 function Example() {
   return (
@@ -91,19 +92,16 @@ function Example() {
       <p className="example-question">
         Tell me about a time you changed how your team did something.
       </p>
-      <div className="label">
-        <p className="speaker">Candidate</p>
-        <div className="example-score">
-          <p className="item-name">Action</p>
-          <Score score={3} />
-        </div>
+      <p className="speaker label">Candidate</p>
+      <div className="example-turn">
+        <blockquote className="example-answer">
+          <p>
+            “So our releases kept slipping, and I, I asked the team for two weeks to try smaller
+            ones. <mark>I wrote the checklist myself and ran the first four releases with it.</mark>”
+          </p>
+        </blockquote>
+        <p className="example-note">Action, 3 of {MAX_SCORE}</p>
       </div>
-      <blockquote className="example-answer">
-        <p>
-          “Our releases kept slipping, so I asked the team for two weeks to try smaller ones.{' '}
-          <mark>I wrote the checklist myself and ran the first four releases with it.</mark>”
-        </p>
-      </blockquote>
     </figure>
   )
 }

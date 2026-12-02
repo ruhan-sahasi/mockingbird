@@ -1,6 +1,5 @@
-// A score as the report shows it, and as the first page previews it: "3 of 4" in words, with four
-// steps beside it, the scored ones filled. The steps only repeat the words, so screen readers
-// skip them.
+// A score as the report shows it: "3 of 4" in words, with four steps beside it, the scored ones
+// filled. The steps only repeat the words, so screen readers skip them.
 
 export const MAX_SCORE = 4
 
