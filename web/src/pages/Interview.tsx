@@ -63,7 +63,7 @@ export default function Interview({ onLimit, onEnded }: Props) {
     return () => running.stop()
   }, [])
 
-  usePageTitle(ended(phase) ? 'Interview ended' : 'Interview in progress')
+  usePageTitle(interviewTitle(phase))
 
   const isLive = phase.name === 'live'
   useEffect(() => {
@@ -100,7 +100,7 @@ export function InterviewScreen({ phase, interviewer, candidate, now, onEnd }: S
     <main className="page interview">
       <Masthead as="text" />
       <h1 className="visually-hidden" tabIndex={-1}>
-        {ended(phase) ? 'Interview ended' : 'Interview in progress'}
+        {interviewTitle(phase)}
       </h1>
       {phase.name === 'failed' ? (
         <section className="ended">
@@ -249,9 +249,14 @@ function Countdown({ seconds }: { seconds: number }) {
   )
 }
 
-/** Whether the call is over before it could end normally, so the page says so. */
-function ended(phase: Phase): boolean {
-  return phase.name === 'failed'
+/**
+ * The page's name for a phase, in the tab title and in the heading screen readers land on. A call
+ * that failed after it went live is the only failure with a report; every other failure happened
+ * before the interview started.
+ */
+function interviewTitle(phase: Phase): string {
+  if (phase.name !== 'failed') return 'Interview in progress'
+  return phase.reportId === undefined ? 'Interview not started' : 'Interview ended'
 }
 
 const WAITING = {
