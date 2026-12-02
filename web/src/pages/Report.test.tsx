@@ -127,6 +127,22 @@ describe('ReportView', () => {
     expect(text).not.toContain('There is no report')
   })
 
+  it.each(['not_found', 'no_answers', 'grading_failed'] as const)(
+    'gives a %s report a way back, since nothing more will come',
+    (status) => {
+      const shown: Shown =
+        status === 'not_found' ? { status } : { status, questions: [] }
+      const { html, text } = render(shown)
+      expect(text).toContain('Back to the first page')
+      expect(html).toContain('href="#/"')
+    },
+  )
+
+  it('offers no way back while the report is still coming', () => {
+    expect(render({ status: 'grading' }).text).not.toContain('Back to the first page')
+    expect(render({ status: 'not_yet' }).text).not.toContain('Back to the first page')
+  })
+
   it('says a check failed while it is still looking', () => {
     const html = renderToStaticMarkup(<ReportView result={{ status: 'not_yet' }} retrying />)
     expect(html).toContain('Still trying.')

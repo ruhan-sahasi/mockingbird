@@ -4,11 +4,15 @@
 // The page can be opened before the server has marked the interview ended, and until then the
 // server says 404. pollReport keeps asking through those for a while (NOT_FOUND_GRACE_MS), and
 // the page says it is still looking rather than that there is no report.
+//
+// When the report arrives on a page that was waiting for it, focus moves to its first line, so a
+// screen reader says the report is there.
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type Ref } from 'react'
 import { pollReport, type ItemReport, type QuestionReport, type ReportResult } from '../api'
 import Masthead from '../Masthead'
 import { usePageTitle } from '../page'
+import { LANDING_HASH } from '../route'
 import Score from '../Score'
 
 /** What the page shows: an answer from the server, or "not_yet" for a 404 within the grace. */
@@ -19,6 +23,13 @@ export default function Report({ id }: { id: string }) {
   const [result, setResult] = useState<Shown | null>(null)
   const [retrying, setRetrying] = useState(false)
   usePageTitle('Your report')
+
+  const lede = useRef<HTMLParagraphElement>(null)
+  const waited = useRef(false)
+  useEffect(() => {
+    if (result?.status === 'grading' || result?.status === 'not_yet') waited.current = true
+    else if (result?.status === 'graded' && waited.current) lede.current?.focus()
+  }, [result])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -41,7 +52,7 @@ export default function Report({ id }: { id: string }) {
   return (
     <main className="page report">
       <Masthead />
-      <ReportView result={result} retrying={retrying} />
+      <ReportView result={result} retrying={retrying} ledeRef={lede} />
     </main>
   )
 }
@@ -57,14 +68,17 @@ const ITEM_NAMES: Record<string, string> = {
 
 /**
  * The report, or what to say while there is none. `result` is null before the server has
- * answered, and `retrying` says the last request failed.
+ * answered, and `retrying` says the last request failed. `ledeRef` is the report's first line,
+ * which takes focus when the report arrives.
  */
 export function ReportView({
   result,
   retrying = false,
+  ledeRef,
 }: {
   result: Shown | null
   retrying?: boolean
+  ledeRef?: Ref<HTMLParagraphElement>
 }) {
   return (
     <>
@@ -75,7 +89,7 @@ export function ReportView({
         retrying && <p className="notice">{RETRYING}</p>
       ) : result.status === 'graded' ? (
         <>
-          <p className="lede">
+          <p className="lede" ref={ledeRef} tabIndex={-1}>
             Each answer is scored from 1 to 4 on six parts of a strong answer. A score is shown only
             when words you said back it up, and those words are quoted under it.
           </p>
@@ -83,12 +97,22 @@ export function ReportView({
             <Question key={question.question_idx} question={question} />
           ))}
         </>
+      ) : result.status === 'grading' || result.status === 'not_yet' ? (
+        <div className="report-status">
+          <p className="presence" data-waiting="true" role="status">
+            <span className="presence-dot" aria-hidden="true" />
+            {STATUS_SENTENCES[result.status]}
+          </p>
+          {retrying && <p className="hint">{RETRYING}</p>}
+        </div>
       ) : (
-        <div className="notice" role="status">
-          <p>{STATUS_SENTENCES[result.status]}</p>
-          {(result.status === 'grading' || result.status === 'not_yet') && retrying && (
-            <p className="hint">{RETRYING}</p>
-          )}
+        <div className="report-status">
+          <p className="notice" role="status">
+            {STATUS_SENTENCES[result.status]}
+          </p>
+          <p className="call-leave">
+            <a href={LANDING_HASH}>Back to the first page</a>
+          </p>
         </div>
       )}
     </>
