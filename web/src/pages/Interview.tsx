@@ -101,16 +101,18 @@ export function InterviewScreen({ phase, interviewer, candidate, now, onEnd }: S
         {ended(phase) ? 'Interview ended' : 'Interview in progress'}
       </h1>
       {phase.name === 'failed' ? (
-        <section className="notice" role="alert">
-          <p>{phase.message}</p>
-          {phase.reportId !== undefined && (
-            <p>
-              <a href={reportHash(phase.reportId)}>See the report</a>
-            </p>
-          )}
-          <p>
-            <a href={LANDING_HASH}>Back to the first page</a>
+        <section className="ended">
+          <p className="notice" role="alert">
+            {phase.message}
           </p>
+          <div className="ended-ways">
+            {phase.reportId !== undefined && (
+              <a className="button" href={reportHash(phase.reportId)}>
+                See the report
+              </a>
+            )}
+            <a href={LANDING_HASH}>Back to the first page</a>
+          </div>
         </section>
       ) : phase.name === 'live' ? (
         <section className="call span">
@@ -141,6 +143,13 @@ export function InterviewScreen({ phase, interviewer, candidate, now, onEnd }: S
             <span className="presence-dot" aria-hidden="true" />
             {WAITING[phase.name]}
           </p>
+          {/* Nothing has started while the browser asks for the mic, so leaving costs nothing:
+              the page lets go of the mic and the demo stays unused. */}
+          {phase.name === 'mic' && (
+            <p className="call-leave">
+              <a href={LANDING_HASH}>Back to the first page</a>
+            </p>
+          )}
           {phase.name === 'calling' && (
             <div className="call-end">
               <button type="button" className="button button-quiet" onClick={onEnd}>

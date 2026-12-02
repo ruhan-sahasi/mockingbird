@@ -623,6 +623,24 @@ li {
   color: var(--slate);
 }
 
+.call-leave {
+  margin-top: 1.5rem;
+}
+
+/* A call that ended early: what happened, then the way on. The report comes first when there is
+   one, since what was said before the drop is still graded. */
+.ended .notice {
+  margin-top: 0;
+}
+
+.ended-ways {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
 /* Report */
 
 .report-title {
