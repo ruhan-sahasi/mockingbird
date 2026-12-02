@@ -6,12 +6,16 @@
 :root {
   color-scheme: light dark;
 
-  --paper: #ffffff;
-  --ink: #1f2328;
-  --muted: #5c646c;
-  --rule: #dde1e5;
-  --accent: #0b6b61;
-  --on-accent: #ffffff;
+  /* From the Northern Mockingbird: grey plumage, charcoal wings, white wing patches and a pale
+     yellow eye. The yellow is the only color, and it means one thing: words the candidate said
+     that earned a score. What can be pressed is ink, not a brand color. */
+  --paper: #f1f2ee; /* feather grey */
+  --ink: #1c1e1d; /* charcoal */
+  --slate: #5b625e; /* secondary text, 5.6:1 on paper */
+  --mid: #878d88; /* empty meter steps and the candidate's lane, 3:1 on paper */
+  --rule: #d3d7d0; /* lines nobody has to see to read the page */
+  --iris: #f2d35b; /* the eye: only ever a fill behind ink text */
+  --wing: #ffffff; /* the white wing patch: the checkbox face */
 
   --sans: 'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --serif: 'Newsreader Variable', Georgia, serif;
@@ -31,13 +35,20 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #15181b;
-    --ink: #e6e9ec;
-    --muted: #9aa2aa;
-    --rule: #30353a;
-    --accent: #5ec2b4;
-    --on-accent: #08231f;
+    --paper: #1a1c1b;
+    --ink: #e8eae5;
+    --slate: #9ca39e;
+    --mid: #636864;
+    --rule: #343835;
+    /* The yellow at 30% over the paper, as a solid color so overlapping marks never double up. */
+    --iris: #5b532e;
+    --wing: #232624;
   }
+}
+
+::selection {
+  background: var(--iris);
+  color: var(--ink);
 }
 
 body {
@@ -47,13 +58,13 @@ body {
 }
 
 a {
-  color: var(--accent);
+  color: var(--ink);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -107,7 +118,7 @@ li {
 .hint {
   margin-top: 0.75rem;
   font-size: var(--text-small);
-  color: var(--muted);
+  color: var(--slate);
 }
 
 .notice {
@@ -130,18 +141,18 @@ li {
   padding: 0.8rem 1.4rem;
   border: 0;
   border-radius: 0.375rem;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--ink);
+  color: var(--paper);
   cursor: pointer;
 }
 
 .button:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--accent) 85%, var(--ink));
+  background: color-mix(in srgb, var(--ink) 85%, var(--ink));
 }
 
 .button:disabled {
   background: var(--rule);
-  color: var(--muted);
+  color: var(--slate);
   cursor: not-allowed;
 }
 
@@ -167,7 +178,7 @@ li {
 
 .headphones {
   margin-top: 1.5rem;
-  color: var(--muted);
+  color: var(--slate);
   max-width: 34rem;
 }
 
@@ -190,7 +201,7 @@ li {
   width: 1.2rem;
   height: 1.2rem;
   margin: 0.2rem 0 0;
-  accent-color: var(--accent);
+  accent-color: var(--ink);
   cursor: pointer;
 }
 
@@ -213,7 +224,7 @@ li {
   width: 0.875rem;
   height: 0.875rem;
   box-sizing: border-box;
-  border: 2px solid var(--muted);
+  border: 2px solid var(--slate);
   border-radius: 50%;
 }
 
@@ -222,15 +233,15 @@ li {
 }
 
 .presence[data-speaking='true'] .presence-dot {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--ink);
+  background: var(--ink);
 }
 
 .presence[data-speaking='true'] .presence-dot::after {
   content: '';
   position: absolute;
   inset: -2px;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--ink);
   border-radius: 50%;
   animation: ripple 1.8s ease-out infinite;
 }
@@ -275,7 +286,7 @@ li {
 
 .clock-label {
   margin-top: 0.75rem;
-  color: var(--muted);
+  color: var(--slate);
 }
 
 .call > .presence[data-waiting='true'] {
@@ -285,7 +296,7 @@ li {
 .call .note {
   margin-top: 1.5rem;
   font-size: var(--text-small);
-  color: var(--muted);
+  color: var(--slate);
 }
 
 /* Report */
@@ -301,7 +312,7 @@ li {
   margin-top: 1rem;
   font-size: 1rem;
   line-height: 1.55;
-  color: var(--muted);
+  color: var(--slate);
 }
 
 .question {
@@ -313,7 +324,7 @@ li {
 .question-number {
   font-size: var(--text-small);
   font-weight: 500;
-  color: var(--muted);
+  color: var(--slate);
 }
 
 .question-text {
@@ -363,7 +374,7 @@ li {
 .score-of {
   margin-left: 0.3rem;
   font-size: var(--text-small);
-  color: var(--muted);
+  color: var(--slate);
 }
 
 .meter {
@@ -377,16 +388,16 @@ li {
   width: 0.875rem;
   height: 0.375rem;
   border-radius: 1px;
-  background: var(--rule);
+  background: var(--mid);
 }
 
 .meter-step[data-filled='true'] {
-  background: var(--accent);
+  background: var(--ink);
 }
 
 .score-missing {
   font-size: var(--text-small);
-  color: var(--muted);
+  color: var(--slate);
 }
 
 .quotes {
@@ -421,7 +432,7 @@ li {
 .stats .lede {
   margin-top: 1rem;
   font-size: 1rem;
-  color: var(--muted);
+  color: var(--slate);
 }
 
 .stats-table {
@@ -454,7 +465,7 @@ li {
   border-bottom: 2px solid var(--ink);
   font-size: var(--text-small);
   font-weight: 500;
-  color: var(--muted);
+  color: var(--slate);
 }
 
 .stats-table tbody th {
