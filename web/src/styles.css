@@ -498,6 +498,26 @@ li {
   font-variant-numeric: normal;
 }
 
+/* The longest status and the longest time left ("20:00 left") need about 442px side by side, so
+   below 31em (496px) the time always takes its own line, at the right over the tape's end. The
+   head then keeps one height whatever the status says, and the tape and End stay still. Below
+   23em (368px) the longest status needs two lines, so the status keeps room for two. */
+@media (width < 31em) {
+  .call-head .call-status {
+    flex-basis: 100%;
+  }
+
+  .clock {
+    margin-left: auto;
+  }
+}
+
+@media (width < 23em) {
+  .call-head .call-status {
+    min-height: calc(2 * 1.3em);
+  }
+}
+
 /* The tape: three rows across the main column, the interviewer's lane, the line, and the
    candidate's lane, with the lane names hanging in the margin, each centered on its lane. Both
    voices are ink: which lane a block sits in already says whose it is. */
