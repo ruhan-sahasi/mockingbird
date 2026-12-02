@@ -3,8 +3,9 @@
 //
 // While the call is live the page says who is speaking and how much time is left, and draws the
 // tape: the whole call left to right, each voice's turns in its own lane, and a playhead at now
-// (tape.ts). It follows the audio, not timers: the interviewer's turns come from the speakers and
-// the candidate's from the mic's VAD.
+// (tape.ts). Screen readers, which skip the tape, get a sentence on whether the mic has heard the
+// candidate. It follows the audio, not timers: the interviewer's turns come from the speakers and
+// the server's cut-ins, and the candidate's from the mic's VAD.
 
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { startInterview, wsUrl, type LimitReason } from '../api'
@@ -120,6 +121,7 @@ export function InterviewScreen({ phase, interviewer, candidate, now, onEnd }: S
         <section className="call span">
           <div className="call-head">
             <Status interviewer={interviewer} now={now} />
+            <p className="visually-hidden">{heard(candidate)}</p>
             <p className="clock" role="timer" aria-live="off">
               <Countdown seconds={secondsLeft(phase.capS, phase.startedAt, now)} />{' '}
               <span className="clock-label">left</span>
@@ -168,7 +170,7 @@ export function InterviewScreen({ phase, interviewer, candidate, now, onEnd }: S
  * Who has the floor while the call is live, in words. Until the interviewer has first been heard
  * it is still being called, even though the clock has started with the call's audio. After that
  * the interviewer counts as speaking until it has been quiet for HOLD_MS, or until the candidate
- * cuts it off. Whether the mic hears the candidate shows on the tape.
+ * cuts it off.
  */
 function Status({ interviewer, now }: { interviewer: readonly Turn[]; now: number }) {
   if (interviewer.length === 0) {
@@ -190,8 +192,8 @@ function Status({ interviewer, now }: { interviewer: readonly Turn[]; now: numbe
  * line and the rest a thin one that ends at the cap, and a playhead stands at now. The
  * interviewer's turns sit above the line and the candidate's below it. A turn still going ends at
  * the playhead and is drawn at least 0.375rem wide, so a voice shows the moment it starts, even
- * when a second of a long call is under a pixel. Screen readers skip the tape: the status line
- * and the countdown say in words what it shows.
+ * when a second of a long call is under a pixel. Screen readers skip the tape: the status line,
+ * a sentence on whether the mic has heard the candidate, and the countdown say it in words.
  */
 function Tape({
   capMs,
@@ -257,6 +259,14 @@ function Countdown({ seconds }: { seconds: number }) {
 function interviewTitle(phase: Phase): string {
   if (phase.name !== 'failed') return 'Interview in progress'
   return phase.reportId === undefined ? 'Interview not started' : 'Interview ended'
+}
+
+/**
+ * Whether the mic has heard the candidate, for screen readers, which skip the tape. It is not a
+ * live region: it is there to be read when wanted, never spoken over the interviewer.
+ */
+function heard(candidate: readonly Turn[]): string {
+  return candidate.length === 0 ? 'The mic has not heard you yet.' : 'The mic has heard you.'
 }
 
 const WAITING = {

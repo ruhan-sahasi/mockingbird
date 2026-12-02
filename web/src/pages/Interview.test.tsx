@@ -81,6 +81,12 @@ describe('InterviewScreen during the call', () => {
     expect(status(cut)).toBe('Listening')
   })
 
+  it('tells screen readers whether the mic has heard the candidate, without announcing it', () => {
+    expect(render(LIVE)).toContain('<p class="visually-hidden">The mic has not heard you yet.</p>')
+    const heard = render(LIVE, { candidate: [{ from: 50_000, to: 60_000 }] })
+    expect(heard).toContain('<p class="visually-hidden">The mic has heard you.</p>')
+  })
+
   it('shows the time left with its colon set apart, in a timer that is not read out', () => {
     expect(render(LIVE)).toContain(
       '<p class="clock" role="timer" aria-live="off"><span class="clock-time">3' +
