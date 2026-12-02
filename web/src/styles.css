@@ -51,6 +51,18 @@
   color: var(--ink);
 }
 
+/* The highlight: a marker stroke behind words the candidate said that earned a score. It runs
+   from a little above the x-height to just under the baseline, not a full box, reaches a hair
+   past the first and last letter, and a quote that wraps keeps it on every line. */
+mark {
+  margin: 0 -0.1em;
+  padding: 0 0.1em;
+  color: inherit;
+  background: linear-gradient(transparent 18%, var(--iris) 18%, var(--iris) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 body {
   margin: 0;
   background: var(--paper);
@@ -286,14 +298,16 @@ li {
 }
 
 
+/* Here the mark is drawn once, as one strip that runs along the words line after line, like a
+   marker, so its lines are not cloned. */
 .example-answer mark {
-  color: inherit;
-  background: linear-gradient(transparent 18%, var(--iris) 18%, var(--iris) 92%, transparent 92%)
-    no-repeat 0 0 / 100% 100%;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   animation: sweep 600ms cubic-bezier(0.3, 0.6, 0.3, 1) 400ms both;
 }
 
-/* The fill runs along the marked words as one strip, line after line, like a marker. */
 @keyframes sweep {
   from {
     background-size: 0 100%;

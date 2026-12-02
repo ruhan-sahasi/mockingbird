@@ -137,7 +137,7 @@ function Item({ item }: { item: ItemReport }) {
           <ul className="quotes" aria-label="What you said">
             {item.quotes.map((quote, i) => (
               <li key={i} className="quote">
-                “{quote}”
+                “<mark>{quote}</mark>”
               </li>
             ))}
           </ul>
