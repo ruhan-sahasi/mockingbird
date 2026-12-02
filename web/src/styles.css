@@ -59,6 +59,16 @@ mark {
   box-decoration-break: clone;
 }
 
+/* Where the system sets the colors it drops background images, and the highlight is one, so the
+   highlight takes the system's own colors for marked text instead. */
+@media (forced-colors: active) {
+  mark {
+    forced-color-adjust: none;
+    background: Mark;
+    color: MarkText;
+  }
+}
+
 body {
   margin: 0;
   background: var(--paper);
@@ -250,6 +260,18 @@ li {
   background: transparent;
   color: var(--ink);
   box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* Where the system sets the colors, the fill and the inset outlines are gone, so every button
+   gets a border instead, gray while it is disabled. */
+@media (forced-colors: active) {
+  .button {
+    border: 2px solid ButtonText;
+  }
+
+  .button:disabled {
+    border-color: GrayText;
+  }
 }
 
 /* Landing. It opens on an example exchange set the way the report marks one: both voices at one
