@@ -940,9 +940,10 @@ li {
     margin-bottom: 0.75rem;
   }
 
-  /* Four columns need about 21rem of small type: a 360px phone has it once the row names may
-     break with a hyphen. Anything narrower scrolls the table sideways rather than the page. */
-  .stats-section {
+  /* Four columns of small type need 311px once the row names may break with a hyphen, which a
+     360px phone has (315px). Anything narrower scrolls the table sideways in its box, not the
+     page. */
+  .stats-scroll {
     overflow-x: auto;
   }
 

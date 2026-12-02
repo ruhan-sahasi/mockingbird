@@ -120,13 +120,17 @@ describe('StatsView', () => {
     expect(render(null).text).toBe('Latency')
   })
 
-  it('names each table with a heading the table points to', () => {
+  it('names each table with the heading beside it, in a box the page can scroll', () => {
     const { html } = render(STATS)
-    for (const name of ['Measured in the browser', 'Server hops']) {
-      const id = new RegExp(`<h2[^>]* id="([^"]+)"[^>]*>${name}</h2>`).exec(html)?.[1]
-      expect(id).toBeTruthy()
-      expect(html).toMatch(new RegExp(`<table class="stats-table[^"]*" aria-labelledby="${id}">`))
-    }
+    // The heading's id, then the same id on the table right after it. The box around the table
+    // is plain until a narrow screen makes it scroll.
+    const named = (name: string, table: string) =>
+      new RegExp(
+        `<h2 class="stats-name label" id="([^"]+)">${name}</h2>` +
+          `<div class="stats-scroll"><table class="${table}" aria-labelledby="\\1">`,
+      )
+    expect(html).toMatch(named('Measured in the browser', 'stats-table'))
+    expect(html).toMatch(named('Server hops', 'stats-table stats-hops'))
   })
 
   it('draws the hop medians as one bar, in hop order, sized as the table shows them', () => {
@@ -143,7 +147,10 @@ describe('StatsView', () => {
 
   it('hides the bar itself from screen readers, which read the table and the caption', () => {
     const { html } = render(STATS)
-    expect(html).toMatch(/<p class="time-bar-caption">[^<]*<\/p><div aria-hidden="true">/)
+    expect(html).toContain(
+      '<div class="time-bar"><p class="time-bar-caption">Sum of the five hop medians: 1801 ms' +
+        '</p><div aria-hidden="true">',
+    )
   })
 
   it('draws no part for a hop that rounds to 0 ms, and keeps the other numbers', () => {

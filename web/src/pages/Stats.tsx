@@ -6,7 +6,7 @@
 //
 // The numbers are about all the calls together, so the page needs no Start and names no one.
 
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { getStats, type Spread, type Stats as StatsData } from '../api'
 import Masthead from '../Masthead'
 import { usePageTitle } from '../page'
@@ -80,44 +80,48 @@ export function StatsView({
             <h2 className="stats-name label" id={browserId}>
               Measured in the browser
             </h2>
-            <table className="stats-table" aria-labelledby={browserId}>
-              <thead>
-                <tr>
-                  <th scope="col">Measure</th>
-                  <th scope="col">Median</th>
-                  <th scope="col">95th percentile</th>
-                  <th scope="col">Turns measured</th>
-                </tr>
-              </thead>
-              <tbody>
-                <SpreadRow
-                  label="End of speech to interviewer audible"
-                  spread={stats.stop_to_audible_ms}
-                />
-                <SpreadRow label="Interrupt to silence" spread={stats.interrupt_to_silence_ms} />
-              </tbody>
-            </table>
+            <Scroller labelledBy={browserId}>
+              <table className="stats-table" aria-labelledby={browserId}>
+                <thead>
+                  <tr>
+                    <th scope="col">Measure</th>
+                    <th scope="col">Median</th>
+                    <th scope="col">95th percentile</th>
+                    <th scope="col">Turns measured</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <SpreadRow
+                    label="End of speech to interviewer audible"
+                    spread={stats.stop_to_audible_ms}
+                  />
+                  <SpreadRow label="Interrupt to silence" spread={stats.interrupt_to_silence_ms} />
+                </tbody>
+              </table>
+            </Scroller>
           </section>
           <section className="stats-section span">
             <h2 className="stats-name label" id={hopsId}>
               Server hops
             </h2>
-            <table className="stats-table stats-hops" aria-labelledby={hopsId}>
-              <thead>
-                <tr>
-                  <th scope="col">Hop</th>
-                  <th scope="col">Median</th>
-                </tr>
-              </thead>
-              <tbody>
-                {HOPS.map(([hop, label]) => (
-                  <tr key={hop}>
-                    <th scope="row">{label}</th>
-                    <td>{ms(stats.hops_ms[hop])}</td>
+            <Scroller labelledBy={hopsId}>
+              <table className="stats-table stats-hops" aria-labelledby={hopsId}>
+                <thead>
+                  <tr>
+                    <th scope="col">Hop</th>
+                    <th scope="col">Median</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {HOPS.map(([hop, label]) => (
+                    <tr key={hop}>
+                      <th scope="row">{label}</th>
+                      <td>{ms(stats.hops_ms[hop])}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Scroller>
             <TimeBar medians={HOPS.map(([hop]) => stats.hops_ms[hop])} />
           </section>
           <p className="stats-note">
@@ -134,6 +138,36 @@ export function StatsView({
         </>
       )}
     </>
+  )
+}
+
+/**
+ * A box around a table that may be wider than a narrow screen, which scrolls it sideways (in one
+ * column). While the table is wider than the box, the box is a region named like the table that
+ * the keyboard can reach and scroll: Safari gives a scrolling box no focus by itself. Otherwise
+ * it is a plain box, and no stop for the keyboard.
+ */
+function Scroller({ labelledBy, children }: { labelledBy: string; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null)
+  const [scrolls, setScrolls] = useState(false)
+  useEffect(() => {
+    const element = box.current
+    if (element === null) return
+    const observer = new ResizeObserver(() => {
+      setScrolls(element.scrollWidth > element.clientWidth)
+    })
+    observer.observe(element)
+    for (const child of element.children) observer.observe(child)
+    return () => observer.disconnect()
+  }, [])
+  return (
+    <div
+      ref={box}
+      className="stats-scroll"
+      {...(scrolls && { tabIndex: 0, role: 'region', 'aria-labelledby': labelledBy })}
+    >
+      {children}
+    </div>
   )
 }
 
