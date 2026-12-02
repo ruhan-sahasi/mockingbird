@@ -1,6 +1,13 @@
+import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import Landing from './Landing'
+
+// Every question the interviewer can ask (server/questions.py loads it).
+const BANK = readFileSync(
+  new URL('../../../server/data/questions.yaml', import.meta.url),
+  'utf8',
+)
 
 const CONSENT =
   'Your voice is recorded and sent to Vapi and Claude to run and grade this interview. Recordings are deleted after 7 days. Nothing is shared publicly.'
@@ -37,6 +44,16 @@ describe('Landing', () => {
     ['daily_budget', 'The demo is resting for today. Come back tomorrow.'],
   ] as const)('shows the %s message', (limit, message) => {
     expect(render({ limit })).toContain(message)
+  })
+
+  it('captions the example exchange as an example, so it never reads as a live question', () => {
+    expect(render()).toMatch(/<figcaption[^>]*>An example exchange<\/figcaption>/)
+  })
+
+  it('asks no example question the interviewer really asks, so it never answers one in advance', () => {
+    const question = /class="example-question">([^<]+)</.exec(render())?.[1].trim()
+    expect(question).toMatch(/^Tell me about a time .+\.$/)
+    expect(BANK).not.toContain(question)
   })
 
   it('shows no limit message when there is no limit', () => {

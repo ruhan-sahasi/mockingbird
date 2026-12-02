@@ -132,7 +132,7 @@ li {
   column-gap: var(--gutter);
   justify-content: center;
   align-content: start;
-  padding: 2.5rem 1.25rem 5rem;
+  padding: 2rem 1.25rem 5rem;
 }
 
 @media (max-width: 44rem) {
@@ -168,7 +168,7 @@ li {
 }
 
 .masthead {
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .wordmark {
@@ -181,23 +181,17 @@ li {
   text-decoration: none;
 }
 
-.lede {
-  font-size: clamp(1.167rem, 4.5vw, 1.333rem);
-  line-height: 1.45;
-  max-width: 34rem;
-}
-
 .hint {
   margin-top: 0.75rem;
   font-size: var(--text-small);
   color: var(--slate);
 }
 
+/* One or two sentences in place of what a page would show: a limit, a status, a failure. */
 .notice {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--rule);
-  font-size: 1.167rem;
+  margin-top: 2rem;
+  font-size: var(--text-lede);
+  line-height: 1.5;
   max-width: 34rem;
 }
 
@@ -249,18 +243,130 @@ li {
   background: color-mix(in srgb, var(--ink) 7%, transparent);
 }
 
-/* Landing */
+/* Landing. It opens on an example exchange set as the report would mark it, captioned as an
+   example so it never reads as a question asked live. The sentence that earned the score is
+   highlighted once, as if by hand, and its score hangs under the speaker's name. */
+
+.example {
+  margin: 0;
+}
+
+.example-caption,
+.speaker {
+  font-size: var(--text-small);
+  color: var(--slate);
+}
+
+.example-question {
+  margin-top: 0.5rem;
+  font-size: clamp(1.75rem, 1rem + 3vw, var(--text-title));
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.example-answer {
+  margin: 1.5rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--text-large);
+  line-height: 1.45;
+  /* The opening quote mark hangs, so the words line up with the question above. */
+  text-indent: -0.4em;
+}
+
+.example-score {
+  margin-top: 0.5rem;
+}
+
+.example-score .item-name {
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.example-score .score-value {
+  font-size: var(--text-lede);
+}
+
+.example-answer mark {
+  color: inherit;
+  background: linear-gradient(transparent 18%, var(--iris) 18%, var(--iris) 92%, transparent 92%)
+    no-repeat 0 0 / 100% 100%;
+  animation: sweep 600ms cubic-bezier(0.3, 0.6, 0.3, 1) 400ms both;
+}
+
+/* The fill runs along the marked words as one strip, line after line, like a marker. */
+@keyframes sweep {
+  from {
+    background-size: 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .example-answer mark {
+    animation: none;
+  }
+}
+
+/* In one column each speaker's name sits above their words, with room to tell the turns apart. */
+@media (max-width: 44rem) {
+  .example > .label {
+    margin-top: 1.5rem;
+  }
+
+  .example-question {
+    margin-top: 0.25rem;
+  }
+
+  .example-answer {
+    margin-top: 0.75rem;
+  }
+}
+
+.landing .lede {
+  margin-top: 2rem;
+  font-size: var(--text-lede);
+  line-height: 1.5;
+}
 
 .headphones {
-  margin-top: 1.5rem;
+  margin-top: 0.75rem;
   color: var(--slate);
-  max-width: 34rem;
+}
+
+/* On a phone the laptop message comes first, under the wordmark. */
+.masthead + .notice {
+  margin: 0 0 2.5rem;
 }
 
 .start {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--rule);
+  margin-top: 1.5rem;
+}
+
+/* On a short screen (a 1366 by 768 laptop, say) the example and the text under it give up some
+   size, so Start is still in view when the page opens. */
+@media (max-height: 780px) and (min-width: 44rem) {
+  .landing {
+    padding-top: 1.5rem;
+  }
+
+  .landing .masthead {
+    margin-bottom: 1.5rem;
+  }
+
+  .example-question {
+    font-size: 2.25rem;
+  }
+
+  .example-answer {
+    margin-top: 1.25rem;
+  }
+
+  .landing .lede {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+  }
 }
 
 .consent {
@@ -268,7 +374,8 @@ li {
   grid-template-columns: auto 1fr;
   gap: 0.75rem;
   align-items: start;
-  max-width: 32rem;
+  font-size: var(--text-small);
+  line-height: 1.5;
   cursor: pointer;
 }
 
@@ -315,8 +422,16 @@ li {
   }
 }
 
-.start .button {
-  margin-top: 1.75rem;
+.start-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.start-row .hint {
+  margin: 0;
 }
 
 /* Interview */

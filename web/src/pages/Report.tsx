@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react'
 import { pollReport, type ItemReport, type QuestionReport, type ReportResult } from '../api'
 import Masthead from '../Masthead'
 import { usePageTitle } from '../page'
+import Score from '../Score'
 
 /** What the page shows: an answer from the server, or "not_yet" for a 404 within the grace. */
 export type Shown = ReportResult | { status: 'not_yet' }
@@ -53,8 +54,6 @@ const ITEM_NAMES: Record<string, string> = {
   specificity: 'Specificity',
   ownership: 'Ownership',
 }
-
-const MAX_SCORE = 4
 
 /**
  * The report, or what to say while there is none. `result` is null before the server has
@@ -127,11 +126,7 @@ function Item({ item }: { item: ItemReport }) {
       <div className="item-head label">
         <h3 className="item-name">{ITEM_NAMES[item.item] ?? item.item}</h3>
         {score !== null ? (
-          <p className="score">
-            <span className="score-value">{score}</span>
-            <span className="score-of"> of {MAX_SCORE}</span>
-            <Meter score={score} />
-          </p>
+          <Score score={score} />
         ) : (
           <p className="score score-missing">Not enough evidence</p>
         )}
@@ -149,15 +144,5 @@ function Item({ item }: { item: ItemReport }) {
         )}
       </div>
     </li>
-  )
-}
-
-function Meter({ score }: { score: number }) {
-  return (
-    <span className="meter" aria-hidden="true">
-      {Array.from({ length: MAX_SCORE }, (_, i) => (
-        <span key={i} className="meter-step" data-filled={i < score} />
-      ))}
-    </span>
   )
 }
