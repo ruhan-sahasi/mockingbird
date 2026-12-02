@@ -57,10 +57,17 @@ export default function Landing({ phone, limit, onStart }: Props) {
             />
             <span>{CONSENT}</span>
           </label>
-          <button type="submit" className="button" disabled={!consent}>
+          <button
+            type="submit"
+            className="button"
+            disabled={!consent}
+            aria-describedby="start-hint"
+          >
             Start the interview
           </button>
-          <p className="hint">Your browser will ask to use your microphone.</p>
+          <p className="hint" id="start-hint">
+            Your browser will ask to use your microphone.
+          </p>
         </form>
       )}
     </main>
