@@ -181,9 +181,9 @@ You                ##########     #####|
   even on a 20 minute call where a second is under a pixel. A finished turn is at least 2px wide.
   An empty lower lane while you talk means the mic is not hearing you.
 - The tape is `aria-hidden`. In words, the status line says who has the floor and the countdown
-  how long is left, and a visually hidden sentence says what the candidate's lane shows: "The mic
-  has not heard you yet." or "The mic has heard you." It is not a live region, so a screen reader
-  finds it when it looks, and is not interrupted by it at every turn. Under
+  how long is left, and a visually hidden sentence says whether the mic has heard the candidate
+  yet: "The mic has not heard you yet." or "The mic has heard you." It is not a live region, so a
+  screen reader finds it when it looks, and is not interrupted by it at every turn. Under
   `forced-colors: active` the tape is drawn in the system's text color.
 - **Honest status.** The player says the interviewer stopped after 0.4 s of quiet, which would flip
   the status to "Listening" between two sentences of one reply and cue the candidate to start.
@@ -345,10 +345,11 @@ down 1px while pressed. Nothing fades, slides, sweeps, breathes or pulses, on lo
 - The stats tables are named by their margin headings, and a table too wide for the screen can be
   scrolled from the keyboard.
 - Text is 4.5:1 or better against what it sits on, and every UI part a reader needs is 3:1 or
-  better. The highlight band is not held to 3:1 against the paper, and is never the only sign: it
-  is a fill behind text (1.25:1 against the paper in light, 2.83:1 in dark), the text on it is
-  11.3:1 (5.0:1 in dark), and it still shows in grayscale. In the report the same words are also
-  quoted, in the serif, in a list named "What you said".
+  better. The highlight band is not held to 3:1 against the paper: it is a fill behind text
+  (1.25:1 against the paper in light, 2.83:1 in dark), the text on it is 11.3:1 (5.0:1 in dark),
+  and it still shows in grayscale. In the report it is never the only sign, since the same words
+  are also quoted, in the serif, in a list named "What you said". On the landing example it is
+  the only mark of the scored sentence, a cost recorded under Calls made after review.
 - Under `forced-colors: active` the checkbox is native; the tape and the time bar use the
   system's text color; the highlight uses the system's `Mark` and `MarkText`; and buttons, whose
   fill the system drops, get a 2px `ButtonText` border (`GrayText` when disabled).
@@ -402,7 +403,7 @@ written into the sections above. One finding was decided rather than fixed:
 
 - **The highlight stays pale.** One reviewer measured the band at 1.25:1 against the paper and
   asked for a stronger fill; another found it right as it is. It stays: it is a fill behind text,
-  not a sign that must be seen on its own; the text on it is 11.3:1; it still shows in grayscale
-  (L* 85 against the paper's 93.5); and in the report the same words are quoted, in the serif, in
-  a named list. If this is wrong, the cost is on the landing example, where a reader with no hue
-  vision may not tell which sentence the note scores.
+  and the text on it is 11.3:1; it still shows in grayscale (L* 85 against the paper's 93.5); and
+  in the report the same words are also quoted, in the serif, in a named list. On the landing
+  example the band alone marks the scored sentence, so that is where this costs if it is wrong: a
+  reader with no hue vision may not tell which sentence the note scores.

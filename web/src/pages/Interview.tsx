@@ -192,8 +192,9 @@ function Status({ interviewer, now }: { interviewer: readonly Turn[]; now: numbe
  * line and the rest a thin one that ends at the cap, and a playhead stands at now. The
  * interviewer's turns sit above the line and the candidate's below it. A turn still going ends at
  * the playhead and is drawn at least 0.375rem wide, so a voice shows the moment it starts, even
- * when a second of a long call is under a pixel. Screen readers skip the tape: the status line,
- * a sentence on whether the mic has heard the candidate, and the countdown say it in words.
+ * when a second of a long call is under a pixel. Screen readers skip the tape. In words, the
+ * status line says who has the floor, the countdown how long is left, and a sentence whether the
+ * mic has heard the candidate.
  */
 function Tape({
   capMs,
