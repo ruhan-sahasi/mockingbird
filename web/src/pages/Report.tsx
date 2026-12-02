@@ -7,7 +7,7 @@
 
 import { useEffect, useState } from 'react'
 import { pollReport, type ItemReport, type QuestionReport, type ReportResult } from '../api'
-import { LANDING_HASH } from '../route'
+import Masthead from '../Masthead'
 
 /** What the page shows: an answer from the server, or "not_yet" for a 404 within the grace. */
 export type Shown = ReportResult | { status: 'not_yet' }
@@ -37,11 +37,7 @@ export default function Report({ id }: { id: string }) {
 
   return (
     <main className="page report">
-      <header className="masthead">
-        <a className="wordmark" href={LANDING_HASH}>
-          Mockingbird
-        </a>
-      </header>
+      <Masthead />
       <ReportView result={result} retrying={retrying} />
     </main>
   )

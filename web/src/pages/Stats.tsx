@@ -7,7 +7,7 @@
 
 import { useEffect, useState } from 'react'
 import { getStats, type Spread, type Stats as StatsData } from '../api'
-import { LANDING_HASH } from '../route'
+import Masthead from '../Masthead'
 
 const DAYS = 7
 
@@ -26,11 +26,7 @@ export default function Stats() {
 
   return (
     <main className="page stats">
-      <header className="masthead">
-        <a className="wordmark" href={LANDING_HASH}>
-          Mockingbird
-        </a>
-      </header>
+      <Masthead />
       <StatsView stats={stats} failed={failed} />
     </main>
   )

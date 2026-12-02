@@ -7,6 +7,7 @@ import { startMic } from '../audio/mic'
 import { createPlayer } from '../audio/player'
 import { formatCountdown, secondsLeft } from '../countdown'
 import { runInterview, type Phase, type Session } from '../interviewSession'
+import Masthead from '../Masthead'
 import { LANDING_HASH, reportHash } from '../route'
 import { openSocket } from '../socket'
 
@@ -55,11 +56,29 @@ export default function Interview({ onLimit, onEnded }: Props) {
   }, [isLive])
 
   return (
+    <InterviewScreen
+      phase={phase}
+      speaking={speaking}
+      now={now}
+      onEnd={() => session.current?.end()}
+    />
+  )
+}
+
+type ScreenProps = {
+  phase: Phase
+  /** Whether the interviewer's voice is playing. */
+  speaking: boolean
+  /** The page clock (performance.now()), for the countdown. */
+  now: number
+  onEnd(): void
+}
+
+/** What the interview page draws for a phase of the call. It runs nothing itself. */
+export function InterviewScreen({ phase, speaking, now, onEnd }: ScreenProps) {
+  return (
     <main className="page interview">
-      <header className="masthead">
-        {/* Not a link: leaving this page ends the call. */}
-        <span className="wordmark">Mockingbird</span>
-      </header>
+      <Masthead link={false} />
       {phase.name === 'failed' ? (
         <section className="notice" role="alert">
           <p>{phase.message}</p>
@@ -97,7 +116,7 @@ export default function Interview({ onLimit, onEnded }: Props) {
             <button
               type="button"
               className="button button-quiet"
-              onClick={() => session.current?.end()}
+              onClick={onEnd}
             >
               End interview
             </button>
