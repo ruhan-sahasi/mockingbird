@@ -15,6 +15,7 @@ import { InterviewScreen } from './pages/Interview'
 import Landing from './pages/Landing'
 import { ReportView, type Shown } from './pages/Report'
 import { StatsView } from './pages/Stats'
+import type { Turn } from './tape'
 
 const GRADED: Report = {
   status: 'graded',
@@ -166,9 +167,39 @@ const NO_STATS: Stats = {
   consider_ducking: false,
 }
 
-// A demo call is 300 s. At 78 s in, 3:42 is left.
+// A demo call is 300 s. At 78 s in, 3:42 is left. Times are ms after the call went live.
 const LIVE = { name: 'live', capS: 300, startedAt: 0 } as const
 const NOW = 78_000
+const s = (seconds: number) => seconds * 1000
+
+// The interviewer opened, asked, and followed up twice; the candidate answered in between.
+const ASKED: Turn[] = [
+  { from: s(0.6), to: s(9) },
+  { from: s(23.5), to: s(31) },
+  { from: s(51), to: s(58.5) },
+]
+const ANSWERED: Turn[] = [
+  { from: s(10.2), to: s(22) },
+  { from: s(32.4), to: s(49.5) },
+  { from: s(59.8), to: s(76.5) },
+]
+// Late in the call: the same pattern carried on to 4:41 of 5:00.
+const LATE = 281_000
+const ASKED_LATE: Turn[] = [
+  ...ASKED,
+  { from: s(78), to: s(86) },
+  { from: s(130), to: s(137.5) },
+  { from: s(181), to: s(189) },
+  { from: s(236), to: s(244) },
+  { from: s(276), to: null },
+]
+const ANSWERED_LATE: Turn[] = [
+  ...ANSWERED,
+  { from: s(87.5), to: s(128) },
+  { from: s(139), to: s(179) },
+  { from: s(190.5), to: s(234) },
+  { from: s(245.5), to: s(274.5) },
+]
 
 function nothing() {}
 
@@ -196,25 +227,61 @@ const STATES: Record<string, () => ReactNode> = {
   'landing-visitor-limit': () => <Landing phone={false} limit="visitor_limit" onStart={nothing} />,
   'landing-daily-budget': () => <Landing phone={false} limit="daily_budget" onStart={nothing} />,
   'interview-mic': () => (
-    <InterviewScreen phase={{ name: 'mic' }} speaking={false} hearing={false} now={0} onEnd={nothing} />
+    <InterviewScreen phase={{ name: 'mic' }} interviewer={[]} candidate={[]} now={0} onEnd={nothing} />
   ),
   'interview-starting': () => (
-    <InterviewScreen phase={{ name: 'starting' }} speaking={false} hearing={false} now={0} onEnd={nothing} />
+    <InterviewScreen phase={{ name: 'starting' }} interviewer={[]} candidate={[]} now={0} onEnd={nothing} />
   ),
   'interview-calling': () => (
-    <InterviewScreen phase={{ name: 'calling' }} speaking={false} hearing={false} now={0} onEnd={nothing} />
+    <InterviewScreen phase={{ name: 'calling' }} interviewer={[]} candidate={[]} now={0} onEnd={nothing} />
+  ),
+  'interview-connected': () => (
+    <InterviewScreen
+      phase={LIVE}
+      interviewer={[]}
+      candidate={[]}
+      now={s(2)}
+      onEnd={nothing}
+    />
   ),
   'interview-listening': () => (
-    <InterviewScreen phase={LIVE} speaking={false} hearing={false} now={NOW} onEnd={nothing} />
+    <InterviewScreen
+      phase={LIVE}
+      interviewer={ASKED}
+      candidate={ANSWERED}
+      now={NOW}
+      onEnd={nothing}
+    />
   ),
   'interview-hearing': () => (
-    <InterviewScreen phase={LIVE} speaking={false} hearing now={NOW} onEnd={nothing} />
+    <InterviewScreen
+      phase={LIVE}
+      interviewer={ASKED}
+      candidate={[...ANSWERED.slice(0, -1), { from: s(59.8), to: null }]}
+      now={NOW}
+      onEnd={nothing}
+    />
   ),
   'interview-speaking': () => (
-    <InterviewScreen phase={LIVE} speaking hearing={false} now={NOW} onEnd={nothing} />
+    <InterviewScreen
+      phase={LIVE}
+      interviewer={[...ASKED, { from: s(77), to: null }]}
+      candidate={ANSWERED}
+      now={NOW}
+      onEnd={nothing}
+    />
+  ),
+  'interview-near-end': () => (
+    <InterviewScreen
+      phase={LIVE}
+      interviewer={ASKED_LATE}
+      candidate={ANSWERED_LATE}
+      now={LATE}
+      onEnd={nothing}
+    />
   ),
   'interview-ending': () => (
-    <InterviewScreen phase={{ name: 'ending' }} speaking={false} hearing={false} now={0} onEnd={nothing} />
+    <InterviewScreen phase={{ name: 'ending' }} interviewer={[]} candidate={[]} now={0} onEnd={nothing} />
   ),
   'interview-failed-with-report': () => (
     <InterviewScreen
@@ -224,8 +291,8 @@ const STATES: Record<string, () => ReactNode> = {
           'The connection dropped, so the interview ended early. What you said before that is still graded.',
         reportId: 'sample',
       }}
-      speaking={false}
-      hearing={false}
+      interviewer={[]}
+      candidate={[]}
       now={0}
       onEnd={nothing}
     />
@@ -237,8 +304,8 @@ const STATES: Record<string, () => ReactNode> = {
         message:
           'Microphone access is blocked for this page. Allow it in your browser’s site settings, then start again. No interview was started, so your demo is still unused.',
       }}
-      speaking={false}
-      hearing={false}
+      interviewer={[]}
+      candidate={[]}
       now={0}
       onEnd={nothing}
     />

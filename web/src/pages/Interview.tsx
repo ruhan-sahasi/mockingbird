@@ -1,5 +1,9 @@
 // The live interview page. What happens when (the mic first, then the speakers, the interview and
 // its socket; the End button; how the call can end) is in interviewSession.ts. This is the view.
+//
+// While the call is live the page shows who is speaking, the time left, and the tape: the whole
+// call left to right with each voice's turns marked (tape.ts). It follows the audio, not timers:
+// the interviewer's turns come from the speakers and the candidate's from the mic's VAD.
 
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { startInterview, wsUrl, type LimitReason } from '../api'
@@ -11,6 +15,7 @@ import Masthead from '../Masthead'
 import { usePageTitle } from '../page'
 import { LANDING_HASH, reportHash } from '../route'
 import { openSocket } from '../socket'
+import { HOLD_MS, marks, noteSpeaking, played, speakingAt, type Turn } from '../tape'
 
 type Props = {
   onLimit(reason: LimitReason): void
@@ -19,8 +24,8 @@ type Props = {
 
 export default function Interview({ onLimit, onEnded }: Props) {
   const [phase, setPhase] = useState<Phase>({ name: 'mic' })
-  const [speaking, setSpeaking] = useState(false)
-  const [hearing, setHearing] = useState(false)
+  const [interviewer, setInterviewer] = useState<readonly Turn[]>([])
+  const [candidate, setCandidate] = useState<readonly Turn[]>([])
   const [now, setNow] = useState(() => performance.now())
   const session = useRef<Session | null>(null)
 
@@ -41,8 +46,13 @@ export default function Interview({ onLimit, onEnded }: Props) {
       },
       {
         onPhase: setPhase,
-        onSpeaking: setSpeaking,
-        onCandidateSpeaking: (on) => setHearing(on),
+        onSpeaking: (on) => {
+          const at = performance.now()
+          setInterviewer((turns) => noteSpeaking(turns, on, at, HOLD_MS))
+        },
+        onCandidateSpeaking: (on, at) => {
+          setCandidate((turns) => noteSpeaking(turns, on, at, HOLD_MS))
+        },
         onLimit: (reason) => limitReached(reason),
         onEnded: (id) => callEnded(id),
       },
@@ -63,8 +73,8 @@ export default function Interview({ onLimit, onEnded }: Props) {
   return (
     <InterviewScreen
       phase={phase}
-      speaking={speaking}
-      hearing={hearing}
+      interviewer={interviewer}
+      candidate={candidate}
       now={now}
       onEnd={() => session.current?.end()}
     />
@@ -73,17 +83,17 @@ export default function Interview({ onLimit, onEnded }: Props) {
 
 type ScreenProps = {
   phase: Phase
-  /** Whether the interviewer's voice is playing. */
-  speaking: boolean
-  /** Whether the mic hears the candidate. */
-  hearing: boolean
-  /** The page clock (performance.now()), for the countdown. */
+  /** When the interviewer's voice was heard, from the speakers. */
+  interviewer: readonly Turn[]
+  /** When the mic heard the candidate, from its VAD. */
+  candidate: readonly Turn[]
+  /** The page clock (performance.now()), for the countdown and the tape. */
   now: number
   onEnd(): void
 }
 
 /** What the interview page draws for a phase of the call. It runs nothing itself. */
-export function InterviewScreen({ phase, speaking, hearing, now, onEnd }: ScreenProps) {
+export function InterviewScreen({ phase, interviewer, candidate, now, onEnd }: ScreenProps) {
   return (
     <main className="page interview">
       <Masthead as="text" />
@@ -102,42 +112,135 @@ export function InterviewScreen({ phase, speaking, hearing, now, onEnd }: Screen
             <a href={LANDING_HASH}>Back to the first page</a>
           </p>
         </section>
-      ) : (
-        <section className="call">
-          {phase.name === 'live' ? (
-            <>
-              <p className="presence" data-speaking={speaking} data-hearing={hearing}>
-                <span className="presence-dot" aria-hidden="true" />
-                {speaking ? 'The interviewer is speaking' : 'Listening'}
-              </p>
-              <p className="clock" role="timer" aria-live="off">
-                <span className="clock-time">
-                  {formatCountdown(secondsLeft(phase.capS, phase.startedAt, now))}
-                </span>
-                <span className="clock-label">left in this interview</span>
-              </p>
-            </>
-          ) : (
-            <p className="presence" data-waiting="true" role="status">
-              <span className="presence-dot" aria-hidden="true" />
-              {WAITING[phase.name]}
+      ) : phase.name === 'live' ? (
+        <section className="call span">
+          <div className="call-head">
+            <Status interviewer={interviewer} candidate={candidate} now={now} />
+            <p className="clock" role="timer" aria-live="off">
+              <Countdown seconds={secondsLeft(phase.capS, phase.startedAt, now)} />{' '}
+              <span className="clock-label">left</span>
             </p>
-          )}
-          {(phase.name === 'calling' || phase.name === 'live') && (
-            <button
-              type="button"
-              className="button button-quiet"
-              onClick={onEnd}
-            >
+          </div>
+          <Tape
+            capMs={phase.capS * 1000}
+            startedAt={phase.startedAt}
+            now={now}
+            interviewer={interviewer}
+            candidate={candidate}
+          />
+          <div className="call-end">
+            <button type="button" className="button button-quiet" onClick={onEnd}>
               End interview
             </button>
-          )}
-          {phase.name === 'live' && (
             <p className="note">You can talk over the interviewer. It stops and listens.</p>
+          </div>
+        </section>
+      ) : (
+        <section className="call">
+          <p className="presence" data-waiting="true" role="status">
+            <span className="presence-dot" aria-hidden="true" />
+            {WAITING[phase.name]}
+          </p>
+          {phase.name === 'calling' && (
+            <div className="call-end">
+              <button type="button" className="button button-quiet" onClick={onEnd}>
+                End interview
+              </button>
+            </div>
           )}
         </section>
       )}
     </main>
+  )
+}
+
+/**
+ * Who has the floor while the call is live. Until the interviewer has first been heard it is
+ * still being called, even though the clock has started with the call's audio. After that the
+ * interviewer counts as speaking until it has been quiet for HOLD_MS, and the dot fills while
+ * the mic hears the candidate.
+ */
+function Status({
+  interviewer,
+  candidate,
+  now,
+}: {
+  interviewer: readonly Turn[]
+  candidate: readonly Turn[]
+  now: number
+}) {
+  if (interviewer.length === 0) {
+    return (
+      <p className="presence" data-waiting="true" role="status">
+        <span className="presence-dot" aria-hidden="true" />
+        {WAITING.calling}
+      </p>
+    )
+  }
+  const speaking = speakingAt(interviewer, now, HOLD_MS)
+  const hearing = candidate.at(-1)?.to === null
+  return (
+    <p className="presence" data-speaking={speaking} data-hearing={hearing}>
+      <span className="presence-dot" aria-hidden="true" />
+      {speaking ? 'The interviewer is speaking' : 'Listening'}
+    </p>
+  )
+}
+
+/**
+ * The tape: the call's whole length (its cap) left to right. The time already played is a heavy
+ * line and the rest a thin one that ends at the cap. The interviewer's turns sit above the line
+ * and the candidate's below it. It shows nothing the status line and the countdown do not say in
+ * words, so screen readers skip it.
+ */
+function Tape({
+  capMs,
+  startedAt,
+  now,
+  interviewer,
+  candidate,
+}: {
+  capMs: number
+  startedAt: number
+  now: number
+  interviewer: readonly Turn[]
+  candidate: readonly Turn[]
+}) {
+  const percent = (share: number) => `${(share * 100).toFixed(3)}%`
+  const lane = (turns: readonly Turn[]) =>
+    marks(turns, startedAt, capMs, now).map((mark, i) => (
+      <span
+        key={i}
+        className="tape-mark"
+        style={{ left: percent(mark.start), width: percent(mark.width) }}
+      />
+    ))
+  return (
+    <div className="tape span" aria-hidden="true">
+      <span className="tape-voice label">Interviewer</span>
+      <div className="tape-lane" data-voice="interviewer">
+        {lane(interviewer)}
+      </div>
+      <div className="tape-line">
+        <span className="tape-played" style={{ width: percent(played(startedAt, capMs, now)) }} />
+      </div>
+      <span className="tape-voice label">You</span>
+      <div className="tape-lane" data-voice="candidate">
+        {lane(candidate)}
+      </div>
+    </div>
+  )
+}
+
+/** The time left as m:ss, its colon set apart so it can sit close between the figures. */
+function Countdown({ seconds }: { seconds: number }) {
+  const [minutes, rest] = formatCountdown(seconds).split(':')
+  return (
+    <span className="clock-time">
+      {minutes}
+      <span className="clock-colon">:</span>
+      {rest}
+    </span>
   )
 }
 

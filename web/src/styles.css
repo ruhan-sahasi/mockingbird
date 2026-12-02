@@ -514,31 +514,111 @@ li {
   }
 }
 
-.clock {
+/* The status on the left and the time left on the right, both on one baseline above the tape,
+   so the countdown sits right over the tape's end. */
+.call-head {
   display: flex;
-  flex-direction: column;
-  margin: 2.5rem 0 3rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
 }
 
-.clock-time {
-  font-size: clamp(4.5rem, 18vw, 7.5rem);
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.03em;
+.clock {
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
+.clock-time {
+  font-size: var(--text-clock);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
 .clock-label {
-  margin-top: 0.75rem;
   color: var(--slate);
 }
 
-.call > .presence[data-waiting='true'] {
-  margin-bottom: 2.5rem;
+/* The grotesk spaces its colon for running text; between figures it sits closer and a little
+   higher, centered on them. */
+.clock-colon {
+  position: relative;
+  top: -0.07em;
+  margin: 0 -0.06em;
 }
 
-.call .note {
-  margin-top: 1.5rem;
+/* The tape: three rows across the main column, the interviewer's lane, the line, and the
+   candidate's lane, with the lane names hanging in the margin. */
+.span.tape {
+  row-gap: 4px;
+  align-items: center;
+  margin-top: 2.25rem;
+}
+
+.tape-voice {
+  font-size: var(--text-small);
+  line-height: 1;
+  color: var(--slate);
+}
+
+.tape-lane {
+  position: relative;
+  height: 1.125rem;
+}
+
+.tape-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 2px;
+  background: var(--ink);
+}
+
+.tape-lane[data-voice='candidate'] .tape-mark {
+  background: var(--mid);
+}
+
+/* What has played is a heavy ink line, what is left a thin slate one, and a tick marks the cap. */
+.tape-line {
+  position: relative;
+  height: 2px;
+  background: linear-gradient(var(--slate), var(--slate)) 0 50% / 100% 1px no-repeat;
+}
+
+.tape-played {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--ink);
+}
+
+.tape-line::after {
+  content: '';
+  position: absolute;
+  top: -0.7rem;
+  bottom: -0.7rem;
+  right: 0;
+  width: 2px;
+  background: var(--ink);
+}
+
+/* In one column the lane names stay beside their lanes, at the start of each. */
+@media (max-width: 44rem) {
+  .span.tape {
+    grid-template-columns: [margin-start] auto [margin-end main-start] minmax(0, 1fr) [main-end];
+    column-gap: 0.75rem;
+  }
+}
+
+.call-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 3rem;
+}
+
+.call-end .note {
   font-size: var(--text-small);
   color: var(--slate);
 }
