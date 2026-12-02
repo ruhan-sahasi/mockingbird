@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import Landing from './Landing'
 
-// Every question the interviewer can ask (server/questions.py loads it).
+// Every question the interviewer can ask (server/mockingbird/questions.py loads it).
 const BANK = readFileSync(
   new URL('../../../server/data/questions.yaml', import.meta.url),
   'utf8',

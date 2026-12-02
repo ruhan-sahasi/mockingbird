@@ -296,7 +296,7 @@ describe('the server', () => {
     expect(h.ended).toEqual([])
   })
 
-  it('tells the page the interviewer was cut off when the server flushes, at that moment', async () => {
+  it('tells the page when the server cuts the interviewer off, and when', async () => {
     const { h } = await live()
     h.clock = 9000
 
