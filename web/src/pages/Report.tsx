@@ -69,7 +69,7 @@ export function ReportView({
 }) {
   return (
     <>
-      <h1 className="report-title" tabIndex={-1}>
+      <h1 className="report-title wide" tabIndex={-1}>
         Your report
       </h1>
       {result === null ? (
@@ -108,10 +108,10 @@ const STATUS_SENTENCES = {
 
 function Question({ question }: { question: QuestionReport }) {
   return (
-    <section className="question">
-      <p className="question-number">Question {question.question_idx + 1}</p>
+    <section className="question span">
+      <p className="question-number label">Question {question.question_idx + 1}</p>
       <h2 className="question-text">{question.question_text}</h2>
-      <ul className="items">
+      <ul className="items span">
         {question.items.map((item, i) => (
           <Item key={`${item.item}-${i}`} item={item} />
         ))}
@@ -123,8 +123,8 @@ function Question({ question }: { question: QuestionReport }) {
 function Item({ item }: { item: ItemReport }) {
   const score = item.status === 'scored' ? item.score : null
   return (
-    <li className="item">
-      <div className="item-head">
+    <li className="item span">
+      <div className="item-head label">
         <h3 className="item-name">{ITEM_NAMES[item.item] ?? item.item}</h3>
         {score !== null ? (
           <p className="score">

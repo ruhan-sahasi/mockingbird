@@ -11,7 +11,7 @@ type Props = {
 
 export default function Masthead({ as = 'link' }: Props) {
   return (
-    <header className="masthead">
+    <header className="masthead wide">
       {as === 'heading' ? (
         <h1 className="wordmark" tabIndex={-1}>
           Mockingbird

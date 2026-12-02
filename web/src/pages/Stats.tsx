@@ -55,7 +55,7 @@ export function StatsView({
 }) {
   return (
     <>
-      <h1 className="report-title" tabIndex={-1}>
+      <h1 className="report-title wide" tabIndex={-1}>
         Latency
       </h1>
       {stats === null ? (

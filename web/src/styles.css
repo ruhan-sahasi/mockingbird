@@ -105,20 +105,61 @@ li {
   text-wrap: pretty;
 }
 
-/* Page frame */
+/* Page frame. On a wide screen a page is two columns: a narrow margin where labels hang, the way
+   speaker names hang in a transcript, and a main column of readable width. The block is
+   centered, so the text sits right of center with its labels to its left. Under 44rem there is
+   one column, and each label sits above its content. Both columns keep their names there, so
+   nothing has to be placed again. */
 
 .page {
-  max-width: 38rem;
-  margin: 0 auto;
-  padding: clamp(2.5rem, 9vh, 6rem) 1.25rem 5rem;
+  --margin: 9rem;
+  --gutter: 2rem;
+  --measure: 36rem;
+  display: grid;
+  grid-template-columns:
+    [margin-start] var(--margin)
+    [margin-end main-start] minmax(0, var(--measure))
+    [main-end];
+  column-gap: var(--gutter);
+  justify-content: center;
+  align-content: start;
+  padding: 2.5rem 1.25rem 5rem;
 }
 
-.page.report {
-  max-width: 46rem;
+@media (max-width: 44rem) {
+  .page {
+    grid-template-columns: [margin-start main-start] minmax(0, 1fr) [margin-end main-end];
+  }
+}
+
+/* Everything sits in the main column unless it says otherwise. */
+.page > *,
+.span > * {
+  grid-column: main;
+}
+
+/* Across both columns: the masthead and page titles. */
+.page > .wide {
+  grid-column: margin-start / main-end;
+}
+
+/* A block whose rows hang their labels in the margin. It runs across both columns and lines its
+   own children up with the page's (a subgrid), each label level with the first line beside it. */
+.page > .span,
+.span > .span {
+  grid-column: margin-start / main-end;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+
+.page > .label,
+.span > .label {
+  grid-column: margin;
 }
 
 .masthead {
-  margin-bottom: clamp(3rem, 10vh, 5.5rem);
+  margin-bottom: 2.5rem;
 }
 
 .wordmark {
@@ -356,9 +397,6 @@ li {
 }
 
 .item {
-  display: grid;
-  grid-template-columns: 10.5rem 1fr;
-  gap: 0.5rem 2rem;
   padding: 1.25rem 0;
 }
 
@@ -431,17 +469,7 @@ li {
   text-indent: -0.42em;
 }
 
-@media (max-width: 40rem) {
-  .item {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Stats */
-
-.page.stats {
-  max-width: 46rem;
-}
 
 .stats .lede {
   margin-top: 1rem;
