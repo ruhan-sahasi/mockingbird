@@ -147,4 +147,35 @@ describe('ReportView', () => {
     const html = renderToStaticMarkup(<ReportView result={{ status: 'not_yet' }} retrying />)
     expect(html).toContain('Still trying.')
   })
+
+  it('reads out a failed check while it waits, in the same live region as the sentence', () => {
+    const html = renderToStaticMarkup(<ReportView result={{ status: 'grading' }} retrying />)
+    expect(html).toContain(
+      '<div role="status"><p class="notice">Grading your answers. This page updates by itself ' +
+        'when the report is ready.</p><p class="hint">The server did not answer the last check. ' +
+        'Still trying.</p></div>',
+    )
+  })
+
+  it('has the live region there before the first answer, so a failed check is read out', () => {
+    expect(render(null).html).toContain(
+      '<div class="report-status"><div role="status"></div></div>',
+    )
+    const html = renderToStaticMarkup(<ReportView result={null} retrying />)
+    expect(html).toContain(
+      '<div role="status"><p class="notice">The server did not answer the last check. Still ' +
+        'trying.</p></div>',
+    )
+  })
+
+  it('keeps the way back out of the live region, so only the sentence is read out', () => {
+    expect(render({ status: 'not_found' }).html).toContain(
+      '<div role="status"><p class="notice">There is no report for this interview.</p></div>' +
+        '<p class="call-leave"><a href="#/">Back to the first page</a></p>',
+    )
+  })
+
+  it('lets its first line take focus, for a report that arrives while the page waits', () => {
+    expect(render(graded(SCORED)).html).toContain('<p class="lede" tabindex="-1">')
+  })
 })

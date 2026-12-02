@@ -5,8 +5,10 @@
 // server says 404. pollReport keeps asking through those for a while (NOT_FOUND_GRACE_MS), and
 // the page says it is still looking rather than that there is no report.
 //
-// When the report arrives on a page that was waiting for it, focus moves to its first line, so a
-// screen reader says the report is there.
+// When the report arrives on a page that was waiting for it (grading, not found yet, or a check
+// that failed), focus moves to its first line, so a screen reader says the report is there. Until
+// then, what the page says is in one live region, there from the first paint, so each change to
+// it is read out.
 
 import { useEffect, useRef, useState, type Ref } from 'react'
 import { pollReport, type ItemReport, type QuestionReport, type ReportResult } from '../api'
@@ -25,24 +27,29 @@ export default function Report({ id }: { id: string }) {
   usePageTitle('Your report')
 
   const lede = useRef<HTMLParagraphElement>(null)
+  // Every answer before the last one means the page is waiting, a failed check included.
   const waited = useRef(false)
   useEffect(() => {
-    if (result?.status === 'grading' || result?.status === 'not_yet') waited.current = true
-    else if (result?.status === 'graded' && waited.current) lede.current?.focus()
+    if (result?.status === 'graded' && waited.current) lede.current?.focus()
   }, [result])
 
   useEffect(() => {
     const controller = new AbortController()
     pollReport(id, controller.signal, {
       onGrading: () => {
+        waited.current = true
         setResult({ status: 'grading' })
         setRetrying(false)
       },
       onNotYet: () => {
+        waited.current = true
         setResult({ status: 'not_yet' })
         setRetrying(false)
       },
-      onRetry: () => setRetrying(true),
+      onRetry: () => {
+        waited.current = true
+        setRetrying(true)
+      },
     }).then(setResult, () => {
       // Aborted: the page has gone.
     })
@@ -85,9 +92,7 @@ export function ReportView({
       <h1 className="report-title wide" tabIndex={-1}>
         Your report
       </h1>
-      {result === null ? (
-        retrying && <p className="notice">{RETRYING}</p>
-      ) : result.status === 'graded' ? (
+      {result?.status === 'graded' ? (
         <>
           <p className="lede" ref={ledeRef} tabIndex={-1}>
             Each answer is scored from 1 to 4 on six parts of a strong answer. A score is shown only
@@ -97,24 +102,38 @@ export function ReportView({
             <Question key={question.question_idx} question={question} />
           ))}
         </>
-      ) : result.status === 'grading' || result.status === 'not_yet' ? (
-        <div className="report-status">
-          <p className="notice" role="status">
-            {STATUS_SENTENCES[result.status]}
-          </p>
-          {retrying && <p className="hint">{RETRYING}</p>}
-        </div>
       ) : (
-        <div className="report-status">
-          <p className="notice" role="status">
-            {STATUS_SENTENCES[result.status]}
-          </p>
-          <p className="call-leave">
-            <a href={LANDING_HASH}>Back to the first page</a>
-          </p>
-        </div>
+        <ReportStatus result={result} retrying={retrying} />
       )}
     </>
+  )
+}
+
+/** Every answer but a graded report, or null before the first one. */
+type Unfinished = Exclude<Shown, { status: 'graded' }> | null
+
+/**
+ * What the page says while there is no report to show. It is one live region with the same shape
+ * from before the first answer to the last, so every change is read out: the sentence, and a
+ * failed check while the page waits. With no sentence yet, the failed check is the notice. A
+ * report that will not come offers the way back, outside the region.
+ */
+function ReportStatus({ result, retrying }: { result: Unfinished; retrying: boolean }) {
+  const waiting = result === null || result.status === 'grading' || result.status === 'not_yet'
+  return (
+    <div className="report-status">
+      <div role="status">
+        {result !== null && <p className="notice">{STATUS_SENTENCES[result.status]}</p>}
+        {waiting && retrying && (
+          <p className={result === null ? 'notice' : 'hint'}>{RETRYING}</p>
+        )}
+      </div>
+      {!waiting && (
+        <p className="call-leave">
+          <a href={LANDING_HASH}>Back to the first page</a>
+        </p>
+      )}
+    </div>
   )
 }
 
