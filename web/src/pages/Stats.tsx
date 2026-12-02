@@ -8,6 +8,7 @@
 import { useEffect, useState } from 'react'
 import { getStats, type Spread, type Stats as StatsData } from '../api'
 import Masthead from '../Masthead'
+import { usePageTitle } from '../page'
 
 const DAYS = 7
 
@@ -15,6 +16,7 @@ export default function Stats() {
   // null until the server answers.
   const [stats, setStats] = useState<StatsData | null>(null)
   const [failed, setFailed] = useState(false)
+  usePageTitle('Latency')
 
   useEffect(() => {
     const controller = new AbortController()
@@ -53,7 +55,9 @@ export function StatsView({
 }) {
   return (
     <>
-      <h1 className="report-title">Latency</h1>
+      <h1 className="report-title" tabIndex={-1}>
+        Latency
+      </h1>
       {stats === null ? (
         failed && (
           <p className="notice" role="status">

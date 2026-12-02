@@ -8,6 +8,7 @@
 import { useEffect, useState } from 'react'
 import { pollReport, type ItemReport, type QuestionReport, type ReportResult } from '../api'
 import Masthead from '../Masthead'
+import { usePageTitle } from '../page'
 
 /** What the page shows: an answer from the server, or "not_yet" for a 404 within the grace. */
 export type Shown = ReportResult | { status: 'not_yet' }
@@ -16,6 +17,7 @@ export default function Report({ id }: { id: string }) {
   // null until the server first answers. App keys this page by id, so another report starts over.
   const [result, setResult] = useState<Shown | null>(null)
   const [retrying, setRetrying] = useState(false)
+  usePageTitle('Your report')
 
   useEffect(() => {
     const controller = new AbortController()
@@ -67,7 +69,9 @@ export function ReportView({
 }) {
   return (
     <>
-      <h1 className="report-title">Your report</h1>
+      <h1 className="report-title" tabIndex={-1}>
+        Your report
+      </h1>
       {result === null ? (
         retrying && <p className="notice">{RETRYING}</p>
       ) : result.status === 'graded' ? (

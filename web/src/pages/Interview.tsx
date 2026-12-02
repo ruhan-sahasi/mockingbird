@@ -8,6 +8,7 @@ import { createPlayer } from '../audio/player'
 import { formatCountdown, secondsLeft } from '../countdown'
 import { runInterview, type Phase, type Session } from '../interviewSession'
 import Masthead from '../Masthead'
+import { usePageTitle } from '../page'
 import { LANDING_HASH, reportHash } from '../route'
 import { openSocket } from '../socket'
 
@@ -48,6 +49,8 @@ export default function Interview({ onLimit, onEnded }: Props) {
     return () => running.stop()
   }, [])
 
+  usePageTitle(ended(phase) ? 'Interview ended' : 'Interview in progress')
+
   const isLive = phase.name === 'live'
   useEffect(() => {
     if (!isLive) return
@@ -78,7 +81,10 @@ type ScreenProps = {
 export function InterviewScreen({ phase, speaking, now, onEnd }: ScreenProps) {
   return (
     <main className="page interview">
-      <Masthead link={false} />
+      <Masthead as="text" />
+      <h1 className="visually-hidden" tabIndex={-1}>
+        {ended(phase) ? 'Interview ended' : 'Interview in progress'}
+      </h1>
       {phase.name === 'failed' ? (
         <section className="notice" role="alert">
           <p>{phase.message}</p>
@@ -128,6 +134,11 @@ export function InterviewScreen({ phase, speaking, now, onEnd }: ScreenProps) {
       )}
     </main>
   )
+}
+
+/** Whether the call is over before it could end normally, so the page says so. */
+function ended(phase: Phase): boolean {
+  return phase.name === 'failed'
 }
 
 const WAITING = {

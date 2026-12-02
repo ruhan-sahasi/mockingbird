@@ -3,6 +3,8 @@
 
 import { useState } from 'react'
 import type { LimitReason } from '../api'
+import Masthead from '../Masthead'
+import { usePageTitle } from '../page'
 
 type Props = {
   phone: boolean
@@ -20,10 +22,11 @@ const LIMITS: Record<LimitReason, string> = {
 
 export default function Landing({ phone, limit, onStart }: Props) {
   const [consent, setConsent] = useState(false)
+  usePageTitle()
 
   return (
     <main className="page landing">
-      <h1 className="hero">Mockingbird</h1>
+      <Masthead as="heading" />
       <p className="lede">
         A practice behavioral interview you answer out loud: an interviewer asks about your past
         work and follows up on what you say, then a grader scores your answer with quotes from it.
@@ -35,7 +38,7 @@ export default function Landing({ phone, limit, onStart }: Props) {
       {phone ? (
         <p className="notice">{PHONE}</p>
       ) : limit !== null ? (
-        <p className="notice" role="status">
+        <p className="notice" role="status" tabIndex={-1} data-focus-start>
           {LIMITS[limit]}
         </p>
       ) : (
