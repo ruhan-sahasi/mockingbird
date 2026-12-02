@@ -15,34 +15,42 @@ const WINDOWS_CHROME =
 const IPAD_SAFARI =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15'
 
+/**
+ * A stand-in for `window` on a device: its user agent, how many touch points its screen takes (0
+ * with no touch screen) and its viewport width in CSS pixels.
+ */
+function device(ua: string, touchPoints: number, width: number) {
+  return { navigator: { userAgent: ua, maxTouchPoints: touchPoints }, innerWidth: width }
+}
+
 describe('isPhone', () => {
   it('is true for an iPhone', () => {
-    expect(isPhone(IPHONE, 5, 390)).toBe(true)
+    expect(isPhone(device(IPHONE, 5, 390))).toBe(true)
   })
 
   it('is true for an Android phone', () => {
-    expect(isPhone(ANDROID_PHONE, 5, 412)).toBe(true)
+    expect(isPhone(device(ANDROID_PHONE, 5, 412))).toBe(true)
   })
 
   it('is false for desktop Chrome', () => {
-    expect(isPhone(MAC_CHROME, 0, 1440)).toBe(false)
-    expect(isPhone(WINDOWS_CHROME, 0, 1920)).toBe(false)
+    expect(isPhone(device(MAC_CHROME, 0, 1440))).toBe(false)
+    expect(isPhone(device(WINDOWS_CHROME, 0, 1920))).toBe(false)
   })
 
   it('is false for tablets, which have room for the interview', () => {
-    expect(isPhone(IPAD_SAFARI, 5, 820)).toBe(false)
-    expect(isPhone(ANDROID_TABLET, 5, 800)).toBe(false)
+    expect(isPhone(device(IPAD_SAFARI, 5, 820))).toBe(false)
+    expect(isPhone(device(ANDROID_TABLET, 5, 800))).toBe(false)
   })
 
   it('is true for a narrow touch screen with a user agent it does not know', () => {
-    expect(isPhone('SomeNewBrowser/1.0', 5, 390)).toBe(true)
+    expect(isPhone(device('SomeNewBrowser/1.0', 5, 390))).toBe(true)
   })
 
   it('is false for a narrow desktop window with no touch', () => {
-    expect(isPhone(MAC_CHROME, 0, 400)).toBe(false)
+    expect(isPhone(device(MAC_CHROME, 0, 400))).toBe(false)
   })
 
   it('is false for a wide touch laptop', () => {
-    expect(isPhone(WINDOWS_CHROME, 10, 1366)).toBe(false)
+    expect(isPhone(device(WINDOWS_CHROME, 10, 1366))).toBe(false)
   })
 })
