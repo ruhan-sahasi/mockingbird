@@ -99,8 +99,7 @@ export function ReportView({
         </>
       ) : result.status === 'grading' || result.status === 'not_yet' ? (
         <div className="report-status">
-          <p className="presence" data-waiting="true" role="status">
-            <span className="presence-dot" aria-hidden="true" />
+          <p className="notice" role="status">
             {STATUS_SENTENCES[result.status]}
           </p>
           {retrying && <p className="hint">{RETRYING}</p>}

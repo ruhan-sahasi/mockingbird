@@ -47,8 +47,11 @@ export function speakingAt(turns: readonly Turn[], now: number, holdMs: number):
   return last !== undefined && (last.to === null || now - last.to < holdMs)
 }
 
-/** A mark on the tape, as fractions of its width: where it starts and how wide it is. */
-export type Mark = { start: number; width: number }
+/**
+ * A mark on the tape, as fractions of its width: where it starts, how wide it is, and whether its
+ * voice is still speaking, in which case the mark ends at now.
+ */
+export type Mark = { start: number; width: number; open: boolean }
 
 /**
  * Where to draw each turn on the tape of a call that went live at `startedAt` and may run for
@@ -66,7 +69,10 @@ export function marks(
   for (const turn of turns) {
     const from = Math.max(turn.from, startedAt)
     const to = Math.min(turn.to ?? now, now, end)
-    if (to > from) out.push({ start: (from - startedAt) / capMs, width: (to - from) / capMs })
+    if (to > from) {
+      const open = turn.to === null
+      out.push({ start: (from - startedAt) / capMs, width: (to - from) / capMs, open })
+    }
   }
   return out
 }

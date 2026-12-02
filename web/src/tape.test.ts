@@ -69,25 +69,25 @@ describe('marks', () => {
 
   it('places a finished turn as fractions of the whole call', () => {
     expect(marks([{ from: 40_000, to: 70_000 }], START, CAP, 100_000)).toEqual([
-      { start: 0.1, width: 0.1 },
+      { start: 0.1, width: 0.1, open: false },
     ])
   })
 
   it('runs a turn that is still going up to now', () => {
     expect(marks([{ from: 40_000, to: null }], START, CAP, 55_000)).toEqual([
-      { start: 0.1, width: 0.05 },
+      { start: 0.1, width: 0.05, open: true },
     ])
   })
 
   it('leaves off the part of a turn before the call went live', () => {
     expect(marks([{ from: 4000, to: 40_000 }], START, CAP, 50_000)).toEqual([
-      { start: 0, width: 0.1 },
+      { start: 0, width: 0.1, open: false },
     ])
   })
 
   it('stops every turn at the cap', () => {
     expect(marks([{ from: 280_000, to: null }], START, CAP, 400_000)).toEqual([
-      { start: 0.9, width: 0.1 },
+      { start: 0.9, width: 0.1, open: true },
     ])
   })
 

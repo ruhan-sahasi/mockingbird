@@ -1,9 +1,10 @@
 // The live interview page. What happens when (the mic first, then the speakers, the interview and
 // its socket; the End button; how the call can end) is in interviewSession.ts. This is the view.
 //
-// While the call is live the page shows who is speaking, the time left, and the tape: the whole
-// call left to right with each voice's turns marked (tape.ts). It follows the audio, not timers:
-// the interviewer's turns come from the speakers and the candidate's from the mic's VAD.
+// While the call is live the page says who is speaking and how much time is left, and draws the
+// tape: the whole call left to right, each voice's turns in its own lane, and a playhead at now
+// (tape.ts). It follows the audio, not timers: the interviewer's turns come from the speakers and
+// the candidate's from the mic's VAD.
 
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { startInterview, wsUrl, type LimitReason } from '../api'
@@ -117,7 +118,7 @@ export function InterviewScreen({ phase, interviewer, candidate, now, onEnd }: S
       ) : phase.name === 'live' ? (
         <section className="call span">
           <div className="call-head">
-            <Status interviewer={interviewer} candidate={candidate} now={now} />
+            <Status interviewer={interviewer} now={now} />
             <p className="clock" role="timer" aria-live="off">
               <Countdown seconds={secondsLeft(phase.capS, phase.startedAt, now)} />{' '}
               <span className="clock-label">left</span>
@@ -139,8 +140,7 @@ export function InterviewScreen({ phase, interviewer, candidate, now, onEnd }: S
         </section>
       ) : (
         <section className="call">
-          <p className="presence" data-waiting="true" role="status">
-            <span className="presence-dot" aria-hidden="true" />
+          <p className="call-status" role="status">
             {WAITING[phase.name]}
           </p>
           {/* Nothing has started while the browser asks for the mic, so leaving costs nothing:
@@ -164,43 +164,33 @@ export function InterviewScreen({ phase, interviewer, candidate, now, onEnd }: S
 }
 
 /**
- * Who has the floor while the call is live. Until the interviewer has first been heard it is
- * still being called, even though the clock has started with the call's audio. After that the
- * interviewer counts as speaking until it has been quiet for HOLD_MS, and the dot fills while
- * the mic hears the candidate.
+ * Who has the floor while the call is live, in words. Until the interviewer has first been heard
+ * it is still being called, even though the clock has started with the call's audio. After that
+ * the interviewer counts as speaking until it has been quiet for HOLD_MS. Whether the mic hears
+ * the candidate shows on the tape.
  */
-function Status({
-  interviewer,
-  candidate,
-  now,
-}: {
-  interviewer: readonly Turn[]
-  candidate: readonly Turn[]
-  now: number
-}) {
+function Status({ interviewer, now }: { interviewer: readonly Turn[]; now: number }) {
   if (interviewer.length === 0) {
     return (
-      <p className="presence" data-waiting="true" role="status">
-        <span className="presence-dot" aria-hidden="true" />
+      <p className="call-status" role="status">
         {WAITING.calling}
       </p>
     )
   }
-  const speaking = speakingAt(interviewer, now, HOLD_MS)
-  const hearing = candidate.at(-1)?.to === null
   return (
-    <p className="presence" data-speaking={speaking} data-hearing={hearing}>
-      <span className="presence-dot" aria-hidden="true" />
-      {speaking ? 'The interviewer is speaking' : 'Listening'}
+    <p className="call-status">
+      {speakingAt(interviewer, now, HOLD_MS) ? 'The interviewer is speaking' : 'Listening'}
     </p>
   )
 }
 
 /**
  * The tape: the call's whole length (its cap) left to right. The time already played is a heavy
- * line and the rest a thin one that ends at the cap. The interviewer's turns sit above the line
- * and the candidate's below it. It shows nothing the status line and the countdown do not say in
- * words, so screen readers skip it.
+ * line and the rest a thin one that ends at the cap, and a playhead stands at now. The
+ * interviewer's turns sit above the line and the candidate's below it. A turn still going ends at
+ * the playhead and is drawn at least 0.375rem wide, so a voice shows the moment it starts, even
+ * when a second of a long call is under a pixel. Screen readers skip the tape: the status line
+ * and the countdown say in words what it shows.
  */
 function Tape({
   capMs,
@@ -221,22 +211,27 @@ function Tape({
       <span
         key={i}
         className="tape-mark"
-        style={{ left: percent(mark.start), width: percent(mark.width) }}
+        style={
+          mark.open
+            ? {
+                right: percent(1 - mark.start - mark.width),
+                width: `max(${percent(mark.width)}, 0.375rem)`,
+              }
+            : { left: percent(mark.start), width: percent(mark.width) }
+        }
       />
     ))
+  const at = percent(played(startedAt, capMs, now))
   return (
     <div className="tape span" aria-hidden="true">
       <span className="tape-voice label">Interviewer</span>
-      <div className="tape-lane" data-voice="interviewer">
-        {lane(interviewer)}
-      </div>
+      <div className="tape-lane">{lane(interviewer)}</div>
       <div className="tape-line">
-        <span className="tape-played" style={{ width: percent(played(startedAt, capMs, now)) }} />
+        <span className="tape-played" style={{ width: at }} />
       </div>
       <span className="tape-voice label">You</span>
-      <div className="tape-lane" data-voice="candidate">
-        {lane(candidate)}
-      </div>
+      <div className="tape-lane">{lane(candidate)}</div>
+      <span className="tape-playhead" style={{ left: at }} />
     </div>
   )
 }
