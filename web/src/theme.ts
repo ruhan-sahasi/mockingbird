@@ -2,7 +2,8 @@
 // (gallery.tsx), so both draw with exactly the same look.
 //
 // The fonts are bundled with the app, not fetched from a font service, so a visit sends nothing to
-// a third party. Plex Sans sets the page; Plex Serif italic sets only the candidate's own words.
-import '@fontsource-variable/ibm-plex-sans'
-import '@fontsource/ibm-plex-serif/400-italic.css'
+// a third party. Schibsted Grotesk sets the page and the interviewer; Newsreader italic, with its
+// optical sizes, sets only the candidate's own words.
+import '@fontsource-variable/schibsted-grotesk'
+import '@fontsource-variable/newsreader/opsz-italic.css'
 import './styles.css'

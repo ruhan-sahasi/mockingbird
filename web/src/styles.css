@@ -1,6 +1,7 @@
-/* One column, left-aligned, set in IBM Plex Sans. One accent, a deep teal, marks what you can
-   act on and what is filled in: the Start button, focus rings, the speaking dot and the score
-   steps. The candidate's own words are the only thing set in the serif. */
+/* The look is written down in docs/superpowers/specs/2026-12-02-web-visual-design.md.
+
+   Two voices, two typefaces: Schibsted Grotesk sets the interface and the interviewer, and
+   Newsreader italic sets only the candidate's own words, on every page. */
 
 :root {
   color-scheme: light dark;
@@ -12,8 +13,15 @@
   --accent: #0b6b61;
   --on-accent: #ffffff;
 
-  --sans: 'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --serif: 'IBM Plex Serif', Georgia, serif;
+  --sans: 'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Newsreader Variable', Georgia, serif;
+
+  /* The type scale, from the classic 14, 16, 18, 21, 24, 36, 48 at an 18px root. */
+  --text-small: 0.889rem; /* 16px: labels, hints, captions */
+  --text-lede: 1.167rem; /* 21px: ledes and messages */
+  --text-large: 1.333rem; /* 24px: the live status, the example answer */
+  --text-clock: 2rem; /* 36px: the countdown */
+  --text-title: 2.667rem; /* 48px: page titles, the example question */
 
   /* 18px with the browser's default size, and it follows the reader's own setting. */
   font-size: 112.5%;
@@ -56,6 +64,17 @@ p {
   margin: 0;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
 /* Page frame */
 
 .page {
@@ -87,7 +106,7 @@ p {
 
 .hint {
   margin-top: 0.75rem;
-  font-size: 0.833rem;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 
@@ -265,7 +284,7 @@ p {
 
 .call .note {
   margin-top: 1.5rem;
-  font-size: 0.833rem;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 
@@ -292,7 +311,7 @@ p {
 }
 
 .question-number {
-  font-size: 0.833rem;
+  font-size: var(--text-small);
   font-weight: 500;
   color: var(--muted);
 }
@@ -343,7 +362,7 @@ p {
 
 .score-of {
   margin-left: 0.3rem;
-  font-size: 0.889rem;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 
@@ -366,7 +385,7 @@ p {
 }
 
 .score-missing {
-  font-size: 0.889rem;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 
@@ -433,7 +452,7 @@ p {
 
 .stats-table thead th {
   border-bottom: 2px solid var(--ink);
-  font-size: 0.833rem;
+  font-size: var(--text-small);
   font-weight: 500;
   color: var(--muted);
 }
