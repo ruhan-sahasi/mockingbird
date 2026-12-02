@@ -6,9 +6,7 @@
 // The screens are the real ones, drawn from the same props the app gives them. Nothing here runs
 // a call, asks the server or turns on the mic.
 
-import { StrictMode, useSyncExternalStore, type ReactNode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './theme'
+import { useSyncExternalStore, type ReactNode } from 'react'
 import type { Report, Stats } from './api'
 import { DROPPED, micProblem } from './interviewSession'
 import Masthead from './Masthead'
@@ -337,9 +335,3 @@ export function Gallery() {
     </main>
   )
 }
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Gallery />
-  </StrictMode>,
-)
