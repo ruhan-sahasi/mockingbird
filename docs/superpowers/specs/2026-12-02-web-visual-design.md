@@ -64,9 +64,10 @@ ink and 2px.
 ## Type
 
 - **Schibsted Grotesk** (variable, 400 to 900): the interface and the interviewer. Page titles at
-  600 with -0.01em tracking, the example question at 500, text at 400. Nothing is set tight and
-  bold as a display headline. Tabular figures for every number that changes or lines up (times,
-  scores, ms), except the countdown's colon.
+  600, the example question at 500, text at 400. Titles and the question lines (the example's and
+  the report's) are tracked -0.01em, and nothing is set tight and bold as a display headline.
+  Tabular figures for every number that changes or lines up (times, scores, ms), except the
+  countdown's colon.
 - **Newsreader** (variable, weight axis only, upright): the candidate's words only. Its words are
   only ever set at one size, so it loads without optical sizes or an italic (58 KB for Latin).
   `font-synthesis: none`, so a missing face shows instead of being faked.
@@ -161,28 +162,41 @@ You                ##########     #####|
 - **The countdown** sits at the right of the status line, on its baseline, over the tape's end:
   "3:42" at 1.333rem 500 in tabular figures, then "left" in slate. The colon is set apart with
   normal figures, so it keeps its own width instead of a figure's, and sits 0.09em higher, centered
-  on the figures. It keeps `role="timer"` and `aria-live="off"`.
+  on the figures. It keeps `role="timer"` and `aria-live="off"`. The longest status and the
+  longest time left ("20:00 left") need about 442px side by side, so below 31em (496px) the time
+  always takes its own line, at the right over the tape's end, and the head keeps one height
+  whatever the status says. Below 23em (368px) the longest status wraps, so the status line keeps
+  room for two lines. Either way the tape and End stay still as the wording changes.
 - **The tape**: the whole interview, left to right, scaled from the call's own cap (`cap_s`, 300 s
   for the demo and 1200 s for a full interview). The part already played is a 2px ink line; the
   rest is a 1px slate line along its bottom edge, so it lands on whole pixels, ending in an ink
   tick at the cap. The interviewer's turns are ink blocks in a 1.5rem lane above the line and the
   candidate's are ink blocks in a lane below it: which lane a block is in already says whose it
-  is. Lane names hang in the margin at 1rem 600, centered on their lanes.
+  is. Lane names, "Interviewer" and "You", hang in the margin at 1rem 600, centered on their
+  lanes. In one column they stay beside their lanes, at the start of each, rather than above.
 - **The playhead** is a 2px ink line through both lanes at now. A turn still going ends at the
   playhead and is drawn at least 0.375rem wide, so a lane answers the moment its voice starts,
   even on a 20 minute call where a second is under a pixel. A finished turn is at least 2px wide.
   An empty lower lane while you talk means the mic is not hearing you.
-- The tape is `aria-hidden`: the status line and the countdown say the same things in words.
-  Under `forced-colors: active` it is drawn in the system's text color.
+- The tape is `aria-hidden`. In words, the status line says who has the floor and the countdown
+  how long is left, and a visually hidden sentence says what the candidate's lane shows: "The mic
+  has not heard you yet." or "The mic has heard you." It is not a live region, so a screen reader
+  finds it when it looks, and is not interrupted by it at every turn. Under
+  `forced-colors: active` the tape is drawn in the system's text color.
 - **Honest status.** The player says the interviewer stopped after 0.4 s of quiet, which would flip
   the status to "Listening" between two sentences of one reply and cue the candidate to start.
   So, in the view and the tape only (turn timing keeps the raw events): "The interviewer is
   speaking" holds for 1.2 s after its audio stops, and a voice's turns less than 1.2 s apart are
-  drawn as one. Until the interviewer has first spoken, the status still says "Calling the
-  interviewer…", even though the clock has started with the call's audio.
+  drawn as one. A cut-in is not a pause: when the candidate talks over the interviewer, the
+  server cuts its reply off and says so, and the page ends the interviewer's turn there, says
+  "Listening" at once, and never joins that turn to the next. Until the interviewer has first
+  spoken, the status still says "Calling the interviewer…", even though the clock has started
+  with the call's audio.
 - The candidate's speech comes from the mic's VAD, which the session already runs for turn timing.
   The session passes it on as an event, backdated the way timing backdates it.
-- A visually hidden h1 says "Interview in progress", and "Interview ended" once it has.
+- A visually hidden h1 says "Interview in progress". After a failure it says "Interview ended"
+  when the call went live and left a report, and "Interview not started" when it never did. The
+  tab title follows it.
 
 ### Waiting and failure
 
@@ -191,7 +205,8 @@ You                ##########     #####|
   since nothing has started yet. While the interviewer is being called, End interview is.
 - A failure message is set at 1.167rem in the main column. When the call left a report, "See the
   report" is the charcoal button and "Back to the first page" a plain link under it. The tab title
-  changes to "Interview ended, Mockingbird".
+  changes to "Interview ended, Mockingbird", or "Interview not started, Mockingbird" when no call
+  went live.
 
 ### Report
 
@@ -216,19 +231,28 @@ evidence
 - The title is 2rem 600. Each question opens with a 1px ink rule across both columns and 4rem
   above it, its number in the margin and its text at 1.333rem 600.
 - Item name (1rem 600) and score hang in the margin, on the baseline of the rationale's first
-  line. The score is "3 of 4" in words, then four upright marks as tall as the capitals of "of 4"
-  (0.3em by 0.7em, 0.15em apart), standing on its baseline: scored marks ink, the rest `--mid`.
+  line. The score is "3 of 4" in words, the numeral at 1.167rem 600 ink in tabular figures and
+  "of 4" small in slate, then four upright marks as tall as the capitals of "of 4" (0.3em by
+  0.7em, 0.15em apart), standing on its baseline: scored marks ink, the rest `--mid`.
   The marks are `aria-hidden`; the words carry the score.
 - Quotes are Newsreader at 1.333rem, line height 1.45, 0.75rem apart, each on the highlight, so
   the candidate's voice has the same size as on the landing page. The opening quote mark hangs by
-  its measured width.
+  its measured width, in its own positioned span: the highlight reaches 0.1em back into it, and a
+  positioned element paints after the highlight, so the mark stays on top.
 - 2rem between items. In one column a 1px `--rule` line also separates items, since the labels no
   longer hang.
 - Status pages (looking, grading, not found, no answers, grading failed) show one sentence. The
-  waiting ones already say the page updates by itself, so they need no moving sign of life. The
-  three dead ends (not found, no answers, grading failed) end with "Back to the first page".
-- When the graded report arrives on a page that was waiting, focus moves to its lede, so a screen
-  reader hears that the report is ready.
+  waiting ones already say the page updates by itself, so they need no moving sign of life. When
+  a check fails while the page waits, a hint under the sentence says "The server did not answer
+  the last check. Still trying." The three dead ends (not found, no answers, grading failed) end
+  with "Back to the first page".
+- What the page says while there is no report is one live region (`role="status"`), there from
+  the first paint and the same shape until the report comes, so each change to it is read out:
+  the sentence, and the failed check (which is the notice itself before the server has answered
+  at all). The way back sits outside it, so only the sentence is read.
+- When the graded report arrives on a page that was waiting for it (grading, still looking, or
+  after a failed check), focus moves to its lede, so a screen reader hears that the report is
+  ready. A report already graded when the page first asks takes no focus of its own.
 
 ### Stats
 
@@ -269,8 +293,11 @@ Server hops  Hop                                                              Me
   to any one reply, so the caption says only what the bar is. A hop that rounds to 0 ms has no
   part, and the others keep their numbers. No bar is drawn while any hop is n/a. The bar is
   `aria-hidden`; its caption is read.
-- On a phone the tables drop to small type and the row names may hyphenate, so four columns fit
-  at 360px. Anything narrower scrolls the table sideways, not the page.
+- On a phone the tables drop to small type and the row names may hyphenate, so four columns need
+  311px, which a 360px phone has (315px inside the page's sides). Anything narrower scrolls the
+  table sideways in its own box, not the page. While it does, the box is a region named by the
+  table's heading and in the tab order, so a keyboard can scroll it. When the table fits, it is
+  neither.
 
 ## Components
 
@@ -307,18 +334,31 @@ down 1px while pressed. Nothing fades, slides, sweeps, breathes or pulses, on lo
 - Every page has an h1, and after each page change focus moves to it (not on first load), so a
   screen reader announces the new page. A limit redirect focuses the limit message instead.
 - Each page sets the tab title: "Mockingbird", "Interview in progress, Mockingbird", "Interview
-  ended, Mockingbird", "Your report, Mockingbird", "Latency, Mockingbird".
+  ended, Mockingbird", "Interview not started, Mockingbird", "Your report, Mockingbird",
+  "Latency, Mockingbird".
 - The Start button is described by its hint (`aria-describedby`).
-- The stats tables are named by their margin headings.
-- Every color pair a reader needs is 4.5:1 or better for text and 3:1 for UI parts.
-- Under `forced-colors: active` the checkbox is native and the tape and the time bar use the
-  system's text color.
+- During a call, a visually hidden sentence says whether the mic has heard the candidate.
+- While the report is on its way, its status is one live region, and the report takes focus when
+  it arrives.
+- The stats tables are named by their margin headings, and a table too wide for the screen can be
+  scrolled from the keyboard.
+- Text is 4.5:1 or better against what it sits on, and every UI part a reader needs is 3:1 or
+  better. The highlight band is not held to 3:1 against the paper, and is never the only sign: it
+  is a fill behind text (1.25:1 against the paper in light, 2.83:1 in dark), the text on it is
+  11.3:1 (5.0:1 in dark), and it still shows in grayscale. In the report the same words are also
+  quoted, in the serif, in a list named "What you said".
+- Under `forced-colors: active` the checkbox is native; the tape and the time bar use the
+  system's text color; the highlight uses the system's `Mark` and `MarkText`; and buttons, whose
+  fill the system drops, get a 2px `ButtonText` border (`GrayText` when disabled).
 
 ## Copy
 
 Unchanged except the example exchange and its note, the tab titles, the visually hidden interview
-heading, the countdown's "left", the time bar caption, and "Back to the first page" on the report
-dead ends. New copy has no em or en dashes and no apostrophes.
+heading ("Interview in progress", "Interview ended", "Interview not started"), the lane names
+"Interviewer" and "You", the mic sentences ("The mic has not heard you yet." and "The mic has
+heard you."), the countdown's "left", the time bar caption, and "Back to the first page" while the
+browser asks for the mic and on the report dead ends. New copy has no em or en dashes and no
+apostrophes.
 
 ## What this avoids
 
@@ -354,3 +394,13 @@ disagreed, or where a finding was set aside, this is what was decided:
 - **The checkbox tick stays a `::before`** on the `appearance: none` input rather than an SVG
   background per theme: it draws in every current browser, and forced colors fall back to the
   native box.
+
+A code review of the build then looked at its logic, tests, accessibility and craft. Its fixes are
+written into the sections above. One finding was decided rather than fixed:
+
+- **The highlight stays pale.** One reviewer measured the band at 1.25:1 against the paper and
+  asked for a stronger fill; another found it right as it is. It stays: it is a fill behind text,
+  not a sign that must be seen on its own; the text on it is 11.3:1; it still shows in grayscale
+  (L* 85 against the paper's 93.5); and in the report the same words are quoted, in the serif, in
+  a named list. If this is wrong, the cost is on the landing example, where a reader with no hue
+  vision may not tell which sentence the note scores.
