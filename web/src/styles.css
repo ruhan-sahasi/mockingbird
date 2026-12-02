@@ -6,15 +6,16 @@
 :root {
   color-scheme: light dark;
 
-  /* From the Northern Mockingbird: grey plumage, charcoal wings, white wing patches and a pale
-     yellow eye. The yellow is the only color, and it means one thing: words the candidate said
-     that earned a score. What can be pressed is ink, not a brand color. */
-  --paper: #f1f2ee; /* feather grey */
-  --ink: #1c1e1d; /* charcoal */
-  --slate: #5b625e; /* secondary text, 5.6:1 on paper */
-  --mid: #878d88; /* empty meter steps and the candidate's lane, 3:1 on paper */
-  --rule: #d3d7d0; /* lines nobody has to see to read the page */
-  --iris: #f2d35b; /* the eye: only ever a fill behind ink text */
+  /* From the Northern Mockingbird: cool grey plumage, charcoal wings, white wing patches and a
+     pale yellow eye. The greys lean a little blue, never warm, so the page never reads as cream.
+     The yellow is the only color, and it means one thing: words the candidate said that earned
+     a score. What can be pressed is ink, not a brand color. */
+  --paper: #e9edf0; /* feather grey */
+  --ink: #1b1f22; /* charcoal, 14.1:1 on paper */
+  --slate: #5d646a; /* secondary text, 5.1:1 on paper */
+  --mid: #81878c; /* empty score steps, 3.1:1 on paper */
+  --rule: #d4d8db; /* lines nobody has to see to read the page */
+  --iris: #f2d35b; /* the eye: only ever a fill behind ink text, 11.3:1 */
   --wing: #ffffff; /* the white wing patch: the checkbox face */
 
   --sans: 'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -35,20 +36,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #1a1c1b;
-    --ink: #e8eae5;
-    --slate: #9ca39e;
-    --mid: #636864;
-    --rule: #343835;
-    /* The yellow at 30% over the paper, as a solid color so overlapping marks never double up. */
-    --iris: #5b532e;
-    --wing: #232624;
+    --paper: #191c1e;
+    --ink: #e6eaed; /* 14.2:1 */
+    --slate: #9ea6ab; /* 6.9:1 */
+    --mid: #676d71; /* 3.3:1 */
+    --rule: #33383c;
+    /* The same yellow, dimmed for a dark page rather than mixed into it, so it still reads as
+       yellow. Ink on it is 5.9:1. */
+    --iris: #6a5516;
+    --wing: #22262a;
   }
-}
-
-::selection {
-  background: var(--iris);
-  color: var(--ink);
 }
 
 /* The highlight: a marker stroke behind words the candidate said that earned a score. It runs
