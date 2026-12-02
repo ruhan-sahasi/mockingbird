@@ -7,7 +7,8 @@
 //   end never says the page is still trying.
 // - The report's first line takes focus when the report arrives graded on a page that waited, so
 //   a screen reader hears that it is there. A report already graded at the first ask is left
-//   alone, since the page change has just moved focus to the h1.
+//   alone: the page has only just opened, so focus stays where opening it put it. That is the h1
+//   after a page change in the app, and nowhere on a first load, where App moves no focus.
 
 import type { Report, ReportResult } from './api'
 
