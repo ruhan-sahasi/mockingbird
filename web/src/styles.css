@@ -241,8 +241,10 @@ li {
   cursor: pointer;
 }
 
+/* The thickness is set again here, or a link styled as a button would take the links' 2px. */
 .button:hover:not(:disabled) {
   text-decoration-line: underline;
+  text-decoration-thickness: 1px;
 }
 
 .button:active:not(:disabled) {
