@@ -41,8 +41,8 @@
     --mid: #676d71; /* 3.3:1 */
     --rule: #33383c;
     /* The same yellow, dimmed for a dark page rather than mixed into it, so it still reads as
-       yellow. Ink on it is 5.9:1. */
-    --iris: #6a5516;
+       yellow. Ink on it is 5.0:1. */
+    --iris: #776014;
     --wing: #22262a;
   }
 }
