@@ -178,15 +178,17 @@ You                ##########     #####|
 - **The countdown** sits at the right of the status line, on its baseline, over the tape's end:
   "3:42" at 1.333rem 500 in tabular figures, then "left" in slate. The colon is set apart with
   normal figures, so it keeps its own width instead of a figure's, and sits 0.09em higher, centered
-  on the figures. It keeps `role="timer"` and `aria-live="off"`. The longest status and the
-  longest time left ("20:00 left") need about 442px side by side, about 504px of window with the
-  page's sides and a classic 17px scroll bar. So below 32em (512px) the time always takes its own
-  line, at the right over the tape's end, and the head keeps one height whatever the status says.
-  The longest status wraps below about 350px, or 367px beside a classic scroll bar, so below 23em
-  (368px) the status line keeps room for two lines; with no scroll bar taking width, the second
-  stays empty from 350px up. Either way the tape and End stay still as the wording changes. The
-  head keeps that room before the call is live too, when there is no time yet, so nothing moves
-  when the call goes live.
+  on the figures. It keeps `role="timer"` and `aria-live="off"`. The longest live status and the
+  longest time left ("20:00 left") need about 442px side by side, and before the call is live the
+  head says "Allow the microphone when your browser asks.", about 529px on one line: about 591px
+  of window with the page's sides and a classic 17px scroll bar. So below 38em (608px) the time
+  always takes its own line, at the right over the tape's end, and the head keeps room for two
+  lines whatever the status says. Below 23em (368px) the status line keeps room for two lines and
+  the head for three: the mic sentence takes three below about 324px (341px beside a classic
+  scroll bar), and the longest live status two below about 350px (367px). Either way the tape and
+  End stay still as the wording changes, from the mic prompt to the end of the call, and nothing
+  moves when the call goes live. Below about 257px the mic sentence takes four lines, more than
+  the head keeps, far under the 320px a zoomed page is tested at.
 - **The tape**: the whole interview, left to right, scaled from the call's own cap (`cap_s`, 300 s
   for the demo and 1200 s for a full interview). The part already played is a 2px ink line; the rest
   is a 1px slate line along its bottom edge, so it lands on whole pixels, ending in an ink tick at
