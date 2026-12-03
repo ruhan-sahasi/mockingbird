@@ -73,7 +73,8 @@ const GRADED: Report = {
         {
           item: 'ownership',
           score: 1,
-          rationale: 'Credits the lead with every decision, including the ones the candidate made.',
+          rationale:
+            "Credits 'the lead' with every decision, including the ones the candidate made.",
           quotes: ['honestly the lead made all the real calls'],
           dropped_quotes: [],
           status: 'scored',

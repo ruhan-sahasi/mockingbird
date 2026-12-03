@@ -390,9 +390,12 @@ heading ("Interview in progress", "Interview ended", "Interview not started"), t
 you."), the countdown's "left", the time bar caption, and "Back to the first page" while the browser
 asks for the mic, on the report dead ends and at the end of a graded report. New copy has no em or
 en dashes and no apostrophes. The apostrophes in the existing copy are set as ’, and so are the
-straight marks in what the server sends (the questions, the grader's reasons and the quotes): an
-apostrophe after a letter or figure becomes ’ and a pair of straight double quotes becomes “ ”, so
-the most carefully set words on the page never show a typewriter mark.
+straight marks in what the server sends (the questions, the grader's reasons and the quotes): a
+pair of single quotes becomes ‘ ’ (the grader quotes a phrase in single marks, as the rubric it
+reads does), every other straight ' becomes the apostrophe ’ (the team’s, ’cause), and a pair of
+straight double quotes becomes “ ”. So the most carefully set words on the page show no typewriter
+mark, except a lone double quote with no partner, which stays straight because which way it
+faces cannot be told.
 
 ## What this avoids
 

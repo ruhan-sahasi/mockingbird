@@ -68,11 +68,18 @@ describe('ReportView', () => {
   it('sets the straight marks the grader and speech to text write as print sets them', () => {
     const typed: ItemReport = {
       ...SCORED,
-      rationale: "Names a fix, but not the candidate's own part in it.",
+      rationale: "Names a fix, but not the candidate's own part in it, only 'we handled it'.",
       quotes: ['we called it "the big switch"', "I didn't wait for the lead"],
     }
-    const { html } = render(graded(typed))
-    expect(html).toContain('Names a fix, but not the candidate’s own part in it.')
+    const question = "Tell me about a time you couldn't agree on a plan."
+    const { html } = render({
+      status: 'graded',
+      questions: [{ question_idx: 0, question_text: question, items: [typed] }],
+    })
+    expect(html).toContain('<h2 class="question-text">Tell me about a time you couldn’t agree')
+    expect(html).toContain(
+      'Names a fix, but not the candidate’s own part in it, only ‘we handled it’.',
+    )
     expect(html).toContain('<mark>we called it “the big\u00a0switch”</mark>')
     expect(html).toContain('<mark>I didn’t wait for the\u00a0lead</mark>')
   })

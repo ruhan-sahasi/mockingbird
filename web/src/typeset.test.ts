@@ -14,8 +14,23 @@ describe('curlQuotes', () => {
     expect(curlQuotes('they said "ship it" and left')).toBe('they said “ship it” and left')
   })
 
-  it('leaves a leading apostrophe and an unpaired double quote as they are', () => {
-    expect(curlQuotes("'cause it broke")).toBe("'cause it broke")
+  it('sets a pair of single quotes as curly ones, the way the grader quotes a phrase', () => {
+    expect(curlQuotes("'We' all the way through, so the candidate's part is unclear.")).toBe(
+      '‘We’ all the way through, so the candidate’s part is unclear.',
+    )
+    expect(curlQuotes("Only 'we handled it', or 'it went well'.")).toBe(
+      'Only ‘we handled it’, or ‘it went well’.',
+    )
+  })
+
+  it('keeps an apostrophe inside single quotes, and single quotes inside double ones', () => {
+    expect(curlQuotes("'let's ship it' was the plan")).toBe('‘let’s ship it’ was the plan')
+    expect(curlQuotes('she said "he told me \'no\'"')).toBe('she said “he told me ‘no’”')
+    expect(curlQuotes("the engineers' plan, not 'we'")).toBe('the engineers’ plan, not ‘we’')
+  })
+
+  it('sets a word cut short as print does, and leaves an unpaired double quote as it is', () => {
+    expect(curlQuotes("'cause it broke in the '90s")).toBe('’cause it broke in the ’90s')
     expect(curlQuotes('a "stray mark')).toBe('a "stray mark')
   })
 
