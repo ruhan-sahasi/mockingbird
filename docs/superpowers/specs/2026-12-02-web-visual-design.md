@@ -414,17 +414,21 @@ asks for the mic, on the report dead ends and at the end of a graded report. New
 en dashes and no apostrophes. The apostrophes in the existing copy are set as ’, and so are the
 straight marks in what the server sends (the questions, the grader's reasons and the quotes). A pair
 of single quotes becomes ‘ ’ (the grader quotes a phrase in single marks, as the rubric it reads
-does). A word cut short at its start (’cause, ’cos, ’em, ’til, ’tis, ’twas, ’bout, ’round, the ’90s)
-opens a pair only after every other pair is set, and only when the closing mark follows no s, since
-after an s that mark is likelier the apostrophe of a plural (’cause the engineers’ tests). Every
-straight ' left becomes the apostrophe ’ (the team’s, rock ’n’ roll), and a pair of straight double
-quotes on one line becomes “ ”. Inside a quote, which the page sets in its own double marks, a
-double pair becomes ‘ ’, as print nests one quotation in another. So the most carefully set words on
-the page show no typewriter mark, except a double quote with no partner on its line, which stays
-straight because which way it faces cannot be told. A year cut short to two figures ('19) cannot be
-told from a quoted figure, so with a closing mark later in the text it opens a pair, and so does a
-word cut short before one cut short at its end ('cause we were goin' crazy). A quoted phrase that
-opens on a word cut short and ends on an s ('cause of the tests') is set as that word, cut short.
+does). A word cut short at its start (’cause, ’cos, ’em, ’til, ’tis, ’twas, ’bout, the ’90s) opens a
+pair only after every other pair is set, never across one, and only when the closing mark follows no
+s, since after an s that mark is likelier the apostrophe of a plural (’cause the engineers’ tests).
+’round is left off the list: a grader is likelier to quote a phrase that opens on round ('round
+trips') than a candidate is to say round for around. Every straight ' left becomes the apostrophe ’
+(the team’s, rock ’n’ roll), and a pair of straight double quotes on one line becomes “ ”. Inside a
+quote, which the page sets in its own double marks, a double pair becomes ‘ ’, as print nests one
+quotation in another. So the most carefully set words on the page show no typewriter mark, except a
+double quote with no partner on its line, which stays straight because which way it faces cannot be
+told. A year cut short to two figures ('19) cannot be told from a quoted figure, so with a closing
+mark later in the text it opens a pair, and so does round cut short ('round the clients' offices). A
+word cut short opens a pair that runs to the next closing mark, past another such word, so it does
+when it stands bare before a quote that opens on one (the '90s and 'til Friday') or before a word
+cut short at its end ('cause we were goin' crazy). A quoted phrase that opens on a word cut short
+and ends on an s ('cause of the tests') is set as that word, cut short.
 
 ## What this avoids
 

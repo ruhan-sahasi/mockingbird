@@ -55,7 +55,7 @@ describe('curlQuotes', () => {
       'Mentions the ’90s and ‘legacy’ code.',
     )
     expect(curlQuotes("rock 'n' roll")).toBe('rock ’n’ roll')
-    for (const word of ['cause', 'cos', 'em', 'til', 'tis', 'twas', 'bout', 'round', 'Til']) {
+    for (const word of ['cause', 'cos', 'em', 'til', 'tis', 'twas', 'bout', 'Til']) {
       expect(curlQuotes(`'${word} the clients' sign-off`)).toBe(`’${word} the clients’ sign-off`)
     }
   })
@@ -71,6 +71,28 @@ describe('curlQuotes', () => {
     expect(curlQuotes("Says 'cause of the tests' only.")).toBe('Says ’cause of the tests’ only.')
   })
 
+  it('never lets a pair that opens on a word cut short cross a pair already set', () => {
+    expect(curlQuotes("Quotes 'I told 'em we'd need a sprint' and 'cause the build broke'.")).toBe(
+      'Quotes ‘I told ’em we’d need a sprint’ and ‘cause the build broke’.',
+    )
+    expect(curlQuotes("Says 'the old system from the '80s' and 'til the end of Q3'.")).toBe(
+      'Says ‘the old system from the ’80s’ and ‘til the end of Q3’.',
+    )
+    expect(curlQuotes("Gives 'cause they said 'no' twice' as the reason.")).toBe(
+      'Gives ‘cause they said ‘no’ twice’ as the reason.',
+    )
+    expect(curlQuotes("'cause we told 'em it was done'")).toBe('‘cause we told ’em it was done’')
+  })
+
+  it('still sets the cases its doc names as wrong, the way the doc says', () => {
+    expect(curlQuotes("back in '19, we said 'ship it'")).toBe('back in ‘19, we said ’ship it’')
+    expect(curlQuotes("goes 'round the clients' offices")).toBe('goes ‘round the clients’ offices')
+    expect(curlQuotes("Mentions the '90s and 'til Friday' as the deadline.")).toBe(
+      'Mentions the ‘90s and ’til Friday’ as the deadline.',
+    )
+    expect(curlQuotes("'cause we were goin' crazy")).toBe('‘cause we were goin’ crazy')
+  })
+
   it('pairs quoted figures and quoted words that only look cut short', () => {
     expect(curlQuotes("Backs the result with a number, '30 percent fewer tickets'.")).toBe(
       'Backs the result with a number, ‘30 percent fewer tickets’.',
@@ -79,6 +101,9 @@ describe('curlQuotes', () => {
       'names the ‘cause’ but not the fix',
     )
     expect(curlQuotes("quotes the 'round trip' time")).toBe('quotes the ‘round trip’ time')
+    expect(curlQuotes("Cites 'round trips' as the bottleneck.")).toBe(
+      'Cites ‘round trips’ as the bottleneck.',
+    )
     expect(curlQuotes("Says 'cos' for 'because'.")).toBe('Says ‘cos’ for ‘because’.')
   })
 

@@ -4,19 +4,28 @@
  * Where a single mark can open: at the start, or after a space, a bracket, a slash, a dash or a
  * double quote.
  */
-const BEFORE = String.raw`(^|[\s([{/"“\u2013\u2014])`
+const BEFORE = String.raw`(^|[\s([{/"“–—])`
 
 /**
  * A word cut short at its start, as speech is written down: ’cause, ’cos, ’em, ’til, ’tis, ’twas,
- * ’bout, ’round, the ’90s. A word with a mark right after it ('cause') is a quoted word instead.
+ * ’bout, the ’90s. A word with a mark right after it ('cause') is a quoted word instead. ’round is
+ * left off: a grader is likelier to quote a phrase that opens on round ('round trips') than a
+ * candidate is to say round for around.
  */
-const CUT_WORD = String.raw`(?:cause|cos|em|til|tis|twas|bout|round|\p{N}0s)(?![\p{L}\p{N}'])`
+const CUT_WORD = String.raw`(?:cause|cos|em|til|tis|twas|bout|\p{N}0s)(?![\p{L}\p{N}'])`
 
 /** What a pair holds: anything but a mark or a line break, or an apostrophe inside a word. */
 const INSIDE = String.raw`(?:[^'\n]|'(?=[\p{L}\p{N}]))`
 
 /** The mark that closes a pair: the next one with no letter or figure right after it. */
 const CLOSE = String.raw`'(?![\p{L}\p{N}])`
+
+/**
+ * The marks of a pair already set, while the pairs that open on a word cut short are found. Both
+ * are noncharacters, which Unicode keeps for a program's own use, so no text holds them.
+ */
+const SET_OPEN = '﷐'
+const SET_CLOSE = '﷑'
 
 /**
  * A pair of single quotes that opens neither on a word cut short nor on the n of rock 'n' roll: a
@@ -29,32 +38,47 @@ const PAIR = new RegExp(
   'giu',
 )
 
+/** A whole pair already set. */
+const SET_PAIR = String.raw`${SET_OPEN}[^${SET_OPEN}${SET_CLOSE}\n]*${SET_CLOSE}`
+
+/**
+ * What a pair that opens on a word cut short holds: what INSIDE holds, and a whole pair already
+ * set, but never one mark of such a pair. So it never crosses one: a word cut short inside a quote
+ * ("'I told 'em it was done'") cannot take the closing mark of a later quote.
+ */
+const CUT_INSIDE = String.raw`(?:${SET_PAIR}|[^'\n${SET_OPEN}${SET_CLOSE}]|'(?=[\p{L}\p{N}]))`
+
 /**
  * A pair that opens on a word cut short ('cause it was faster', 'til Friday'), when its closing
  * mark follows no s: after an s that mark is likelier a plural's apostrophe ("'cause the engineers'
  * tests"), and the word is cut short, not quoted.
  */
 const CUT_PAIR = new RegExp(
-  String.raw`${BEFORE}'(?=${CUT_WORD})(${INSIDE}*?[^s'\n])${CLOSE}`,
+  String.raw`${BEFORE}'(?=${CUT_WORD})(${CUT_INSIDE}*?[^s'\n])${CLOSE}`,
   'giu',
 )
 
 /**
  * `text` with typewriter marks set as print sets them. Pairs of single quotes are set as ‘ ’, the
- * ones that open on a word cut short last, so such a word never takes the closing mark of a real
- * pair after it ("the '90s and 'legacy' code"). Every straight ' left is an apostrophe ’: a word
- * cut short that opens no pair (’cause, rock ’n’ roll), the team’s, the 90’s. A pair of straight
- * double quotes on one line is set as “ ”. The words do not change. Speech to text and the grader
- * both write the straight marks, and the grader quotes a phrase in single marks, as the rubric it
- * reads does. Some cases still come out wrong. A year cut short to two figures ('19) cannot be told
- * from a quoted figure ('19 engineers'), so it can open a pair, and so can a word cut short before
- * one cut short at its end ('cause we were goin' crazy). A quoted phrase that opens on a word cut
- * short and ends on an s ('cause of the tests') is set as that word, cut short.
+ * ones that open on a word cut short last, so they never cross a pair already set: in "'I told 'em
+ * it was done' and 'cause it broke'", ’em stays an apostrophe. Every straight ' left is an
+ * apostrophe ’: a word cut short that opens no pair (’cause, rock ’n’ roll), the team’s, the 90’s.
+ * A pair of straight double quotes on one line is set as “ ”. The words do not change. Speech to
+ * text and the grader both write the straight marks, and the grader quotes a phrase in single
+ * marks, as the rubric it reads does. Some cases still come out wrong. A year cut short to two
+ * figures ('19) cannot be told from a quoted figure ('19 engineers'), so it can open a pair, and so
+ * can round cut short ('round the clients' offices). A word cut short opens a pair that runs to the
+ * next closing mark, past another such word, so it does when it stands bare before a quote that
+ * opens on one ("the '90s and 'til Friday'"), or before a word cut short at its end ('cause we were
+ * goin' crazy). A quoted phrase that opens on a word cut short and ends on an s ('cause of the
+ * tests') is set as that word, cut short.
  */
 export function curlQuotes(text: string): string {
   return text
-    .replace(PAIR, '$1‘$2’')
+    .replace(PAIR, `$1${SET_OPEN}$2${SET_CLOSE}`)
     .replace(CUT_PAIR, '$1‘$2’')
+    .replaceAll(SET_OPEN, '‘')
+    .replaceAll(SET_CLOSE, '’')
     .replace(/'/g, '’')
     .replace(/"([^"\n]*)"/g, '“$1”')
 }
