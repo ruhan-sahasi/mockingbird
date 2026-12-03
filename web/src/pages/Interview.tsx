@@ -3,8 +3,8 @@
 //
 // While the call is live the page says who is speaking and how much time is left, and draws the
 // tape: the whole call left to right, each voice's turns in its own lane, and a playhead at now
-// (tape.ts). The tape is on the page from the first screen to the last: drawn empty until the
-// call is live, and held as it stood while the call ends. Screen readers, which skip the tape, get
+// (tape.ts). The tape is on every screen of the call but a failure: drawn empty until the call is
+// live, and held as it stood while the call ends. Screen readers, which skip the tape, get
 // a sentence on whether the mic has heard the candidate. It follows the audio, not timers: the
 // interviewer's turns come from the speakers and the server's cut-ins, and the candidate's from
 // the mic's VAD.
@@ -216,11 +216,11 @@ function Status({
  * while the call is `live` a playhead stands at now. The interviewer's turns sit above the line
  * and the candidate's below it. A turn still going ends at the playhead and is drawn at least
  * 0.375rem wide, so a voice shows the moment it starts, even when a second of a long call is under
- * a pixel. With no `call` yet it is drawn empty: the lanes and the track to the cap, with no
- * ticks, since the cap is not known yet. Once the call is no longer live it holds as it stood at
- * `now`, which stops moving then. Screen readers skip the tape. In words, the status line says
- * who has the floor, the countdown how long is left, and a sentence whether the mic has heard the
- * candidate.
+ * a pixel. With no `call` it is drawn empty: the lanes and the track to the cap, with no ticks,
+ * since the page is handed the cap only when the call goes live. Once the call is no longer live
+ * it holds as it stood at `now`, which stops moving then. Screen readers skip the tape. In words,
+ * the status line says who has the floor, the countdown how long is left, and a sentence whether
+ * the mic has heard the candidate.
  */
 function Tape({
   call,

@@ -58,13 +58,11 @@ describe('InterviewScreen before the call is live', () => {
     expect(html).not.toContain('<button')
   })
 
-  it('shows only what it is waiting for while it starts and while it ends', () => {
-    for (const phase of [{ name: 'starting' }, { name: 'ending' }] as const) {
-      const html = render(phase)
-      expect(html).toContain('<p class="call-status" role="status">')
-      expect(html).not.toContain('<a ')
-      expect(html).not.toContain('<button')
-    }
+  it('says it is starting, with no link and no button, while it starts', () => {
+    const html = render({ name: 'starting' })
+    expect(html).toContain('<p class="call-status" role="status">Starting the interview…</p>')
+    expect(html).not.toContain('<a ')
+    expect(html).not.toContain('<button')
   })
 
   it('offers End while the interviewer is being called, and no way back', () => {
@@ -93,11 +91,20 @@ describe('InterviewScreen before the call is live', () => {
 })
 
 describe('InterviewScreen while the call ends', () => {
-  it('holds the tape as it stood, with no playhead and no time left', () => {
+  it('says it is ending, with no link and no button', () => {
+    const html = render({ name: 'ending' }, {}, LIVE)
+    expect(html).toContain('<p class="call-status" role="status">Ending the interview…</p>')
+    expect(html).not.toContain('<a ')
+    expect(html).not.toContain('<button')
+  })
+
+  it('holds the tape as it stood, minute ticks and all, with no playhead and no time left', () => {
     const voices = { interviewer: [{ from: 40_000, to: 70_000 }], candidate: [] }
     const html = render({ name: 'ending' }, voices, LIVE)
     expect(html).toContain('<span class="tape-mark" style="left:10.000%;width:10.000%"></span>')
     expect(html).toContain('<span class="tape-played" style="width:26.000%"></span>')
+    const ticks = [...html.matchAll(/class="tape-tick" style="left:([\d.]+)%"/g)].map((m) => m[1])
+    expect(ticks).toEqual(['20.000', '40.000', '60.000', '80.000'])
     expect(html).not.toContain('tape-playhead')
     expect(html).not.toContain('class="clock"')
     expect(controls(html)).toBeUndefined()

@@ -21,7 +21,7 @@
   --sans: 'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --serif: 'Newsreader Variable', Georgia, serif;
 
-  /* The type scale, from the classic 16, 18, 21, 24, 36 at an 18px root. */
+  /* The type scale: the classic 16, 18, 21, 24, 36 at an 18px root, plus 27 for the serif. */
   --text-small: 0.889rem; /* 16px: notes, hints, captions */
   --text-lede: 1.167rem; /* 21px: the wordmark and messages */
   --text-large: 1.333rem; /* 24px: the interviewer's questions and the live call */
@@ -276,10 +276,11 @@ li {
   }
 }
 
-/* Landing. It opens on an example exchange set the way the report marks one: both voices at one
-   size, like a printed interview, the speakers named in the margin. The sentence that earned a
-   score is highlighted, and the grader's note on it sits in the margin, level with the answer's
-   last line, beside the sentence it scores. Nothing moves until the visitor does something. */
+/* Landing. It opens on an example exchange set the way the report marks one: both voices looking
+   like one size, as in a printed interview, the speakers named in the margin. The sentence that
+   earned a score is highlighted, and the grader's note on it sits in the margin, level with the
+   answer's last line, beside the sentence it scores. Nothing moves until the visitor does
+   something. */
 
 .example {
   margin: 0;
@@ -299,7 +300,7 @@ li {
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: -0.01em;
-  /* Broken by sense, like the report's questions, not wherever the measure runs out. */
+  /* Balanced, like the report's questions, so its lines come out about even. */
   text-wrap: balance;
 }
 

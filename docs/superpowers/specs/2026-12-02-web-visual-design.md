@@ -76,23 +76,22 @@ ink and 2px.
 
 Both are self-hosted through fontsource, as before: no third-party font service.
 
-Scale at an 18px root (from the classic 16, 18, 21, 24, 36 steps): 0.889rem (16px) for notes,
-hints and captions; 1rem for text, speaker names and item names; 1.167rem (21px) for the wordmark
-and messages; 1.333rem (24px) for the interviewer's questions and the live call's status line and
-countdown; 1.5rem (27px) for the candidate's words; 2rem (36px) for page titles. The candidate's
-words are a size up because Newsreader's lowercase is a fifth shorter than Schibsted's
-(x-heights 0.426em and 0.527em): at one nominal size the answer read a size below the question,
-and set a size up the two voices look like one size. Body line height 1.55 in the grotesk and 1.4
-in the serif. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`. Lines
-that are read as one unit are balanced too, so they come out about even rather than a full line
-over a short one: the example question, the report's quotes and the stats row names. Balancing
-evens lengths; it does not look for phrases. A quote's last two words stay on one line when they
-come to 20 characters or fewer, wherever the window is 22em (352px) or wider: at 27px the widest
-real pairs run about 286px with the closing mark, and the column there is 290px even beside a
-classic scroll bar. Narrower, as on a zoomed phone, they wrap like any words, so a quote never
-runs past its column. "I wrote" and "with it" in the example's highlight are joined by no-break
-spaces, short enough to fit anywhere. So the band never starts or ends on one stray word, even
-where balancing is not supported.
+Scale at an 18px root (the classic 16, 18, 21, 24, 36 steps, plus 27 for the serif): 0.889rem (16px)
+for notes, hints and captions; 1rem for text, speaker names and item names; 1.167rem (21px) for the
+wordmark and messages; 1.333rem (24px) for the interviewer's questions and the live call's status
+line and countdown; 1.5rem (27px) for the candidate's words; 2rem (36px) for page titles. The
+candidate's words are a size up because Newsreader's lowercase is a fifth shorter than Schibsted's
+(x-heights 0.426em and 0.527em): at one nominal size the answer read a size below the question, and
+set a size up the two voices look like one size. Body line height 1.55 in the grotesk and 1.4 in the
+serif. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`. Lines that are read as
+one unit are balanced too, so they come out about even rather than a full line over a short one: the
+example question, the report's quotes and the stats row names. Balancing evens lengths; it does not
+look for phrases. A quote's last two words stay on one line when they come to 20 characters or
+fewer, wherever the window is 22em (352px) or wider: at 27px the widest real pairs run about 286px
+with the closing mark, and the column there is 290px even beside a classic scroll bar. Narrower, as
+on a zoomed phone, they wrap like any words, so a quote never runs past its column. "I wrote" and
+"with it" in the example's highlight are joined by no-break spaces, short enough to fit anywhere. So
+the band never starts or ends on one stray word, even where balancing is not supported.
 
 ## Layout
 
@@ -124,9 +123,9 @@ Mockingbird
               An example exchange
 Interviewer   Tell me about a time you changed
               how your team did something.
-Candidate     "So our releases kept slipping, and I, I asked the team for two
-              weeks to try smaller ones. I wrote the checklist myself and ran
-Action, 3 of 4 the first four releases with it."   <- the last sentence is highlighted
+Candidate     "So our releases kept slipping, and I, I asked the team for
+              two weeks to try smaller ones. I wrote the checklist   <- last sentence highlighted
+Action, 3 of 4 |||| myself and ran the first four releases with it."
 
               A practice behavioral interview you answer out loud: an interviewer
               asks about your past work and follows up on what you say, then a
@@ -195,11 +194,11 @@ You                ##########     #####|
   the cap. A 1px slate tick stands 0.15rem above and below the line at each whole minute inside the
   cap, the least ink that makes the line read as time, so a turn's length reads against the clock;
   over the played part only its ends show. The ticks come with the playhead and the countdown when
-  the call goes live, since the cap is not known before. The interviewer's turns are ink blocks in a
-  1.5rem lane above the line and the candidate's are ink blocks in a lane below it: which lane a
-  block is in already says whose it is. Lane names, "Interviewer" and "You", hang in the margin at
-  1rem 600, centered on their lanes. In one column they stay beside their lanes, at the start of
-  each, rather than above.
+  the call goes live, the first phase that hands the page the cap. The interviewer's turns are ink
+  blocks in a 1.5rem lane above the line and the candidate's are ink blocks in a lane below it:
+  which lane a block is in already says whose it is. Lane names, "Interviewer" and "You", hang in
+  the margin at 1rem 600, centered on their lanes. In one column they stay beside their lanes, at
+  the start of each, rather than above.
 - **The playhead** is a 2px ink line through both lanes and 0.5rem past them, at now, so it reads
   as the pen and not as the edge of the turn it is drawing. A turn still going ends at the
   playhead and is drawn at least 0.375rem wide, so a lane answers the moment its voice starts,
@@ -279,9 +278,9 @@ evidence
   the last check. Still trying." The three dead ends (not found, no answers, grading failed) end
   with "Back to the first page".
 - A graded report closes the way each question opens: an ink rule across both columns, 4rem under
-  the last quote, then "Back to the first page" under it. Without it the last question ran off
-  into the empty page, and the reader could not tell the end of the report from more still
-  loading below, nor find the way on but the wordmark at the top.
+  the last question, then "Back to the first page" under it. Without it the last question ran off
+  into the empty page, and the reader could not tell the end of the report from more still loading
+  below, nor find the way on but the wordmark at the top.
 - What the page says while there is no report is one live region (`role="status"`), there from
   the first paint and the same shape until the report comes, so each change to it is read out:
   the sentence, and the failed check (which is the notice itself before the server has answered
@@ -308,8 +307,8 @@ Server hops  Hop                                                              Me
           2  ...
 
              Sum of the five hop medians: 1801 ms
-             (=========================== =========== | ========== ===)
-             1                            2             4          5
+             =========================== =========== | ========== ===
+                          1                   2            4       5
 ```
 
 - Each table's name is an h2 in the margin, level with its column heads, and the table points to
@@ -320,15 +319,15 @@ Server hops  Hop                                                              Me
 - The five server hops happen in order, so they are numbered 1 to 5 in slate, hanging in the
   gutter (by CSS counters, so the row text stays as it is). In one column the numbers move inside
   the row and the hop names hang clear of them.
-- Under the hops table, one thin bar shows where the time goes: each hop's median, in hop order,
-  as an ink part 1rem tall, 2px of paper between parts, square at both ends like the tape's
-  blocks, each part at least 2px wide. Each hop's number sits centered under its part, hidden (by
-  a container query) when the part is narrower than 1.25rem; the table has every number. The bar works from
-  the medians as the table shows them, whole ms, so its caption, "Sum of the five hop medians: 1801
-  ms", is the sum of the column above it. Medians come from different turns and need not add up
-  to any one reply, so the caption says only what the bar is. A hop that rounds to 0 ms has no
-  part, and the others keep their numbers. No bar is drawn while any hop is n/a. The bar is
-  `aria-hidden`; its caption is read.
+- Under the hops table, one bar shows where the time goes: each hop's median, in hop order, as an
+  ink part 1rem tall, 2px of paper between parts, square at both ends like the tape's blocks, each
+  part at least 2px wide. Each hop's number sits centered under its part, hidden (by a container
+  query) when the part is narrower than 1.25rem; the table has every number. The bar works from the
+  medians as the table shows them, whole ms, so its caption, "Sum of the five hop medians: 1801 ms",
+  is the sum of the column above it. Medians come from different turns and need not add up to any
+  one reply, so the caption says only what the bar is. A hop that rounds to 0 ms has no part, and
+  the others keep their numbers. No bar is drawn while any hop is n/a. The bar is `aria-hidden`; its
+  caption is read.
 - On a phone the tables drop to small type and the four-column table's row names may hyphenate, with
   at least three letters on each side of the hyphen (`hyphenate-limit-chars: 6 3 3`, and Safari's
   prefixed limits), so four columns need 311px, which a 360px phone has (315px inside the page's
