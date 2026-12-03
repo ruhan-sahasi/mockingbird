@@ -155,17 +155,31 @@ function Question({ question }: { question: QuestionReport }) {
 }
 
 /**
- * A quote's words, with its last two in a `tie` when they come to 20 characters or fewer
- * (splitLastWords). The tie keeps them on one line from 22em (352px), where the column has room
- * for them (styles.css). Narrower, or when the pair is longer, a quote can end on one word.
+ * A quote's words on the highlight, then its closing mark. When the last two words come to 20
+ * characters or fewer (splitLastWords), they go in a `tie` on a highlight of their own, with the
+ * mark after them. The tie keeps them on one line from 22em (352px), where the column has room for
+ * them (styles.css). Narrower, or when the pair is longer, a quote can end on one word. The mark is
+ * inside the tie so that no line can break before it. Placed after the tie, it can sit alone on the
+ * next line in Safari, which lets the tied words run up to about 6px past the column.
  */
-function tied(text: string): ReactNode {
+function marked(text: string): ReactNode {
+  const close = <span className="quote-close">”</span>
   const split = splitLastWords(text)
-  if (split === null) return text
+  if (split === null) {
+    return (
+      <>
+        <mark>{text}</mark>
+        {close}
+      </>
+    )
+  }
   return (
     <>
-      {split[0]}
-      <span className="tie">{split[1]}</span>
+      {split[0] !== '' && <mark>{split[0]}</mark>}
+      <span className="tie">
+        <mark>{split[1]}</mark>
+        {close}
+      </span>
     </>
   )
 }
@@ -189,8 +203,7 @@ function Item({ item }: { item: ItemReport }) {
             {item.quotes.map((quote, i) => (
               <li key={i} className="quote">
                 <span className="quote-open">“</span>
-                <mark>{tied(curlNested(quote))}</mark>
-                <span className="quote-close">”</span>
+                {marked(curlNested(quote))}
               </li>
             ))}
           </ul>

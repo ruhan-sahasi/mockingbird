@@ -74,15 +74,18 @@ mark {
 }
 
 /* A quotation's closing mark hangs past its last word, as the opening mark hangs before the first
-   (a negative indent, on the example's answer and on each quote in the report). In a box of no
-   width it takes no room on the line, so a quote never wraps to make room for it, and a word
-   broken to fit never leaves it alone on a line. On a full line it reaches 0.41em, about 11px,
-   past the column into the page's margin, and nothing scrolls sideways. The box sets its own
-   indent to 0: it would inherit the negative one, which would pull the mark back over the last
-   letter. */
+   (a negative indent, on the example's answer and on each quote in the report). Its box is as wide
+   as the mark, and a negative margin as wide gives that room back, so it takes no room on the
+   line: a quote never wraps to make room for it, and a word broken to fit never leaves it alone on
+   a line. On a full line it reaches 0.41em, about 11px, past the column into the page's margin,
+   and nothing scrolls sideways. The box covers the mark, so a selection dragged past the end of a
+   quote takes the mark with it. The box sets its own indent to 0: it would inherit the negative
+   one, which would pull the mark back over the last letter. What a box costs: Chrome's find does
+   not match across the mark, and an editor that keeps the styles of pasted text keeps the box. */
 .quote-close {
   display: inline-block;
-  width: 0;
+  width: 0.41em;
+  margin-right: -0.41em;
   text-indent: 0;
 }
 
@@ -860,10 +863,11 @@ li {
 }
 
 /* A quote's last two words, when they come to 20 characters or fewer (typeset.ts), stay on one
-   line, so the band never ends on one stray word. Only from 22em (352px), where the column is
-   307px, or 290px beside a classic 17px scroll bar, and holds the widest real pairs, which run
-   about 287px at 27px ("commonwealth members", "momentum management"). Narrower, as on a zoomed
-   phone, the pair wraps like any other words, so there a quote can end on one word. */
+   line with the closing mark (Report.tsx), so the band never ends on one stray word. Only from
+   22em (352px), where the column is 307px, or 290px beside a classic 17px scroll bar, and holds
+   the widest real pairs, which run about 287px at 27px ("commonwealth members", "momentum
+   management"). Narrower, as on a zoomed phone, the pair wraps like any other words, so there a
+   quote can end on one word. */
 @media (width >= 22em) {
   .tie {
     white-space: nowrap;

@@ -87,16 +87,22 @@ serif. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`. Lin
 one unit are balanced too, so they come out about even rather than a full line over a short one: the
 example question, the report's quotes and the stats row names. Balancing evens lengths; it does not
 look for phrases. Both quote marks hang outside the column, the opening one by a negative indent and
-the closing one in a box of no width, so a quote never wraps just to make room for its closing mark,
-and a word broken to fit never leaves that mark alone on a line. On a full line the closing mark
-reaches 0.41em into the page's margin. A quote's last two words stay on one line when they come to
-20 characters or fewer, wherever the window is 22em (352px) or wider. The column there is 307px, or
-290px beside a classic scroll bar, and holds the widest real pairs, which run about 287px at 27px
-("commonwealth members"). Narrower, as on a zoomed phone, the pair wraps like any words, so there a
-quote can end on one word. A word longer than the column breaks rather than running past it. "I
-wrote" and "with it" in the example's highlight are joined by no-break spaces, short enough to fit
-anywhere, so the example's band never starts or ends on one stray word, even where balancing is not
-supported.
+the closing one in a box as wide as the mark, with a negative margin as wide, so it takes no room on
+the line: a quote never wraps just to make room for its closing mark, and a word broken to fit never
+leaves that mark alone on a line. On a full line the closing mark reaches 0.41em into the page's
+margin. The box covers the mark, so a selection dragged past the end of a quote takes the mark with
+it. Being a box has two costs: Chrome's find does not match text that runs into the closing mark,
+and an editor that keeps the styles of pasted text keeps the box, so words typed right after a
+pasted quote can stack inside it. A quote's last two words stay on one line with the closing mark
+when they come to 20 characters or fewer, wherever the window is 22em (352px) or wider. The column
+there is 307px, or 290px beside a classic scroll bar, and holds the widest real pairs, which run
+about 287px at 27px ("commonwealth members"). Narrower, as on a zoomed phone, the pair wraps like
+any words, so there a quote can end on one word. The mark goes inside the tie, so no line can break
+before it. Placed after the tie, it can sit alone on the next line in Safari, which lets the tied
+words run up to about 6px past the column. A word longer than the column breaks rather than running
+past it. "I wrote" and "with it" in the example's highlight are joined by no-break spaces, short
+enough to fit anywhere, so the example's band never starts or ends on one stray word, even where
+balancing is not supported.
 
 ## Layout
 
@@ -276,7 +282,9 @@ evidence
   candidate's voice has the same size as on the landing page. The opening quote mark hangs by its
   measured width, in its own positioned span: the highlight reaches 0.1em back into it, and a
   positioned element paints after the highlight, so the mark stays on top. The closing mark hangs
-  past the last word in a box of no width (see Type).
+  past the last word in a box that takes no room on the line. When the last two words are tied, the
+  mark sits in the tie with them, and they have a highlight of their own, which meets the rest of
+  the quote's with no seam (see Type).
 - 2rem between items. In one column a 1px `--rule` line also separates items, since the labels no
   longer hang.
 - Status pages (looking, grading, not found, no answers, grading failed) show one sentence. The

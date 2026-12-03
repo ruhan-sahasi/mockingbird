@@ -60,14 +60,23 @@ describe('ReportView', () => {
 
   it('highlights each quote, its quotation marks outside the highlight', () => {
     expect(render(graded(SCORED)).html).toContain(
-      '<li class="quote"><span class="quote-open">“</span><mark>I wrote the cutover ' +
-        '<span class="tie">plan myself</span></mark><span class="quote-close">”</span></li>',
+      '<li class="quote"><span class="quote-open">“</span><mark>I wrote the cutover </mark>' +
+        '<span class="tie"><mark>plan myself</mark><span class="quote-close">”</span></span></li>',
     )
   })
 
   it('keeps the last two words of a quote together only when they are short', () => {
     const long: ItemReport = { ...SCORED, quotes: ['it was internationalization overall'] }
-    expect(render(graded(long)).html).toContain('<mark>it was internationalization overall</mark>')
+    expect(render(graded(long)).html).toContain(
+      '<mark>it was internationalization overall</mark><span class="quote-close">”</span></li>',
+    )
+  })
+
+  it('draws no empty highlight before a quote of two words', () => {
+    const two: ItemReport = { ...SCORED, quotes: ['plan myself'] }
+    expect(render(graded(two)).html).toContain(
+      '<span class="quote-open">“</span><span class="tie"><mark>plan myself</mark>',
+    )
   })
 
   it('sets the straight marks the grader and speech to text write as print sets them', () => {
@@ -85,8 +94,10 @@ describe('ReportView', () => {
     expect(html).toContain(
       'Names a fix, but not the candidate’s own part in it, only ‘we handled it’.',
     )
-    expect(html).toContain('<mark>we called it ‘the <span class="tie">big switch’</span></mark>')
-    expect(html).toContain('<mark>I didn’t wait for <span class="tie">the lead</span></mark>')
+    expect(html).toContain(
+      '<mark>we called it ‘the </mark><span class="tie"><mark>big switch’</mark>',
+    )
+    expect(html).toContain('<mark>I didn’t wait for </mark><span class="tie"><mark>the lead</mark>')
   })
 
   it('draws the score as marks that repeat the words, hidden from screen readers', () => {
