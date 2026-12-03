@@ -328,11 +328,12 @@ Server hops  Hop                                                              Me
   to any one reply, so the caption says only what the bar is. A hop that rounds to 0 ms has no
   part, and the others keep their numbers. No bar is drawn while any hop is n/a. The bar is
   `aria-hidden`; its caption is read.
-- On a phone the tables drop to small type and the four-column table's row names may hyphenate, so
-  four columns need 311px, which a 360px phone has (315px inside the page's sides). Anything
-  narrower scrolls the table sideways in its own box, not the page. While it does, the box is a
-  region named by the table's heading and in the tab order, so a keyboard can scroll it. When the
-  table fits, it is neither.
+- On a phone the tables drop to small type and the four-column table's row names may hyphenate, with
+  at least three letters on each side of the hyphen (`hyphenate-limit-chars: 6 3 3`, and Safari's
+  prefixed limits), so four columns need 311px, which a 360px phone has (315px inside the page's
+  sides). Anything narrower scrolls the table sideways in its own box, not the page. While it does,
+  the box is a region named by the table's heading and in the tab order, so a keyboard can scroll
+  it. When the table fits, it is neither.
 
 ## Components
 
