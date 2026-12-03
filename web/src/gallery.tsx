@@ -44,7 +44,7 @@ const GRADED: Report = {
         {
           item: 'action',
           score: 3,
-          rationale: 'Several concrete steps, and it is clear which were the candidate’s.',
+          rationale: "Several concrete steps, and it is clear which were the candidate's.",
           quotes: [
             'I wrote the cutover plan myself',
             'I paired with the on-call engineer for the first two nights',
@@ -120,7 +120,7 @@ const GRADED: Report = {
           item: 'specificity',
           score: 2,
           rationale: 'Mostly general, with one concrete detail.',
-          quotes: ['the signup form had eleven fields'],
+          quotes: ['the signup form had 11 fields'],
           dropped_quotes: [],
           status: 'scored',
         },
@@ -128,7 +128,7 @@ const GRADED: Report = {
           item: 'ownership',
           score: 3,
           rationale: 'Owns the miss without blaming the team.',
-          quotes: ['I should have tested it with real users sooner'],
+          quotes: ["I should've tested it with real users sooner"],
           dropped_quotes: [],
           status: 'scored',
         },

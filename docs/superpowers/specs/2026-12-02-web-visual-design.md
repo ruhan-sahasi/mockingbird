@@ -69,7 +69,9 @@ ink and 2px.
   Tabular figures for every number that changes or lines up (times, scores, ms), except the
   countdown's colon.
 - **Newsreader** (variable, weight axis only, upright): the candidate's words only. Its words are
-  only ever set at one size, so it loads without optical sizes or an italic (58 KB for Latin).
+  only ever set at one size, so it loads without optical sizes or an italic (58 KB for Latin). Its
+  figures are tabular by default, so it sets proportional figures: speech to text writes numbers
+  as figures, and tabular ones open a gap around every 1 in running text.
   `font-synthesis: none`, so a missing face shows instead of being faked.
 
 Both are self-hosted through fontsource, as before: no third-party font service.
@@ -379,7 +381,10 @@ heading ("Interview in progress", "Interview ended", "Interview not started"), t
 "Interviewer" and "You", the mic sentences ("The mic has not heard you yet." and "The mic has
 heard you."), the countdown's "left", the time bar caption, and "Back to the first page" while the
 browser asks for the mic and on the report dead ends. New copy has no em or en dashes and no
-apostrophes.
+apostrophes. The apostrophes in the existing copy are set as ’, and so are the straight marks in
+what the server sends (the questions, the grader's reasons and the quotes): an apostrophe after a
+letter or figure becomes ’ and a pair of straight double quotes becomes “ ”, so the most carefully
+set words on the page never show a typewriter mark.
 
 ## What this avoids
 

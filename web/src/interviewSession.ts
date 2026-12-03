@@ -228,7 +228,7 @@ export const START_FAILED =
 export const UNREACHABLE =
   'Mockingbird could not be reached. Check your connection, then start again.'
 export const TOKEN_USED =
-  "The server did not accept this interview's link. Start again from the first page in a minute."
+  'The server did not accept this interview’s link. Start again from the first page in a minute.'
 export const CALL_FAILED =
   'The interviewer could not be reached, so the call never started and your demo is still unused. Try again in a minute.'
 export const DROPPED =
@@ -247,7 +247,7 @@ export function micProblem(error: unknown): string {
   switch (name) {
     case 'NotAllowedError':
     case 'SecurityError':
-      return `Microphone access is blocked for this page. Allow it in your browser's site settings, then start again. ${DEMO_UNUSED}`
+      return `Microphone access is blocked for this page. Allow it in your browser’s site settings, then start again. ${DEMO_UNUSED}`
     case 'NotFoundError':
     case 'OverconstrainedError':
       return `No microphone was found. Connect one, then start again. ${DEMO_UNUSED}`

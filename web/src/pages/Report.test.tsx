@@ -65,6 +65,18 @@ describe('ReportView', () => {
     )
   })
 
+  it('sets the straight marks the grader and speech to text write as print sets them', () => {
+    const typed: ItemReport = {
+      ...SCORED,
+      rationale: "Names a fix, but not the candidate's own part in it.",
+      quotes: ['we called it "the big switch"', "I didn't wait for the lead"],
+    }
+    const { html } = render(graded(typed))
+    expect(html).toContain('Names a fix, but not the candidate’s own part in it.')
+    expect(html).toContain('<mark>we called it “the big\u00a0switch”</mark>')
+    expect(html).toContain('<mark>I didn’t wait for the\u00a0lead</mark>')
+  })
+
   it('draws the score as marks that repeat the words, hidden from screen readers', () => {
     const { html } = render(graded(SCORED))
     const meter = /<span class="meter" aria-hidden="true">(.*?)<\/span><\/p>/.exec(html)?.[1]
@@ -146,7 +158,7 @@ describe('ReportView', () => {
 
   it('says it is still looking, not that there is no report, while 404s are within the grace', () => {
     const { text } = render({ status: 'not_yet' })
-    expect(text).toContain("Looking for this interview's report.")
+    expect(text).toContain('Looking for this interview’s report.')
     expect(text).not.toContain('There is no report')
   })
 

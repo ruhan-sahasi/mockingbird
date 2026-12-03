@@ -16,7 +16,7 @@ import { usePageTitle } from '../page'
 import { FIRST_POLL, focusesReport, nextPoll, type Shown } from '../reportPoll'
 import { LANDING_HASH } from '../route'
 import Score from '../Score'
-import { tieLastWords } from '../typeset'
+import { curlQuotes, tieLastWords } from '../typeset'
 
 export default function Report({ id }: { id: string }) {
   // App keys this page by id, so another report starts over from FIRST_POLL.
@@ -127,7 +127,7 @@ function ReportStatus({ result, retrying }: { result: Unfinished; retrying: bool
 const RETRYING = 'The server did not answer the last check. Still trying.'
 
 const STATUS_SENTENCES = {
-  not_yet: "Looking for this interview's report. This page updates by itself.",
+  not_yet: 'Looking for this interview’s report. This page updates by itself.',
   grading: 'Grading your answers. This page updates by itself when the report is ready.',
   not_found: 'There is no report for this interview.',
   no_answers: 'No answer was recorded, so there was nothing to grade.',
@@ -138,7 +138,7 @@ function Question({ question }: { question: QuestionReport }) {
   return (
     <section className="question span">
       <p className="question-number label">Question {question.question_idx + 1}</p>
-      <h2 className="question-text">{question.question_text}</h2>
+      <h2 className="question-text">{curlQuotes(question.question_text)}</h2>
       <ul className="items span">
         {question.items.map((item, i) => (
           <Item key={`${item.item}-${i}`} item={item} />
@@ -161,13 +161,13 @@ function Item({ item }: { item: ItemReport }) {
         )}
       </div>
       <div className="item-body">
-        <p className="rationale">{item.rationale}</p>
+        <p className="rationale">{curlQuotes(item.rationale)}</p>
         {item.quotes.length > 0 && (
           <ul className="quotes" aria-label="What you said">
             {item.quotes.map((quote, i) => (
               <li key={i} className="quote">
                 <span className="quote-open">“</span>
-                <mark>{tieLastWords(quote)}</mark>”
+                <mark>{tieLastWords(curlQuotes(quote))}</mark>”
               </li>
             ))}
           </ul>

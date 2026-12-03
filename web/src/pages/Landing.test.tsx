@@ -50,7 +50,7 @@ describe('Landing', () => {
   })
 
   it.each([
-    ['visitor_limit', "You've used today's demo. Come back tomorrow."],
+    ['visitor_limit', 'You’ve used today’s demo. Come back tomorrow.'],
     ['daily_budget', 'The demo is resting for today. Come back tomorrow.'],
   ] as const)('shows the %s message', (limit, message) => {
     expect(render({ limit })).toContain(message)
