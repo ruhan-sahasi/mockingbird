@@ -10,12 +10,13 @@ const CUT_SHORT =
   /(^|[\s([{/"“\u2013\u2014])'(?=(?:cause|cos|em|til|tis|twas|bout|\p{N}0s)(?![\p{L}\p{N}'])|n')/giu
 
 /**
- * A pair of single quotes: a mark that opens a word (at the start, or after a space, a bracket, a
- * slash, a dash or a double quote) and the next mark that ends one. An apostrophe inside the pair,
- * as in 'let's go', has a letter or figure right after it, so it never ends the pair.
+ * A pair of single quotes: a mark at the start, or after a space, a bracket, a slash, a dash or a
+ * double quote, with anything but a space or another mark right after it ('we', '$2M saved',
+ * '...and it went well'), and the next mark that ends a word. An apostrophe inside the pair, as in
+ * 'let's go', has a letter or figure right after it, so it never ends the pair.
  */
 const SINGLE_PAIR =
-  /(^|[\s([{/"“\u2013\u2014])'(?=[\p{L}\p{N}])((?:[^'\n]|'(?=[\p{L}\p{N}]))*?)'(?![\p{L}\p{N}])/gu
+  /(^|[\s([{/"“\u2013\u2014])'(?=[^\s'’])((?:[^'\n]|'(?=[\p{L}\p{N}]))*?)'(?![\p{L}\p{N}])/gu
 
 /**
  * `text` with typewriter marks set as print sets them. A word cut short at its start gets its

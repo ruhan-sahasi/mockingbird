@@ -23,6 +23,20 @@ describe('curlQuotes', () => {
     )
   })
 
+  it('pairs single quotes around a phrase that opens on a sign, an ellipsis or a bracket', () => {
+    expect(curlQuotes("The result, '$2M saved', is concrete.")).toBe(
+      'The result, ‘$2M saved’, is concrete.',
+    )
+    expect(curlQuotes("Only '...we handled it'.")).toBe('Only ‘...we handled it’.')
+    expect(curlQuotes("Quotes '[the lead] made the call'.")).toBe(
+      'Quotes ‘[the lead] made the call’.',
+    )
+  })
+
+  it('opens no pair on a mark with a space after it', () => {
+    expect(curlQuotes("a ' mark, then 'we'")).toBe('a ’ mark, then ‘we’')
+  })
+
   it('keeps an apostrophe inside single quotes, and single quotes inside double ones', () => {
     expect(curlQuotes("'let's ship it' was the plan")).toBe('‘let’s ship it’ was the plan')
     expect(curlQuotes('she said "he told me \'no\'"')).toBe('she said “he told me ‘no’”')
