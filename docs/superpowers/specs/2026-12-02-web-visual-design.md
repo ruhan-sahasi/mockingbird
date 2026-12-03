@@ -402,10 +402,12 @@ straight marks in what the server sends (the questions, the grader's reasons and
 cut short at its start becomes ’ first (’cause, ’em, rock ’n’ roll, the ’90s), so it never opens a
 pair. Then a pair of single quotes becomes ‘ ’ (the grader quotes a phrase in single marks, as the
 rubric it reads does), every other straight ' becomes the apostrophe ’ (the team’s), and a pair of
-straight double quotes on one line becomes “ ”. So the most carefully set words on the page show no
-typewriter mark, except a double quote with no partner on its line, which stays straight because
-which way it faces cannot be told. A year cut short to two figures ('19) cannot be told from a
-quoted figure, so with a closing mark later in the text it opens a pair.
+straight double quotes on one line becomes “ ”. Inside a quote, which the page sets in its own
+double marks, a double pair becomes ‘ ’, as print nests one quotation in another. So the most
+carefully set words on the page show no typewriter mark, except a double quote with no partner on
+its line, which stays straight because which way it faces cannot be told. A year cut short to two
+figures ('19) cannot be told from a quoted figure, so with a closing mark later in the text it opens
+a pair.
 
 ## What this avoids
 

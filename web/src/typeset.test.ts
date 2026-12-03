@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { curlQuotes, splitLastWords } from './typeset'
+import { curlNested, curlQuotes, splitLastWords } from './typeset'
 
 describe('curlQuotes', () => {
   it('sets an apostrophe after a letter or figure as a curly one', () => {
@@ -73,6 +73,18 @@ describe('curlQuotes', () => {
 
   it('leaves curly marks as they are', () => {
     expect(curlQuotes('it’s “fine”')).toBe('it’s “fine”')
+  })
+})
+
+describe('curlNested', () => {
+  it('sets a double pair inside as single marks, the way print nests one quote in another', () => {
+    expect(curlNested('we called it "the big switch"')).toBe('we called it ‘the big switch’')
+    expect(curlNested('we called it “the big switch”')).toBe('we called it ‘the big switch’')
+  })
+
+  it('sets every other mark as curlQuotes does', () => {
+    expect(curlNested("I didn't wait for 'the lead'")).toBe('I didn’t wait for ‘the lead’')
+    expect(curlNested('a "stray mark')).toBe('a "stray mark')
   })
 })
 

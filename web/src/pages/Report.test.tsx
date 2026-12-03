@@ -85,7 +85,7 @@ describe('ReportView', () => {
     expect(html).toContain(
       'Names a fix, but not the candidate’s own part in it, only ‘we handled it’.',
     )
-    expect(html).toContain('<mark>we called it “the <span class="tie">big switch”</span></mark>')
+    expect(html).toContain('<mark>we called it ‘the <span class="tie">big switch’</span></mark>')
     expect(html).toContain('<mark>I didn’t wait for <span class="tie">the lead</span></mark>')
   })
 

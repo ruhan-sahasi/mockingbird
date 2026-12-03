@@ -34,6 +34,15 @@ export function curlQuotes(text: string): string {
     .replace(/"([^"\n]*)"/g, '“$1”')
 }
 
+/**
+ * `text` set by curlQuotes for a page that sets it inside its own double marks, as the report sets
+ * a quote: a double pair inside becomes a single one, the way print nests one quotation in another
+ * (“we called it ‘the big switch’”).
+ */
+export function curlNested(text: string): string {
+  return curlQuotes(text).replace(/“/g, '‘').replace(/”/g, '’')
+}
+
 /** The longest pair of words kept on one line, in characters. */
 const MAX_TIED = 20
 

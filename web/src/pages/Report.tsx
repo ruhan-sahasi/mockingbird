@@ -16,7 +16,7 @@ import { usePageTitle } from '../page'
 import { FIRST_POLL, focusesReport, nextPoll, type Shown } from '../reportPoll'
 import { LANDING_HASH } from '../route'
 import Score from '../Score'
-import { curlQuotes, splitLastWords } from '../typeset'
+import { curlNested, curlQuotes, splitLastWords } from '../typeset'
 
 export default function Report({ id }: { id: string }) {
   // App keys this page by id, so another report starts over from FIRST_POLL.
@@ -188,7 +188,7 @@ function Item({ item }: { item: ItemReport }) {
             {item.quotes.map((quote, i) => (
               <li key={i} className="quote">
                 <span className="quote-open">“</span>
-                <mark>{tied(curlQuotes(quote))}</mark>”
+                <mark>{tied(curlNested(quote))}</mark>”
               </li>
             ))}
           </ul>
