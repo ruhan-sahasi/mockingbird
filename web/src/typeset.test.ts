@@ -43,7 +43,7 @@ describe('curlQuotes', () => {
     expect(curlQuotes("the engineers' plan, not 'we'")).toBe('the engineers’ plan, not ‘we’')
   })
 
-  it('sets a word cut short at its start as an apostrophe, even before a closing mark', () => {
+  it('sets a word cut short at its start as an apostrophe, even before a plural possessive', () => {
     expect(curlQuotes("'cause it broke in the '90s")).toBe('’cause it broke in the ’90s')
     expect(curlQuotes("'cause the engineers' tests kept failing")).toBe(
       '’cause the engineers’ tests kept failing',
@@ -55,9 +55,23 @@ describe('curlQuotes', () => {
       'Mentions the ’90s and ‘legacy’ code.',
     )
     expect(curlQuotes("rock 'n' roll")).toBe('rock ’n’ roll')
+    for (const word of ['cause', 'cos', 'em', 'til', 'tis', 'twas', 'bout', 'round', 'Til']) {
+      expect(curlQuotes(`'${word} the clients' sign-off`)).toBe(`’${word} the clients’ sign-off`)
+    }
   })
 
-  it('still pairs quoted figures and quoted words that only look cut short', () => {
+  it('pairs a quoted phrase that opens on a word cut short and does not end on an s', () => {
+    expect(curlQuotes("Gives 'Cause it was faster' as the reason.")).toBe(
+      'Gives ‘Cause it was faster’ as the reason.',
+    )
+    expect(curlQuotes("Gives 'til Friday' as the deadline.")).toBe(
+      'Gives ‘til Friday’ as the deadline.',
+    )
+    expect(curlQuotes("Mentions '90s tooling' only.")).toBe('Mentions ‘90s tooling’ only.')
+    expect(curlQuotes("Says 'cause of the tests' only.")).toBe('Says ’cause of the tests’ only.')
+  })
+
+  it('pairs quoted figures and quoted words that only look cut short', () => {
     expect(curlQuotes("Backs the result with a number, '30 percent fewer tickets'.")).toBe(
       'Backs the result with a number, ‘30 percent fewer tickets’.',
     )
@@ -65,6 +79,7 @@ describe('curlQuotes', () => {
       'names the ‘cause’ but not the fix',
     )
     expect(curlQuotes("quotes the 'round trip' time")).toBe('quotes the ‘round trip’ time')
+    expect(curlQuotes("Says 'cos' for 'because'.")).toBe('Says ‘cos’ for ‘because’.')
   })
 
   it('leaves an unpaired double quote as it is', () => {
