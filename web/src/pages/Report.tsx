@@ -88,6 +88,12 @@ export function ReportView({
           {result.questions.map((question) => (
             <Question key={question.question_idx} question={question} />
           ))}
+          {/* The report closes the way each question opens, then gives the way on. */}
+          <div className="report-end span">
+            <p>
+              <a href={LANDING_HASH}>Back to the first page</a>
+            </p>
+          </div>
         </>
       ) : (
         <ReportStatus result={result} retrying={retrying} />

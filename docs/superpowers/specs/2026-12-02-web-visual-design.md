@@ -271,6 +271,10 @@ evidence
   a check fails while the page waits, a hint under the sentence says "The server did not answer
   the last check. Still trying." The three dead ends (not found, no answers, grading failed) end
   with "Back to the first page".
+- A graded report closes the way each question opens: an ink rule across both columns, 4rem under
+  the last quote, then "Back to the first page" under it. Without it the last question ran off
+  into the empty page, and the reader could not tell the end of the report from more still
+  loading below, nor find the way on but the wordmark at the top.
 - What the page says while there is no report is one live region (`role="status"`), there from
   the first paint and the same shape until the report comes, so each change to it is read out:
   the sentence, and the failed check (which is the notice itself before the server has answered
@@ -384,11 +388,11 @@ Unchanged except the example exchange and its note, the tab titles, the visually
 heading ("Interview in progress", "Interview ended", "Interview not started"), the lane names
 "Interviewer" and "You", the mic sentences ("The mic has not heard you yet." and "The mic has heard
 you."), the countdown's "left", the time bar caption, and "Back to the first page" while the browser
-asks for the mic and on the report dead ends. New copy has no em or en dashes and no apostrophes.
-The apostrophes in the existing copy are set as ’, and so are the straight marks in what the server
-sends (the questions, the grader's reasons and the quotes): an apostrophe after a letter or figure
-becomes ’ and a pair of straight double quotes becomes “ ”, so the most carefully set words on the
-page never show a typewriter mark.
+asks for the mic, on the report dead ends and at the end of a graded report. New copy has no em or
+en dashes and no apostrophes. The apostrophes in the existing copy are set as ’, and so are the
+straight marks in what the server sends (the questions, the grader's reasons and the quotes): an
+apostrophe after a letter or figure becomes ’ and a pair of straight double quotes becomes “ ”, so
+the most carefully set words on the page never show a typewriter mark.
 
 ## What this avoids
 

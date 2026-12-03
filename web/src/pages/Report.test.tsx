@@ -173,6 +173,12 @@ describe('ReportView', () => {
     },
   )
 
+  it('ends a graded report under a closing rule with the way back', () => {
+    expect(render(graded(SCORED)).html).toMatch(
+      /<div class="report-end span"><p><a href="#\/">Back to the first page<\/a><\/p><\/div>$/,
+    )
+  })
+
   it('offers no way back while the report is still coming', () => {
     expect(render({ status: 'grading' }).text).not.toContain('Back to the first page')
     expect(render({ status: 'not_yet' }).text).not.toContain('Back to the first page')

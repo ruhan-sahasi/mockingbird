@@ -707,6 +707,14 @@ li {
   border-top: 1px solid var(--ink);
 }
 
+/* The report closes the way each question opens: an ink rule across both columns, then the way
+   back, so the end of the report never looks like more still loading below. */
+.report-end {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink);
+}
+
 .question-number {
   font-size: var(--text-small);
   color: var(--slate);
