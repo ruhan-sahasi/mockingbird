@@ -84,7 +84,8 @@ describe('Landing', () => {
     const html = render()
     expect(html).toContain(
       '<mark>I\u00a0wrote the checklist myself and ran the first four releases ' +
-        'with\u00a0it.</mark>',
+        'with\u00a0it.</mark>' +
+        '<span class="quote-close">”</span>',
     )
     const note = /<p class="example-note">(.*?)<\/p>/.exec(html)?.[1] ?? ''
     expect(note).toMatch(/^Action, 3 of 4<span class="meter" aria-hidden="true">/)

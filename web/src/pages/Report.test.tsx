@@ -61,7 +61,7 @@ describe('ReportView', () => {
   it('highlights each quote, its quotation marks outside the highlight', () => {
     expect(render(graded(SCORED)).html).toContain(
       '<li class="quote"><span class="quote-open">“</span><mark>I wrote the cutover ' +
-        '<span class="tie">plan myself</span></mark>”</li>',
+        '<span class="tie">plan myself</span></mark><span class="quote-close">”</span></li>',
     )
   })
 

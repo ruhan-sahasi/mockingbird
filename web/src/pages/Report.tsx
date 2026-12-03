@@ -155,9 +155,9 @@ function Question({ question }: { question: QuestionReport }) {
 }
 
 /**
- * A quote's words with its last two in a `tie`, which keeps them on one line from 22em (352px),
- * where the column has room for them (styles.css). Narrower, the pair wraps like any words, so
- * there a quote can end on one word.
+ * A quote's words, with its last two in a `tie` when they come to 20 characters or fewer
+ * (splitLastWords). The tie keeps them on one line from 22em (352px), where the column has room
+ * for them (styles.css). Narrower, or when the pair is longer, a quote can end on one word.
  */
 function tied(text: string): ReactNode {
   const split = splitLastWords(text)
@@ -189,7 +189,8 @@ function Item({ item }: { item: ItemReport }) {
             {item.quotes.map((quote, i) => (
               <li key={i} className="quote">
                 <span className="quote-open">“</span>
-                <mark>{tied(curlNested(quote))}</mark>”
+                <mark>{tied(curlNested(quote))}</mark>
+                <span className="quote-close">”</span>
               </li>
             ))}
           </ul>

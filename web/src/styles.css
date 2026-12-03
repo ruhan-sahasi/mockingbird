@@ -73,6 +73,19 @@ mark {
   }
 }
 
+/* A quotation's closing mark hangs past its last word, as the opening mark hangs before the first
+   (a negative indent, on the example's answer and on each quote in the report). In a box of no
+   width it takes no room on the line, so a quote never wraps to make room for it, and a word
+   broken to fit never leaves it alone on a line. On a full line it reaches 0.41em, about 11px,
+   past the column into the page's margin, and nothing scrolls sideways. The box sets its own
+   indent to 0: it would inherit the negative one, which would pull the mark back over the last
+   letter. */
+.quote-close {
+  display: inline-block;
+  width: 0;
+  text-indent: 0;
+}
+
 body {
   margin: 0;
   background: var(--paper);
@@ -848,11 +861,9 @@ li {
 
 /* A quote's last two words, when they come to 20 characters or fewer (typeset.ts), stay on one
    line, so the band never ends on one stray word. Only from 22em (352px), where the column is
-   307px, or 290px beside a classic 17px scroll bar: at 27px the widest real pairs run about 298px
-   with the closing mark ("commonwealth members", "community management"), so beside such a scroll
-   bar that mark, which sits outside the highlight, can hang up to 8px past the column into the
-   page's margin, as the opening mark hangs on the left. Nothing scrolls sideways. Narrower, as on
-   a zoomed phone, the pair wraps like any other words, so there a quote can end on one word. */
+   307px, or 290px beside a classic 17px scroll bar, and holds the widest real pairs, which run
+   about 287px at 27px ("commonwealth members", "momentum management"). Narrower, as on a zoomed
+   phone, the pair wraps like any other words, so there a quote can end on one word. */
 @media (width >= 22em) {
   .tie {
     white-space: nowrap;

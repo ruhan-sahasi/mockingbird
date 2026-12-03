@@ -86,15 +86,17 @@ set a size up the two voices look like one size. Body line height 1.55 in the gr
 serif. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`. Lines that are read as
 one unit are balanced too, so they come out about even rather than a full line over a short one: the
 example question, the report's quotes and the stats row names. Balancing evens lengths; it does not
-look for phrases. A quote's last two words stay on one line when they come to 20 characters or
-fewer, wherever the window is 22em (352px) or wider. The column there is 307px, or 290px beside a
-classic scroll bar, and at 27px the widest real pairs run about 298px with the closing mark
-("commonwealth members"), so beside such a scroll bar that mark, which sits outside the highlight,
-can hang up to 8px into the page's margin, as the opening mark hangs on the left. Narrower, as on a
-zoomed phone, the pair wraps like any words, so there a quote can end on one word. A word longer
-than the column breaks rather than running past it. "I wrote" and "with it" in the example's
-highlight are joined by no-break spaces, short enough to fit anywhere, so the example's band never
-starts or ends on one stray word, even where balancing is not supported.
+look for phrases. Both quote marks hang outside the column, the opening one by a negative indent and
+the closing one in a box of no width, so a quote never wraps just to make room for its closing mark,
+and a word broken to fit never leaves that mark alone on a line. On a full line the closing mark
+reaches 0.41em into the page's margin. A quote's last two words stay on one line when they come to
+20 characters or fewer, wherever the window is 22em (352px) or wider. The column there is 307px, or
+290px beside a classic scroll bar, and holds the widest real pairs, which run about 287px at 27px
+("commonwealth members"). Narrower, as on a zoomed phone, the pair wraps like any words, so there a
+quote can end on one word. A word longer than the column breaks rather than running past it. "I
+wrote" and "with it" in the example's highlight are joined by no-break spaces, short enough to fit
+anywhere, so the example's band never starts or ends on one stray word, even where balancing is not
+supported.
 
 ## Layout
 
@@ -147,9 +149,9 @@ Action, 3 of 4 |||| myself and ran the first four releases with it."
   question a visitor is then asked. A test reads the bank and checks this.
 - The two voices look like one size, like a printed interview: the question in the grotesk at
   1.333rem 500, line height 1.3, and the answer in Newsreader a size up, at 1.5rem and line height
-  1.4, with its opening quote hung by its measured width (0.41em). The answer reads as spoken, false
-  start and all; the highlighted sentence stays clean, so the example shows the grader picking out
-  the line that counts.
+  1.4, with its opening quote hung by its measured width (0.41em) and its closing quote hung past
+  its last word (see Type). The answer reads as spoken, false start and all; the highlighted
+  sentence stays clean, so the example shows the grader picking out the line that counts.
 - The grader's note, "Action, 3 of 4" in small slate with the report's four score steps after it,
   sits in the margin level with the answer's last line, beside the sentence it scores. Its line box
   is the answer's line height and sits on the answer's last line, so the two baselines meet. In one
@@ -270,10 +272,11 @@ evidence
   so all four snap alike on a 1x screen), standing on its baseline: scored marks ink, the rest
   `--mid`.
   The marks are `aria-hidden`; the words carry the score.
-- Quotes are Newsreader at 1.5rem, line height 1.4, 0.75rem apart, each on the highlight, so
-  the candidate's voice has the same size as on the landing page. The opening quote mark hangs by
-  its measured width, in its own positioned span: the highlight reaches 0.1em back into it, and a
-  positioned element paints after the highlight, so the mark stays on top.
+- Quotes are Newsreader at 1.5rem, line height 1.4, 0.75rem apart, each on the highlight, so the
+  candidate's voice has the same size as on the landing page. The opening quote mark hangs by its
+  measured width, in its own positioned span: the highlight reaches 0.1em back into it, and a
+  positioned element paints after the highlight, so the mark stays on top. The closing mark hangs
+  past the last word in a box of no width (see Type).
 - 2rem between items. In one column a 1px `--rule` line also separates items, since the labels no
   longer hang.
 - Status pages (looking, grading, not found, no answers, grading failed) show one sentence. The
