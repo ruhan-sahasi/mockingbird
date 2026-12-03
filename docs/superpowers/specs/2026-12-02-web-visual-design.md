@@ -76,9 +76,12 @@ Both are self-hosted through fontsource, as before: no third-party font service.
 
 Scale at an 18px root (from the classic 16, 18, 21, 24, 36 steps): 0.889rem (16px) for notes,
 hints and captions; 1rem for text, speaker names and item names; 1.167rem (21px) for the wordmark
-and messages; 1.333rem (24px) for both voices (questions, answers and quotes) and the live call's
-status line and countdown; 2rem (36px) for page titles. Body line height 1.55 in the grotesk and
-1.45 in the serif. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`. Lines
+and messages; 1.333rem (24px) for the interviewer's questions and the live call's status line and
+countdown; 1.5rem (27px) for the candidate's words; 2rem (36px) for page titles. The candidate's
+words are a size up because Newsreader's lowercase is a fifth shorter than Schibsted's
+(x-heights 0.426em and 0.527em): at one nominal size the answer read a size below the question,
+and set a size up the two voices look like one size. Body line height 1.55 in the grotesk and 1.4
+in the serif. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`. Lines
 that are read as one unit are balanced too, so they break by sense and never leave one word on a
 line: the example question, the report's quotes and the stats row names. A quote's last two words
 are joined by a no-break space when they come to 20 characters or fewer, as are "I wrote" and
@@ -134,16 +137,16 @@ Action, 3 of 4 the first four releases with it."   <- the last sentence is highl
   not "You", in the margin at 1rem 600 ink.
 - The question is not one in `server/data/questions.yaml`, so the example never answers a
   question a visitor is then asked. A test reads the bank and checks this.
-- Both voices are set at 1.333rem, like a printed interview: the question in the grotesk at 500,
-  line height 1.3, the answer in Newsreader at line height 1.45 with its opening quote hung by its
-  measured width (0.41em). The answer reads as spoken, false start and all; the highlighted
+- The two voices look like one size, like a printed interview: the question in the grotesk at
+  1.333rem 500, line height 1.3, and the answer in Newsreader a size up, at 1.5rem and line height
+  1.4, with its opening quote hung by its measured width (0.41em). The answer reads as spoken, false start and all; the highlighted
   sentence stays clean, so the example shows the grader picking out the line that counts.
 - The grader's note, "Action, 3 of 4" in small slate, sits in the margin level with the answer's
   last line, beside the sentence it scores. Its line box is the answer's line height and sits on
   the answer's last line, so the two baselines meet. In one column it follows the answer.
 - Order: example, description (1rem), headphones note (slate), consent, Start with its hint. The
-  bottom of Start is at 693px, above the fold at 1440 by 790. On screens 780px tall or less the
-  gaps close up and it is at 634px, in view on a 1366 by 768 laptop, whose browser shows about
+  bottom of Start is at 702px, above the fold at 1440 by 790. On screens 780px tall or less the
+  gaps close up and it is at 643px, in view on a 1366 by 768 laptop, whose browser shows about
   657px of page.
 - On a phone, the laptop message comes directly under the wordmark, before the example, and
   there is no consent or Start. A limit message takes the place of the consent and Start block.
@@ -252,7 +255,7 @@ evidence
   "of 4" small in slate, then four upright marks as tall as the capitals of "of 4" (0.3em by
   0.7em, 0.15em apart), standing on its baseline: scored marks ink, the rest `--mid`.
   The marks are `aria-hidden`; the words carry the score.
-- Quotes are Newsreader at 1.333rem, line height 1.45, 0.75rem apart, each on the highlight, so
+- Quotes are Newsreader at 1.5rem, line height 1.4, 0.75rem apart, each on the highlight, so
   the candidate's voice has the same size as on the landing page. The opening quote mark hangs by
   its measured width, in its own positioned span: the highlight reaches 0.1em back into it, and a
   positioned element paints after the highlight, so the mark stays on top.

@@ -24,7 +24,11 @@
   /* The type scale, from the classic 16, 18, 21, 24, 36 at an 18px root. */
   --text-small: 0.889rem; /* 16px: notes, hints, captions */
   --text-lede: 1.167rem; /* 21px: the wordmark and messages */
-  --text-large: 1.333rem; /* 24px: both voices (questions, answers, quotes) and the live call */
+  --text-large: 1.333rem; /* 24px: the interviewer's questions and the live call */
+  /* 27px: the candidate's words. Newsreader's lowercase is a fifth shorter than Schibsted's
+     (x-heights 0.426em and 0.527em), so at 24px the answer read a size below the question. Set
+     a size up, the two voices look like one size, as in a printed interview. */
+  --text-voice: 1.5rem;
   --text-title: 2rem; /* 36px: page titles */
 
   /* 18px with the browser's default size, and it follows the reader's own setting. */
@@ -308,8 +312,8 @@ li {
   margin: 0;
   font-family: var(--serif);
   font-synthesis: none;
-  font-size: var(--text-large);
-  line-height: 1.45;
+  font-size: var(--text-voice);
+  line-height: 1.4;
   /* The opening quote mark hangs, so the words line up with the question above. */
   text-indent: -0.41em;
 }
@@ -322,7 +326,7 @@ li {
   right: calc(100% + var(--gutter));
   width: var(--margin);
   font-size: var(--text-small);
-  line-height: calc(1.45 * var(--text-large));
+  line-height: calc(1.4 * var(--text-voice));
   color: var(--slate);
 }
 
@@ -785,8 +789,8 @@ li {
 .quote {
   font-family: var(--serif);
   font-synthesis: none;
-  font-size: var(--text-large);
-  line-height: 1.45;
+  font-size: var(--text-voice);
+  line-height: 1.4;
   /* The opening quote mark hangs, so the words line up with the reason above them. */
   text-indent: -0.41em;
   /* A quote that wraps ends on a phrase, never one word, so its marked lines read as one
