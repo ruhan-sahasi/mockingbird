@@ -766,15 +766,19 @@ li {
 }
 
 /* The steps are set like type: four upright marks as tall as the capitals of "of 4", standing on
-   its baseline a space after it, so they read as part of the line. */
+   its baseline a space after it, so they read as part of the line. Their width and the gaps
+   between them are whole pixels (round), so all four snap alike on a 1x screen; in em alone, a
+   step and a gap came out a pixel off the others. */
 .meter {
   display: inline-flex;
   gap: 0.15em;
+  gap: round(0.15em, 1px);
   margin-left: 0.45em;
 }
 
 .meter-step {
   width: 0.3em;
+  width: round(0.3em, 1px);
   height: 0.7em;
   border-radius: 1px;
   background: var(--mid);
