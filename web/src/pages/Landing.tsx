@@ -6,7 +6,7 @@ import { useState } from 'react'
 import type { LimitReason } from '../api'
 import Masthead from '../Masthead'
 import { usePageTitle } from '../page'
-import { MAX_SCORE } from '../Score'
+import { MAX_SCORE, Meter } from '../Score'
 
 type Props = {
   phone: boolean
@@ -97,10 +97,14 @@ function Example() {
         <blockquote className="example-answer">
           <p>
             “So our releases kept slipping, and I, I asked the team for two weeks to try smaller
-            ones. <mark>I&nbsp;wrote the checklist myself and ran the first four releases with&nbsp;it.</mark>”
+            ones. <mark>I&nbsp;wrote the checklist myself and ran the first four releases
+            with&nbsp;it.</mark>”
           </p>
         </blockquote>
-        <p className="example-note">Action, 3 of {MAX_SCORE}</p>
+        <p className="example-note">
+          Action, 3 of {MAX_SCORE}
+          <Meter score={3} />
+        </p>
       </div>
     </figure>
   )

@@ -141,11 +141,13 @@ Action, 3 of 4 the first four releases with it."   <- the last sentence is highl
   question a visitor is then asked. A test reads the bank and checks this.
 - The two voices look like one size, like a printed interview: the question in the grotesk at
   1.333rem 500, line height 1.3, and the answer in Newsreader a size up, at 1.5rem and line height
-  1.4, with its opening quote hung by its measured width (0.41em). The answer reads as spoken, false start and all; the highlighted
-  sentence stays clean, so the example shows the grader picking out the line that counts.
-- The grader's note, "Action, 3 of 4" in small slate, sits in the margin level with the answer's
-  last line, beside the sentence it scores. Its line box is the answer's line height and sits on
-  the answer's last line, so the two baselines meet. In one column it follows the answer.
+  1.4, with its opening quote hung by its measured width (0.41em). The answer reads as spoken, false
+  start and all; the highlighted sentence stays clean, so the example shows the grader picking out
+  the line that counts.
+- The grader's note, "Action, 3 of 4" in small slate with the report's four score steps after it,
+  sits in the margin level with the answer's last line, beside the sentence it scores. Its line box
+  is the answer's line height and sits on the answer's last line, so the two baselines meet. In one
+  column it follows the answer.
 - Order: example, description (1rem), headphones note (slate), consent, Start with its hint. The
   bottom of Start is at 702px, above the fold at 1440 by 790. On screens 780px tall or less the
   gaps close up and it is at 643px, in view on a 1366 by 768 laptop, whose browser shows about
@@ -182,15 +184,16 @@ You                ##########     #####|
   head keeps that room before the call is live too, when there is no time yet, so nothing moves
   when the call goes live.
 - **The tape**: the whole interview, left to right, scaled from the call's own cap (`cap_s`, 300 s
-  for the demo and 1200 s for a full interview). The part already played is a 2px ink line; the
-  rest is a 1px slate line along its bottom edge, so it lands on whole pixels, ending in an ink
-  tick at the cap. A 1px slate tick stands 0.15rem above and below the line at each whole minute
-  inside the cap, the least ink that makes the line read as time, so a turn's length reads
-  against the clock; over the played part only its ends show. The ticks come with the playhead
-  and the countdown when the call goes live, since the cap is not known before. The interviewer's turns are ink blocks in a 1.5rem lane above the line and the
-  candidate's are ink blocks in a lane below it: which lane a block is in already says whose it
-  is. Lane names, "Interviewer" and "You", hang in the margin at 1rem 600, centered on their
-  lanes. In one column they stay beside their lanes, at the start of each, rather than above.
+  for the demo and 1200 s for a full interview). The part already played is a 2px ink line; the rest
+  is a 1px slate line along its bottom edge, so it lands on whole pixels, ending in an ink tick at
+  the cap. A 1px slate tick stands 0.15rem above and below the line at each whole minute inside the
+  cap, the least ink that makes the line read as time, so a turn's length reads against the clock;
+  over the played part only its ends show. The ticks come with the playhead and the countdown when
+  the call goes live, since the cap is not known before. The interviewer's turns are ink blocks in a
+  1.5rem lane above the line and the candidate's are ink blocks in a lane below it: which lane a
+  block is in already says whose it is. Lane names, "Interviewer" and "You", hang in the margin at
+  1rem 600, centered on their lanes. In one column they stay beside their lanes, at the start of
+  each, rather than above.
 - **The playhead** is a 2px ink line through both lanes and 0.5rem past them, at now, so it reads
   as the pen and not as the edge of the turn it is drawing. A turn still going ends at the
   playhead and is drawn at least 0.375rem wide, so a lane answers the moment its voice starts,
@@ -315,11 +318,11 @@ Server hops  Hop                                                              Me
   to any one reply, so the caption says only what the bar is. A hop that rounds to 0 ms has no
   part, and the others keep their numbers. No bar is drawn while any hop is n/a. The bar is
   `aria-hidden`; its caption is read.
-- On a phone the tables drop to small type and the four-column table's row names may hyphenate,
-  so four columns need 311px, which a 360px phone has (315px inside the page's sides). Anything narrower scrolls the
-  table sideways in its own box, not the page. While it does, the box is a region named by the
-  table's heading and in the tab order, so a keyboard can scroll it. When the table fits, it is
-  neither.
+- On a phone the tables drop to small type and the four-column table's row names may hyphenate, so
+  four columns need 311px, which a 360px phone has (315px inside the page's sides). Anything
+  narrower scrolls the table sideways in its own box, not the page. While it does, the box is a
+  region named by the table's heading and in the tab order, so a keyboard can scroll it. When the
+  table fits, it is neither.
 
 ## Components
 
@@ -370,21 +373,22 @@ down 1px while pressed. Nothing fades, slides, sweeps, breathes or pulses, on lo
   and it still shows in grayscale. In the report it is never the only sign, since the same words
   are also quoted, in the serif, in a list named "What you said". On the landing example it is
   the only mark of the scored sentence, a cost recorded under Calls made after review.
-- Under `forced-colors: active` the checkbox is native; the tape and the time bar use the
-  system's text color; the highlight uses the system's `Mark` and `MarkText`; and buttons, whose
-  fill the system drops, get a 2px `ButtonText` border (`GrayText` when disabled).
+- Under `forced-colors: active` the checkbox is native; the tape, the time bar and the score steps
+  use the system's text color (an empty step is outlined in it); the highlight uses the system's
+  `Mark` and `MarkText`; and buttons, whose fill the system drops, get a 2px `ButtonText` border
+  (`GrayText` when disabled).
 
 ## Copy
 
 Unchanged except the example exchange and its note, the tab titles, the visually hidden interview
 heading ("Interview in progress", "Interview ended", "Interview not started"), the lane names
-"Interviewer" and "You", the mic sentences ("The mic has not heard you yet." and "The mic has
-heard you."), the countdown's "left", the time bar caption, and "Back to the first page" while the
-browser asks for the mic and on the report dead ends. New copy has no em or en dashes and no
-apostrophes. The apostrophes in the existing copy are set as ’, and so are the straight marks in
-what the server sends (the questions, the grader's reasons and the quotes): an apostrophe after a
-letter or figure becomes ’ and a pair of straight double quotes becomes “ ”, so the most carefully
-set words on the page never show a typewriter mark.
+"Interviewer" and "You", the mic sentences ("The mic has not heard you yet." and "The mic has heard
+you."), the countdown's "left", the time bar caption, and "Back to the first page" while the browser
+asks for the mic and on the report dead ends. New copy has no em or en dashes and no apostrophes.
+The apostrophes in the existing copy are set as ’, and so are the straight marks in what the server
+sends (the questions, the grader's reasons and the quotes): an apostrophe after a letter or figure
+becomes ’ and a pair of straight double quotes becomes “ ”, so the most carefully set words on the
+page never show a typewriter mark.
 
 ## What this avoids
 

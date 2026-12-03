@@ -83,7 +83,10 @@ describe('Landing', () => {
   it('highlights the sentence that earned the example score, with the grader note beside it', () => {
     const html = render()
     expect(html).toMatch(/<mark>I\swrote the checklist myself[^<]*\.<\/mark>/)
-    expect(html).toContain('<p class="example-note">Action, 3 of 4</p>')
+    const note = /<p class="example-note">(.*?)<\/p>/.exec(html)?.[1] ?? ''
+    expect(note).toMatch(/^Action, 3 of 4<span class="meter" aria-hidden="true">/)
+    const steps = [...note.matchAll(/data-filled="(true|false)"/g)].map((m) => m[1])
+    expect(steps).toEqual(['true', 'true', 'true', 'false'])
   })
 
   it('shows no limit message when there is no limit', () => {

@@ -774,6 +774,20 @@ li {
   background: var(--ink);
 }
 
+/* Where the system sets the colors it drops backgrounds, so the steps are drawn in its text color:
+   the scored ones filled, the rest outlined. */
+@media (forced-colors: active) {
+  .meter-step {
+    forced-color-adjust: none;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px CanvasText;
+  }
+
+  .meter-step[data-filled='true'] {
+    background: CanvasText;
+  }
+}
+
 .score-missing {
   margin-top: 0.2rem;
   font-size: var(--text-small);
