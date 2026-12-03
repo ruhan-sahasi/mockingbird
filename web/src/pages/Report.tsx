@@ -155,8 +155,9 @@ function Question({ question }: { question: QuestionReport }) {
 }
 
 /**
- * A quote's words with its last two in a `tie`, which keeps them on one line wherever any such pair
- * fits the column, so a quote that wraps never ends on one word alone.
+ * A quote's words with its last two in a `tie`, which keeps them on one line from 22em (352px),
+ * where the column has room for them (styles.css). Narrower, the pair wraps like any words, so
+ * there a quote can end on one word.
  */
 function tied(text: string): ReactNode {
   const split = splitLastWords(text)

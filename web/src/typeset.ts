@@ -48,8 +48,9 @@ const MAX_TIED = 20
 
 /**
  * `text` split before its last two words, as `[rest, pair]`, so a page can keep the pair on one
- * line and a text that wraps never ends on one word alone. Null when there is no pair, or when the
- * pair is longer than MAX_TIED characters. A run of spaces inside the pair becomes one space.
+ * line where it has room, and a text that wraps there ends on two words, not one. Null when there
+ * is no pair, or when the pair is longer than MAX_TIED characters. A run of spaces inside the pair
+ * becomes one space.
  */
 export function splitLastWords(text: string): [string, string] | null {
   const last = /(\S+)\s+(\S+)$/.exec(text)

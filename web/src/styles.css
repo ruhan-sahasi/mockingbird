@@ -513,8 +513,9 @@ li {
    your browser asks.", about 529px on one line: about 591px of window with the page's sides and a
    classic 17px scroll bar. So below 38em (608px) the time always takes its own line, at the right
    over the tape's end, and the head keeps room for two lines whatever the status says, from the
-   mic prompt to the end of the call, so the tape and End stay still. Before the call is live the
-   time's line is empty, so nothing moves when the call goes live.
+   mic prompt to the end of the call, so the tape and End stay still. Before the call is live
+   there is no time to show, so the second line holds at most the end of the mic sentence, and
+   nothing moves when the call goes live.
    Below 23em (368px) the status keeps room for two lines and the head for three: the mic sentence
    takes three lines below about 324px (341px beside a classic scroll bar), and the longest live
    status two below about 350px (367px). Below about 257px the mic sentence takes four lines, more
@@ -837,15 +838,21 @@ li {
   /* The opening quote mark hangs, so the words line up with the reason above them. */
   text-indent: -0.41em;
   /* A quote that wraps is balanced, so its marked lines come out about even and read as one
-     stroke, and its last two words are kept together (.tie), for browsers that do not balance. */
+     stroke, and from 22em its last two words are kept together (.tie). A word longer than the
+     column breaks rather than running past it: with no min-width, the list's grid column would
+     widen to the longest word instead, and the word would never need to break. */
   text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 /* A quote's last two words, when they come to 20 characters or fewer (typeset.ts), stay on one
-   line, so the band never ends on one stray word. Only where any such pair fits the column: at
-   27px the widest real ones ("warehouse management" and its closing mark) run about 286px, and
-   from 22em (352px) the column is 290px, even beside a classic 17px scroll bar. Narrower, as on a
-   zoomed phone, the pair wraps like any other words, so a quote never runs past the column. */
+   line, so the band never ends on one stray word. Only from 22em (352px), where the column is
+   307px, or 290px beside a classic 17px scroll bar: at 27px the widest real pairs run about 298px
+   with the closing mark ("commonwealth members", "community management"), so beside such a scroll
+   bar that mark, which sits outside the highlight, can hang up to 8px past the column into the
+   page's margin, as the opening mark hangs on the left. Nothing scrolls sideways. Narrower, as on
+   a zoomed phone, the pair wraps like any other words, so there a quote can end on one word. */
 @media (width >= 22em) {
   .tie {
     white-space: nowrap;

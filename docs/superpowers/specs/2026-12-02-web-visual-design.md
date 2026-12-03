@@ -87,11 +87,14 @@ serif. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`. Lin
 one unit are balanced too, so they come out about even rather than a full line over a short one: the
 example question, the report's quotes and the stats row names. Balancing evens lengths; it does not
 look for phrases. A quote's last two words stay on one line when they come to 20 characters or
-fewer, wherever the window is 22em (352px) or wider: at 27px the widest real pairs run about 286px
-with the closing mark, and the column there is 290px even beside a classic scroll bar. Narrower, as
-on a zoomed phone, they wrap like any words, so a quote never runs past its column. "I wrote" and
-"with it" in the example's highlight are joined by no-break spaces, short enough to fit anywhere. So
-the band never starts or ends on one stray word, even where balancing is not supported.
+fewer, wherever the window is 22em (352px) or wider. The column there is 307px, or 290px beside a
+classic scroll bar, and at 27px the widest real pairs run about 298px with the closing mark
+("commonwealth members"), so beside such a scroll bar that mark, which sits outside the highlight,
+can hang up to 8px into the page's margin, as the opening mark hangs on the left. Narrower, as on a
+zoomed phone, the pair wraps like any words, so there a quote can end on one word. A word longer
+than the column breaks rather than running past it. "I wrote" and "with it" in the example's
+highlight are joined by no-break spaces, short enough to fit anywhere, so the example's band never
+starts or ends on one stray word, even where balancing is not supported.
 
 ## Layout
 
