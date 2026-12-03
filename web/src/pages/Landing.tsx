@@ -97,7 +97,7 @@ function Example() {
         <blockquote className="example-answer">
           <p>
             “So our releases kept slipping, and I, I asked the team for two weeks to try smaller
-            ones. <mark>I wrote the checklist myself and ran the first four releases with it.</mark>”
+            ones. <mark>I&nbsp;wrote the checklist myself and ran the first four releases with&nbsp;it.</mark>”
           </p>
         </blockquote>
         <p className="example-note">Action, 3 of {MAX_SCORE}</p>

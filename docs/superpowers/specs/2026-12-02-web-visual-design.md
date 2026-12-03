@@ -78,7 +78,12 @@ Scale at an 18px root (from the classic 16, 18, 21, 24, 36 steps): 0.889rem (16p
 hints and captions; 1rem for text, speaker names and item names; 1.167rem (21px) for the wordmark
 and messages; 1.333rem (24px) for both voices (questions, answers and quotes) and the live call's
 status line and countdown; 2rem (36px) for page titles. Body line height 1.55 in the grotesk and
-1.45 in the serif. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`.
+1.45 in the serif. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`. Lines
+that are read as one unit are balanced too, so they break by sense and never leave one word on a
+line: the example question, the report's quotes and the stats row names. A quote's last two words
+are joined by a no-break space when they come to 20 characters or fewer, as are "I wrote" and
+"with it" in the example's highlight, so the band never starts or ends on one stray word, even
+where balancing is not supported.
 
 ## Layout
 
@@ -108,8 +113,8 @@ the left edge of the margin column.
 Mockingbird
 
               An example exchange
-Interviewer   Tell me about a time you changed how your team
-              did something.
+Interviewer   Tell me about a time you changed
+              how your team did something.
 Candidate     "So our releases kept slipping, and I, I asked the team for two
               weeks to try smaller ones. I wrote the checklist myself and ran
 Action, 3 of 4 the first four releases with it."   <- the last sentence is highlighted
@@ -305,8 +310,8 @@ Server hops  Hop                                                              Me
   to any one reply, so the caption says only what the bar is. A hop that rounds to 0 ms has no
   part, and the others keep their numbers. No bar is drawn while any hop is n/a. The bar is
   `aria-hidden`; its caption is read.
-- On a phone the tables drop to small type and the row names may hyphenate, so four columns need
-  311px, which a 360px phone has (315px inside the page's sides). Anything narrower scrolls the
+- On a phone the tables drop to small type and the four-column table's row names may hyphenate,
+  so four columns need 311px, which a 360px phone has (315px inside the page's sides). Anything narrower scrolls the
   table sideways in its own box, not the page. While it does, the box is a region named by the
   table's heading and in the tab order, so a keyboard can scroll it. When the table fits, it is
   neither.

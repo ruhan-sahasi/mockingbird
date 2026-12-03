@@ -295,6 +295,8 @@ li {
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: -0.01em;
+  /* Broken by sense, like the report's questions, not wherever the measure runs out. */
+  text-wrap: balance;
 }
 
 .example-turn {
@@ -787,6 +789,9 @@ li {
   line-height: 1.45;
   /* The opening quote mark hangs, so the words line up with the reason above them. */
   text-indent: -0.41em;
+  /* A quote that wraps ends on a phrase, never one word, so its marked lines read as one
+     stroke. Its last two words are tied too (typeset.ts), for browsers that do not balance. */
+  text-wrap: balance;
 }
 
 /* The highlight reaches a little past the first letter, back into the quote mark. A positioned
@@ -860,6 +865,8 @@ li {
 
 .stats-table tbody th {
   font-weight: 400;
+  /* A row name that wraps is a squared block, never a full line over one word. */
+  text-wrap: balance;
 }
 
 .stats-table td {
@@ -981,7 +988,8 @@ li {
     padding-left: 0.5rem;
   }
 
-  .stats-table tbody th {
+  /* Only the four-column table needs the room hyphens make. The hop names wrap at spaces. */
+  .stats-table:not(.stats-hops) tbody th {
     -webkit-hyphens: auto;
     hyphens: auto;
   }
