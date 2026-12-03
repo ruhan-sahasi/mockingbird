@@ -58,24 +58,28 @@ describe('ReportView', () => {
     expect(text).not.toContain('Not enough evidence')
   })
 
-  it('highlights each quote, its quotation marks outside the highlight', () => {
+  it('marks each quote once, its quotation marks outside the highlight', () => {
     expect(render(graded(SCORED)).html).toContain(
-      '<li class="quote"><span class="quote-open">“</span><mark>I wrote the cutover </mark>' +
-        '<span class="tie"><mark>plan myself</mark><span class="quote-close">”</span></span></li>',
+      '<li class="quote"><span class="quote-open">“</span><mark>' +
+        '<span class="highlight">I wrote the cutover </span><span class="tie">' +
+        '<span class="highlight">plan myself</span><span class="quote-close">”</span>' +
+        '</span></mark></li>',
     )
   })
 
   it('keeps the last two words of a quote together only when they are short', () => {
     const long: ItemReport = { ...SCORED, quotes: ['it was internationalization overall'] }
     expect(render(graded(long)).html).toContain(
-      '<mark>it was internationalization overall</mark><span class="quote-close">”</span></li>',
+      '<mark><span class="highlight">it was internationalization overall</span>' +
+        '<span class="quote-close">”</span></mark></li>',
     )
   })
 
   it('draws no empty highlight before a quote of two words', () => {
     const two: ItemReport = { ...SCORED, quotes: ['plan myself'] }
     expect(render(graded(two)).html).toContain(
-      '<span class="quote-open">“</span><span class="tie"><mark>plan myself</mark>',
+      '<span class="quote-open">“</span><mark><span class="tie">' +
+        '<span class="highlight">plan myself</span>',
     )
   })
 
@@ -95,9 +99,13 @@ describe('ReportView', () => {
       'Names a fix, but not the candidate’s own part in it, only ‘we handled it’.',
     )
     expect(html).toContain(
-      '<mark>we called it ‘the </mark><span class="tie"><mark>big switch’</mark>',
+      '<span class="highlight">we called it ‘the </span><span class="tie">' +
+        '<span class="highlight">big switch’</span>',
     )
-    expect(html).toContain('<mark>I didn’t wait for </mark><span class="tie"><mark>the lead</mark>')
+    expect(html).toContain(
+      '<span class="highlight">I didn’t wait for </span><span class="tie">' +
+        '<span class="highlight">the lead</span>',
+    )
   })
 
   it('draws the score as marks that repeat the words, hidden from screen readers', () => {

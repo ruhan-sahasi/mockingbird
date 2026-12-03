@@ -97,8 +97,8 @@ function Example() {
         <blockquote className="example-answer">
           <p>
             “So our releases kept slipping, and I, I asked the team for two weeks to try smaller
-            ones. <mark>I&nbsp;wrote the checklist myself and ran the first four releases
-            with&nbsp;it.</mark>
+            ones. <mark className="highlight">I&nbsp;wrote the checklist myself and ran the
+            first four releases with&nbsp;it.</mark>
             <span className="quote-close">”</span>
           </p>
         </blockquote>

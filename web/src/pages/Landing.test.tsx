@@ -83,7 +83,7 @@ describe('Landing', () => {
   it('highlights the sentence that earned the example score, with the grader note beside it', () => {
     const html = render()
     expect(html).toContain(
-      '<mark>I\u00a0wrote the checklist myself and ran the first four releases ' +
+      '<mark class="highlight">I\u00a0wrote the checklist myself and ran the first four releases ' +
         'with\u00a0it.</mark>' +
         '<span class="quote-close">”</span>',
     )

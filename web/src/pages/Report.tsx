@@ -155,32 +155,35 @@ function Question({ question }: { question: QuestionReport }) {
 }
 
 /**
- * A quote's words on the highlight, then its closing mark. When the last two words come to 20
- * characters or fewer (splitLastWords), they go in a `tie` on a highlight of their own, with the
+ * A quote's words and its closing quote mark, in one `mark` element so a screen reader names the
+ * highlight once, with pieces inside it drawing the highlight. When the last two words come to 20
+ * characters or fewer (splitLastWords), they are a piece of their own, in a `tie` with the closing
  * mark after them. The tie keeps them on one line from 22em (352px), where the column has room for
- * them (styles.css). Narrower, or when the pair is longer, a quote can end on one word. The mark is
- * inside the tie so that no line can break before it. Placed after the tie, it can sit alone on the
- * next line in Safari, which lets the tied words run up to about 6px past the column.
+ * them (styles.css). Narrower, or when the pair is longer, a quote can end on one word. The
+ * closing mark is inside the tie so that no line can break before it. Placed after the tie, it can
+ * sit alone on the next line in Safari, which lets the tied words run up to about 6px past the
+ * column. Drawn in one piece with the words before them, the tied words run past the column in
+ * Safari the same way.
  */
 function marked(text: string): ReactNode {
   const close = <span className="quote-close">”</span>
   const split = splitLastWords(text)
   if (split === null) {
     return (
-      <>
-        <mark>{text}</mark>
+      <mark>
+        <span className="highlight">{text}</span>
         {close}
-      </>
+      </mark>
     )
   }
   return (
-    <>
-      {split[0] !== '' && <mark>{split[0]}</mark>}
+    <mark>
+      {split[0] !== '' && <span className="highlight">{split[0]}</span>}
       <span className="tie">
-        <mark>{split[1]}</mark>
+        <span className="highlight">{split[1]}</span>
         {close}
       </span>
-    </>
+    </mark>
   )
 }
 

@@ -97,12 +97,13 @@ pasted quote can stack inside it. A quote's last two words stay on one line with
 when they come to 20 characters or fewer, wherever the window is 22em (352px) or wider. The column
 there is 307px, or 290px beside a classic scroll bar, and holds the widest real pairs, which run
 about 287px at 27px ("commonwealth members"). Narrower, as on a zoomed phone, the pair wraps like
-any words, so there a quote can end on one word. The mark goes inside the tie, so no line can break
-before it. Placed after the tie, it can sit alone on the next line in Safari, which lets the tied
-words run up to about 6px past the column. A word longer than the column breaks rather than running
-past it. "I wrote" and "with it" in the example's highlight are joined by no-break spaces, short
-enough to fit anywhere, so the example's band never starts or ends on one stray word, even where
-balancing is not supported.
+any words, so there a quote can end on one word. The closing mark goes inside the tie, so no line
+can break before it. Placed after the tie, it can sit alone on the next line in Safari, which lets
+the tied words run up to about 6px past the column. The tied words are their own piece of highlight
+for the same reason: inside one highlight with the words before them, they run past the column in
+Safari the same way. A word longer than the column breaks rather than running past it. "I wrote" and
+"with it" in the example's highlight are joined by no-break spaces, short enough to fit anywhere, so
+the example's band never starts or ends on one stray word, even where balancing is not supported.
 
 ## Layout
 
@@ -282,9 +283,9 @@ evidence
   candidate's voice has the same size as on the landing page. The opening quote mark hangs by its
   measured width, in its own positioned span: the highlight reaches 0.1em back into it, and a
   positioned element paints after the highlight, so the mark stays on top. The closing mark hangs
-  past the last word in a box that takes no room on the line. When the last two words are tied, the
-  mark sits in the tie with them, and they have a highlight of their own, which meets the rest of
-  the quote's with no seam (see Type).
+  past the last word in a box that takes no room on the line. A quote's words are one `mark`
+  element, drawn as pieces of highlight. When the last two words are tied, they are a piece of their
+  own, with the closing mark after them in the tie, and the pieces meet with no seam (see Type).
 - 2rem between items. In one column a 1px `--rule` line also separates items, since the labels no
   longer hang.
 - Status pages (looking, grading, not found, no answers, grading failed) show one sentence. The
@@ -369,10 +370,12 @@ Server hops  Hop                                                              Me
   itself. Under `forced-colors: active` it falls back to the native checkbox.
 - **Focus:** a 3px ink outline 3px out, everywhere. Elements focused by code (`tabindex="-1"`)
   show no ring unless the keyboard brought focus there.
-- **Highlight:** `mark` elements. The fill runs from a little above the x-height to just below the
-  baseline, like a marker stroke, not a full box, and reaches 0.1em past the first and last letter.
-  Quotes that wrap keep it on every line, each line its own stroke (`box-decoration-break: clone`).
-  It is there from the first paint.
+- **Highlight:** a `highlight` class, drawn the same wherever it is: on the landing's `mark` itself,
+  and on the pieces inside each report quote's `mark`, which stays one element so a screen reader
+  names it once. The fill runs from a little above the x-height to just below the baseline, like a
+  marker stroke, not a full box, and reaches 0.1em past the first and last letter. Quotes that wrap
+  keep it on every line, each line its own stroke (`box-decoration-break: clone`). It is there from
+  the first paint.
 
 ## Motion
 

@@ -53,8 +53,10 @@
 
 /* The highlight: a marker stroke behind words the candidate said that earned a score. It runs
    from a little above the x-height to just under the baseline, not a full box, reaches a hair
-   past the first and last letter, and a quote that wraps keeps it on every line. */
-mark {
+   past the first and last letter, and a quote that wraps keeps it on every line. This class draws
+   it, not the mark element: a report quote is one mark, so a screen reader names it once, drawn
+   in pieces (Report.tsx). The landing's mark carries the class itself. */
+.highlight {
   margin: 0 -0.1em;
   padding: 0 0.1em;
   color: inherit;
@@ -63,10 +65,23 @@ mark {
   box-decoration-break: clone;
 }
 
+/* A mark draws nothing itself, so the browser's own yellow never shows. */
+mark {
+  color: inherit;
+  background: none;
+}
+
 /* Where the system sets the colors it drops background images, and the highlight is one, so the
-   highlight takes the system's own colors for marked text instead. */
+   highlight takes the system's own colors for marked text instead. A mark that draws nothing
+   keeps the page's text color: the system would give it the color for marked text, and the
+   closing quote mark inside it hangs outside the highlight, where that color can match the page. */
 @media (forced-colors: active) {
   mark {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+
+  .highlight {
     forced-color-adjust: none;
     background: Mark;
     color: MarkText;
