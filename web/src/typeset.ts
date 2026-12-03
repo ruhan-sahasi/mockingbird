@@ -18,15 +18,16 @@ export function curlQuotes(text: string): string {
   return text.replace(SINGLE_PAIR, '$1‘$2’').replace(/'/g, '’').replace(/"([^"\n]*)"/g, '“$1”')
 }
 
-/** The longest pair of words tied together, in characters, so a pair always fits a phone's line. */
+/** The longest pair of words kept on one line, in characters. */
 const MAX_TIED = 20
 
 /**
- * `text` with its last two words joined by a no-break space, so when it wraps its last word never
- * sits alone on a line. A pair longer than MAX_TIED characters is left free.
+ * `text` split before its last two words, as `[rest, pair]`, so a page can keep the pair on one
+ * line and a text that wraps never ends on one word alone. Null when there is no pair, or when the
+ * pair is longer than MAX_TIED characters. A run of spaces inside the pair becomes one space.
  */
-export function tieLastWords(text: string): string {
+export function splitLastWords(text: string): [string, string] | null {
   const last = /(\S+)\s+(\S+)$/.exec(text)
-  if (last === null || last[1].length + 1 + last[2].length > MAX_TIED) return text
-  return `${text.slice(0, last.index)}${last[1]}\u00a0${last[2]}`
+  if (last === null || last[1].length + 1 + last[2].length > MAX_TIED) return null
+  return [text.slice(0, last.index), `${last[1]} ${last[2]}`]
 }

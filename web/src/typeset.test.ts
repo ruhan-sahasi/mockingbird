@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { curlQuotes, tieLastWords } from './typeset'
+import { curlQuotes, splitLastWords } from './typeset'
 
 describe('curlQuotes', () => {
   it('sets an apostrophe after a letter or figure as a curly one', () => {
@@ -39,26 +39,26 @@ describe('curlQuotes', () => {
   })
 })
 
-describe('tieLastWords', () => {
-  it('joins the last two words with a no-break space', () => {
-    expect(tieLastWords('we replayed it against the new queue')).toBe(
-      'we replayed it against the new\u00a0queue',
-    )
+describe('splitLastWords', () => {
+  it('splits a text before its last two words', () => {
+    expect(splitLastWords('we replayed it against the new queue')).toEqual([
+      'we replayed it against the ',
+      'new queue',
+    ])
   })
 
-  it('joins them across any run of spaces, and leaves the rest alone', () => {
-    expect(tieLastWords('a b  c')).toBe('a b\u00a0c')
+  it('keeps one space inside the pair, whatever run of spaces it had', () => {
+    expect(splitLastWords('a b  c')).toEqual(['a ', 'b c'])
   })
 
-  it('leaves a single word, or none, as it is', () => {
-    expect(tieLastWords('myself')).toBe('myself')
-    expect(tieLastWords('')).toBe('')
+  it('finds no pair in a single word, or in none', () => {
+    expect(splitLastWords('myself')).toBeNull()
+    expect(splitLastWords('')).toBeNull()
   })
 
-  it('leaves a pair longer than 20 characters free, so it always fits a line', () => {
-    expect(tieLastWords('it was internationalization overall')).toBe(
-      'it was internationalization overall',
-    )
-    expect(tieLastWords('the twenty character pair')).toBe('the twenty character\u00a0pair')
+  it('keeps a pair of up to 20 characters, and leaves a longer one free', () => {
+    expect(splitLastWords('x abcdefghij klmnopqrs')).toEqual(['x ', 'abcdefghij klmnopqrs'])
+    expect(splitLastWords('x abcdefghij klmnopqrst')).toBeNull()
+    expect(splitLastWords('it was internationalization overall')).toBeNull()
   })
 })

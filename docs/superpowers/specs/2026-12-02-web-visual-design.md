@@ -84,10 +84,14 @@ words are a size up because Newsreader's lowercase is a fifth shorter than Schib
 (x-heights 0.426em and 0.527em): at one nominal size the answer read a size below the question,
 and set a size up the two voices look like one size. Body line height 1.55 in the grotesk and 1.4
 in the serif. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`. Lines
-that are read as one unit are balanced too, so they break by sense and never leave one word on a
-line: the example question, the report's quotes and the stats row names. A quote's last two words
-are joined by a no-break space when they come to 20 characters or fewer, as are "I wrote" and
-"with it" in the example's highlight, so the band never starts or ends on one stray word, even
+that are read as one unit are balanced too, so they come out about even rather than a full line
+over a short one: the example question, the report's quotes and the stats row names. Balancing
+evens lengths; it does not look for phrases. A quote's last two words stay on one line when they
+come to 20 characters or fewer, wherever the window is 22em (352px) or wider: at 27px the widest
+real pairs run about 286px with the closing mark, and the column there is 290px even beside a
+classic scroll bar. Narrower, as on a zoomed phone, they wrap like any words, so a quote never
+runs past its column. "I wrote" and "with it" in the example's highlight are joined by no-break
+spaces, short enough to fit anywhere. So the band never starts or ends on one stray word, even
 where balancing is not supported.
 
 ## Layout

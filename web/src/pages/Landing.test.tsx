@@ -82,7 +82,10 @@ describe('Landing', () => {
 
   it('highlights the sentence that earned the example score, with the grader note beside it', () => {
     const html = render()
-    expect(html).toMatch(/<mark>I\swrote the checklist myself[^<]*\.<\/mark>/)
+    expect(html).toContain(
+      '<mark>I\u00a0wrote the checklist myself and ran the first four releases ' +
+        'with\u00a0it.</mark>',
+    )
     const note = /<p class="example-note">(.*?)<\/p>/.exec(html)?.[1] ?? ''
     expect(note).toMatch(/^Action, 3 of 4<span class="meter" aria-hidden="true">/)
     const steps = [...note.matchAll(/data-filled="(true|false)"/g)].map((m) => m[1])

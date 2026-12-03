@@ -819,9 +819,20 @@ li {
   font-variant-numeric: proportional-nums;
   /* The opening quote mark hangs, so the words line up with the reason above them. */
   text-indent: -0.41em;
-  /* A quote that wraps ends on a phrase, never one word, so its marked lines read as one
-     stroke. Its last two words are tied too (typeset.ts), for browsers that do not balance. */
+  /* A quote that wraps is balanced, so its marked lines come out about even and read as one
+     stroke, and its last two words are kept together (.tie), for browsers that do not balance. */
   text-wrap: balance;
+}
+
+/* A quote's last two words, when they come to 20 characters or fewer (typeset.ts), stay on one
+   line, so the band never ends on one stray word. Only where any such pair fits the column: at
+   27px the widest real ones ("warehouse management" and its closing mark) run about 286px, and
+   from 22em (352px) the column is 290px, even beside a classic 17px scroll bar. Narrower, as on a
+   zoomed phone, the pair wraps like any other words, so a quote never runs past the column. */
+@media (width >= 22em) {
+  .tie {
+    white-space: nowrap;
+  }
 }
 
 /* The highlight reaches a little past the first letter, back into the quote mark. A positioned

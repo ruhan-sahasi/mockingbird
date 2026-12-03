@@ -9,14 +9,14 @@
 // step in reportPoll.ts. Until the report arrives, what the page says is in one live region, there
 // from the first paint, so each change to it is read out.
 
-import { useEffect, useReducer, useRef, type Ref } from 'react'
+import { useEffect, useReducer, useRef, type ReactNode, type Ref } from 'react'
 import { pollReport, type ItemReport, type QuestionReport } from '../api'
 import Masthead from '../Masthead'
 import { usePageTitle } from '../page'
 import { FIRST_POLL, focusesReport, nextPoll, type Shown } from '../reportPoll'
 import { LANDING_HASH } from '../route'
 import Score from '../Score'
-import { curlQuotes, tieLastWords } from '../typeset'
+import { curlQuotes, splitLastWords } from '../typeset'
 
 export default function Report({ id }: { id: string }) {
   // App keys this page by id, so another report starts over from FIRST_POLL.
@@ -154,6 +154,21 @@ function Question({ question }: { question: QuestionReport }) {
   )
 }
 
+/**
+ * A quote's words with its last two in a `tie`, which keeps them on one line wherever any such pair
+ * fits the column, so a quote that wraps never ends on one word alone.
+ */
+function tied(text: string): ReactNode {
+  const split = splitLastWords(text)
+  if (split === null) return text
+  return (
+    <>
+      {split[0]}
+      <span className="tie">{split[1]}</span>
+    </>
+  )
+}
+
 function Item({ item }: { item: ItemReport }) {
   const score = item.status === 'scored' ? item.score : null
   return (
@@ -173,7 +188,7 @@ function Item({ item }: { item: ItemReport }) {
             {item.quotes.map((quote, i) => (
               <li key={i} className="quote">
                 <span className="quote-open">“</span>
-                <mark>{tieLastWords(curlQuotes(quote))}</mark>”
+                <mark>{tied(curlQuotes(quote))}</mark>”
               </li>
             ))}
           </ul>
