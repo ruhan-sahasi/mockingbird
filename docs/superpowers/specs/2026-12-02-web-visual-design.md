@@ -174,11 +174,15 @@ You                ##########     #####|
 - **The tape**: the whole interview, left to right, scaled from the call's own cap (`cap_s`, 300 s
   for the demo and 1200 s for a full interview). The part already played is a 2px ink line; the
   rest is a 1px slate line along its bottom edge, so it lands on whole pixels, ending in an ink
-  tick at the cap. The interviewer's turns are ink blocks in a 1.5rem lane above the line and the
+  tick at the cap. A 1px slate tick stands 0.15rem above and below the line at each whole minute
+  inside the cap, the least ink that makes the line read as time, so a turn's length reads
+  against the clock; over the played part only its ends show. The ticks come with the playhead
+  and the countdown when the call goes live, since the cap is not known before. The interviewer's turns are ink blocks in a 1.5rem lane above the line and the
   candidate's are ink blocks in a lane below it: which lane a block is in already says whose it
   is. Lane names, "Interviewer" and "You", hang in the margin at 1rem 600, centered on their
   lanes. In one column they stay beside their lanes, at the start of each, rather than above.
-- **The playhead** is a 2px ink line through both lanes at now. A turn still going ends at the
+- **The playhead** is a 2px ink line through both lanes and 0.5rem past them, at now, so it reads
+  as the pen and not as the edge of the turn it is drawing. A turn still going ends at the
   playhead and is drawn at least 0.375rem wide, so a lane answers the moment its voice starts,
   even on a 20 minute call where a second is under a pixel. A finished turn is at least 2px wide.
   An empty lower lane while you talk means the mic is not hearing you.

@@ -212,14 +212,15 @@ function Status({
 
 /**
  * The tape: the call's whole length (its cap) left to right. The time already played is a heavy
- * line and the rest a thin one that ends at the cap, and while the call is `live` a playhead
- * stands at now. The interviewer's turns sit above the line and the candidate's below it. A turn
- * still going ends at the playhead and is drawn at least 0.375rem wide, so a voice shows the
- * moment it starts, even when a second of a long call is under a pixel. With no `call` yet it is
- * drawn empty: the lanes and the track to the cap. Once the call is no longer live it holds as it
- * stood at `now`, which stops moving then. Screen readers skip the tape. In words, the status line
- * says who has the floor, the countdown how long is left, and a sentence whether the mic has heard
- * the candidate.
+ * line and the rest a thin one that ends at the cap, a short tick marks each whole minute, and
+ * while the call is `live` a playhead stands at now. The interviewer's turns sit above the line
+ * and the candidate's below it. A turn still going ends at the playhead and is drawn at least
+ * 0.375rem wide, so a voice shows the moment it starts, even when a second of a long call is under
+ * a pixel. With no `call` yet it is drawn empty: the lanes and the track to the cap, with no
+ * ticks, since the cap is not known yet. Once the call is no longer live it holds as it stood at
+ * `now`, which stops moving then. Screen readers skip the tape. In words, the status line says
+ * who has the floor, the countdown how long is left, and a sentence whether the mic has heard the
+ * candidate.
  */
 function Tape({
   call,
@@ -257,6 +258,14 @@ function Tape({
       <span className="tape-voice label">Interviewer</span>
       <div className="tape-lane">{lane(interviewer)}</div>
       <div className="tape-line">
+        {call !== null &&
+          Array.from({ length: Math.ceil(call.capS / 60) - 1 }, (_, i) => (
+            <span
+              key={i}
+              className="tape-tick"
+              style={{ left: percent(((i + 1) * 60) / call.capS) }}
+            />
+          ))}
         {at !== false && <span className="tape-played" style={{ width: at }} />}
       </div>
       <span className="tape-voice label">You</span>

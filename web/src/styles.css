@@ -587,12 +587,23 @@ li {
   background: var(--ink);
 }
 
-/* Now: a line through both lanes, placed in the main column. */
+/* A short tick at each whole minute, above and below the line, so a turn's length reads against
+   the clock. Over the played part only its ends show. */
+.tape-tick {
+  position: absolute;
+  top: -0.15rem;
+  bottom: -0.15rem;
+  width: 1px;
+  background: var(--slate);
+}
+
+/* Now: a line through both lanes and a little past them, placed in the main column, so it reads
+   as the pen and not as the edge of the turn it is drawing. */
 .tape-playhead {
   position: absolute;
   grid-column: main;
-  top: 0;
-  bottom: 0;
+  top: -0.5rem;
+  bottom: -0.5rem;
   width: 2px;
   margin-left: -1px;
   background: var(--ink);
@@ -601,6 +612,7 @@ li {
 /* Where the system sets the colors it drops backgrounds, so the tape is drawn in its text color. */
 @media (forced-colors: active) {
   .tape-mark,
+  .tape-tick,
   .tape-played,
   .tape-playhead,
   .tape-line::after {

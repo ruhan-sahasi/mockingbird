@@ -82,7 +82,7 @@ describe('InterviewScreen before the call is live', () => {
     }
   })
 
-  it('keeps End and its note where the live call has them, so they stay put when it goes live', () => {
+  it('keeps End and its note where the live call has them, so they stay put at go-live', () => {
     expect(controls(render({ name: 'calling' }))).toBe(controls(render(LIVE)))
     expect(controls(render(LIVE))).toContain(END)
   })
@@ -158,6 +158,17 @@ describe('InterviewScreen during the call', () => {
     )
     expect(html).toContain('<span class="tape-played" style="width:26.000%"></span>')
     expect(html).toContain('<span class="tape-playhead" style="left:26.000%"></span>')
+  })
+
+  it('marks each whole minute inside the cap, which has its own tick', () => {
+    const ticks = (html: string) => [...html.matchAll(/class="tape-tick" style="left:([\d.]+)%"/g)]
+    expect(ticks(render(LIVE)).map((m) => m[1])).toEqual(['20.000', '40.000', '60.000', '80.000'])
+    const full = render({ name: 'live', capS: 1200, startedAt: 10_000 })
+    expect(ticks(full)).toHaveLength(19)
+    expect(ticks(full)[0][1]).toBe('5.000')
+    expect(ticks(render({ name: 'live', capS: 90, startedAt: 10_000 })).map((m) => m[1])).toEqual([
+      '66.667',
+    ])
   })
 
   it('puts each voice in its own lane, and hides the tape from screen readers', () => {
