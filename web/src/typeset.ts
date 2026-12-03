@@ -1,6 +1,15 @@
 // Text set the way print sets it, for words the page shows but did not write itself.
 
 /**
+ * A word cut short at its start, as speech is written down: ’cause, ’cos, ’em, ’til, ’tis, ’twas,
+ * ’bout, rock ’n’ roll, the ’90s. Its mark is an apostrophe, set before pairs are found, so it
+ * never opens one. A word with a mark right after it ('cause') is a quoted word instead. 'round is
+ * left out, since a grader is likelier to quote 'round trip' than a candidate is to say 'round.
+ */
+const CUT_SHORT =
+  /(^|[\s([{/"“\u2013\u2014])'(?=(?:cause|cos|em|til|tis|twas|bout|\p{N}0s)(?![\p{L}\p{N}'])|n')/giu
+
+/**
  * A pair of single quotes: a mark that opens a word (at the start, or after a space, a bracket, a
  * slash, a dash or a double quote) and the next mark that ends one. An apostrophe inside the pair,
  * as in 'let's go', has a letter or figure right after it, so it never ends the pair.
@@ -9,13 +18,19 @@ const SINGLE_PAIR =
   /(^|[\s([{/"“\u2013\u2014])'(?=[\p{L}\p{N}])((?:[^'\n]|'(?=[\p{L}\p{N}]))*?)'(?![\p{L}\p{N}])/gu
 
 /**
- * `text` with typewriter marks set as print sets them: a pair of single quotes as ‘ ’, every other
- * straight ' as the apostrophe ’ (the team’s, the 90’s, ’cause), and a pair of straight double
- * quotes as “ ”. The words do not change. Speech to text and the grader both write the straight
- * marks, and the grader quotes a phrase in single marks, as the rubric it reads does.
+ * `text` with typewriter marks set as print sets them. A word cut short at its start gets its
+ * apostrophe first (CUT_SHORT). Then a pair of single quotes is set as ‘ ’, every other straight '
+ * as the apostrophe ’ (the team’s, the 90’s), and a pair of straight double quotes on one line as
+ * “ ”. The words do not change. Speech to text and the grader both write the straight marks, and
+ * the grader quotes a phrase in single marks, as the rubric it reads does. A year cut short to two
+ * figures ('19) cannot be told from a quoted figure ('19 engineers'), so it can still open a pair.
  */
 export function curlQuotes(text: string): string {
-  return text.replace(SINGLE_PAIR, '$1‘$2’').replace(/'/g, '’').replace(/"([^"\n]*)"/g, '“$1”')
+  return text
+    .replace(CUT_SHORT, '$1’')
+    .replace(SINGLE_PAIR, '$1‘$2’')
+    .replace(/'/g, '’')
+    .replace(/"([^"\n]*)"/g, '“$1”')
 }
 
 /** The longest pair of words kept on one line, in characters. */

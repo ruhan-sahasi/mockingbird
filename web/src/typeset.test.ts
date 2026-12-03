@@ -29,8 +29,31 @@ describe('curlQuotes', () => {
     expect(curlQuotes("the engineers' plan, not 'we'")).toBe('the engineers’ plan, not ‘we’')
   })
 
-  it('sets a word cut short as print does, and leaves an unpaired double quote as it is', () => {
+  it('sets a word cut short at its start as an apostrophe, even before a closing mark', () => {
     expect(curlQuotes("'cause it broke in the '90s")).toBe('’cause it broke in the ’90s')
+    expect(curlQuotes("'cause the engineers' tests kept failing")).toBe(
+      '’cause the engineers’ tests kept failing',
+    )
+    expect(curlQuotes("we told 'em the clients' deadline had moved")).toBe(
+      'we told ’em the clients’ deadline had moved',
+    )
+    expect(curlQuotes("Mentions the '90s and 'legacy' code.")).toBe(
+      'Mentions the ’90s and ‘legacy’ code.',
+    )
+    expect(curlQuotes("rock 'n' roll")).toBe('rock ’n’ roll')
+  })
+
+  it('still pairs quoted figures and quoted words that only look cut short', () => {
+    expect(curlQuotes("Backs the result with a number, '30 percent fewer tickets'.")).toBe(
+      'Backs the result with a number, ‘30 percent fewer tickets’.',
+    )
+    expect(curlQuotes("names the 'cause' but not the fix")).toBe(
+      'names the ‘cause’ but not the fix',
+    )
+    expect(curlQuotes("quotes the 'round trip' time")).toBe('quotes the ‘round trip’ time')
+  })
+
+  it('leaves an unpaired double quote as it is', () => {
     expect(curlQuotes('a "stray mark')).toBe('a "stray mark')
   })
 

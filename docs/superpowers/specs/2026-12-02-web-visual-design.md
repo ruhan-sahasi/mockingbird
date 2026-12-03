@@ -398,12 +398,14 @@ heading ("Interview in progress", "Interview ended", "Interview not started"), t
 you."), the countdown's "left", the time bar caption, and "Back to the first page" while the browser
 asks for the mic, on the report dead ends and at the end of a graded report. New copy has no em or
 en dashes and no apostrophes. The apostrophes in the existing copy are set as ’, and so are the
-straight marks in what the server sends (the questions, the grader's reasons and the quotes): a
-pair of single quotes becomes ‘ ’ (the grader quotes a phrase in single marks, as the rubric it
-reads does), every other straight ' becomes the apostrophe ’ (the team’s, ’cause), and a pair of
-straight double quotes becomes “ ”. So the most carefully set words on the page show no typewriter
-mark, except a lone double quote with no partner, which stays straight because which way it
-faces cannot be told.
+straight marks in what the server sends (the questions, the grader's reasons and the quotes). A word
+cut short at its start becomes ’ first (’cause, ’em, rock ’n’ roll, the ’90s), so it never opens a
+pair. Then a pair of single quotes becomes ‘ ’ (the grader quotes a phrase in single marks, as the
+rubric it reads does), every other straight ' becomes the apostrophe ’ (the team’s), and a pair of
+straight double quotes on one line becomes “ ”. So the most carefully set words on the page show no
+typewriter mark, except a double quote with no partner on its line, which stays straight because
+which way it faces cannot be told. A year cut short to two figures ('19) cannot be told from a
+quoted figure, so with a closing mark later in the text it opens a pair.
 
 ## What this avoids
 
