@@ -168,7 +168,9 @@ You                ##########     #####|
   line, at the right over the tape's end, and the head keeps one height whatever the status says.
   The longest status wraps below about 350px, or 367px beside a classic scroll bar, so below 23em
   (368px) the status line keeps room for two lines; with no scroll bar taking width, the second
-  stays empty from 350px up. Either way the tape and End stay still as the wording changes.
+  stays empty from 350px up. Either way the tape and End stay still as the wording changes. The
+  head keeps that room before the call is live too, when there is no time yet, so nothing moves
+  when the call goes live.
 - **The tape**: the whole interview, left to right, scaled from the call's own cap (`cap_s`, 300 s
   for the demo and 1200 s for a full interview). The part already played is a 2px ink line; the
   rest is a 1px slate line along its bottom edge, so it lands on whole pixels, ending in an ink
@@ -202,9 +204,13 @@ You                ##########     #####|
 
 ### Waiting and failure
 
-- Waiting phases (mic, starting, calling, ending) show the status line in words, with nothing
-  that moves. While the browser is asking for the mic, "Back to the first page" is shown under it,
-  since nothing has started yet. While the interviewer is being called, End interview is.
+- Waiting phases (mic, starting, calling, ending) keep the live call's frame: the status line in
+  words over the tape, with nothing that moves. Until the call is live the tape is drawn empty: its
+  lane names, its empty lanes, and the track to the cap, with no playhead and no time left. Once
+  End is pressed it holds as it stood, with no playhead or countdown, so the last thing on the
+  page is the interview itself. While the browser is asking for the mic, "Back to the first page"
+  sits under the tape, since nothing has started yet. From the moment the interviewer is being
+  called, End interview and its note sit there, where they stay once the call is live.
 - A failure message is set at 1.167rem in the main column. When the call left a report, "See the
   report" is the charcoal button and "Back to the first page" a plain link under it. The tab title
   changes to "Interview ended, Mockingbird", or "Interview not started, Mockingbird" when no call

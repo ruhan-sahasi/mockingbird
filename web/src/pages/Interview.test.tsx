@@ -11,10 +11,16 @@ const NOW = 88_000
 
 type Voices = { interviewer?: readonly Turn[]; candidate?: readonly Turn[] }
 
-function render(phase: Phase, { interviewer = [], candidate = [] }: Voices = {}): string {
+/** The screen for `phase`, with the call as it went live when that is known (`call`). */
+function render(
+  phase: Phase,
+  { interviewer = [], candidate = [] }: Voices = {},
+  call?: { capS: number; startedAt: number },
+): string {
   return renderToStaticMarkup(
     <InterviewScreen
       phase={phase}
+      call={call}
       interviewer={interviewer}
       candidate={candidate}
       now={NOW}
@@ -30,6 +36,17 @@ function status(html: string): string | undefined {
 
 const BACK = '<a href="#/">Back to the first page</a>'
 const END = '<button type="button" class="button button-quiet">End interview</button>'
+
+/** The row under the tape: End and its note, or the way back. */
+function controls(html: string): string | undefined {
+  return /<div class="call-end">.*?<\/div>/.exec(html)?.[0]
+}
+
+/** The tape with nothing on it yet: its lanes and the track to the cap. */
+const EMPTY_TAPE =
+  '<div class="tape span" aria-hidden="true"><span class="tape-voice label">Interviewer</span>' +
+  '<div class="tape-lane"></div><div class="tape-line"></div>' +
+  '<span class="tape-voice label">You</span><div class="tape-lane"></div></div>'
 
 describe('InterviewScreen before the call is live', () => {
   it('asks for the mic, with a way back, since nothing has started yet', () => {
@@ -55,6 +72,39 @@ describe('InterviewScreen before the call is live', () => {
     expect(status(html)).toBe('Calling the interviewer…')
     expect(html).toContain(END)
     expect(html).not.toContain('<a ')
+  })
+
+  it('draws the tape empty until the call is live, with no time on it', () => {
+    for (const phase of [{ name: 'mic' }, { name: 'starting' }, { name: 'calling' }] as const) {
+      const html = render(phase, { interviewer: [{ from: 1000, to: null }] })
+      expect(html).toContain(EMPTY_TAPE)
+      expect(html).not.toContain('class="clock"')
+    }
+  })
+
+  it('keeps End and its note where the live call has them, so they stay put when it goes live', () => {
+    expect(controls(render({ name: 'calling' }))).toBe(controls(render(LIVE)))
+    expect(controls(render(LIVE))).toContain(END)
+  })
+
+  it('puts the way back where End will be while the browser asks for the mic', () => {
+    expect(controls(render({ name: 'mic' }))).toBe(`<div class="call-end">${BACK}</div>`)
+  })
+})
+
+describe('InterviewScreen while the call ends', () => {
+  it('holds the tape as it stood, with no playhead and no time left', () => {
+    const voices = { interviewer: [{ from: 40_000, to: 70_000 }], candidate: [] }
+    const html = render({ name: 'ending' }, voices, LIVE)
+    expect(html).toContain('<span class="tape-mark" style="left:10.000%;width:10.000%"></span>')
+    expect(html).toContain('<span class="tape-played" style="width:26.000%"></span>')
+    expect(html).not.toContain('tape-playhead')
+    expect(html).not.toContain('class="clock"')
+    expect(controls(html)).toBeUndefined()
+  })
+
+  it('draws the tape empty when End was pressed before the call went live', () => {
+    expect(render({ name: 'ending' })).toContain(EMPTY_TAPE)
   })
 })
 

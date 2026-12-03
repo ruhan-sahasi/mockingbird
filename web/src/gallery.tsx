@@ -281,7 +281,14 @@ const STATES: Record<string, () => ReactNode> = {
     />
   ),
   'interview-ending': () => (
-    <InterviewScreen phase={{ name: 'ending' }} interviewer={[]} candidate={[]} now={0} onEnd={nothing} />
+    <InterviewScreen
+      phase={{ name: 'ending' }}
+      call={LIVE}
+      interviewer={ASKED_LATE}
+      candidate={ANSWERED_LATE}
+      now={LATE}
+      onEnd={nothing}
+    />
   ),
   'interview-failed-with-report': () => (
     <InterviewScreen

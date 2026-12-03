@@ -501,11 +501,17 @@ li {
 /* The longest status (about 305px) and the longest time left ("20:00 left", about 110px) need
    about 442px side by side: about 504px of window with the page's sides and a classic 17px scroll
    bar. So below 32em (512px) the time always takes its own line, at the right over the tape's end.
-   The head then keeps one height whatever the status says, and the tape and End stay still.
+   The head then keeps one height whatever the status says, and the tape and End stay still. It
+   keeps room for the time's line before the call is live too, when there is no time yet, so
+   nothing moves when the call goes live.
    The longest status needs two lines below about 350px, or 367px beside a classic scroll bar, so
    below 23em (368px) the status keeps room for two. With no scroll bar taking width, the second
    line stays empty from 350px up. */
 @media (width < 32em) {
+  .call-head {
+    min-height: calc(2 * 1.3 * var(--text-large) + 0.5rem);
+  }
+
   .call-head .call-status {
     flex-basis: 100%;
   }
@@ -516,6 +522,10 @@ li {
 }
 
 @media (width < 23em) {
+  .call-head {
+    min-height: calc(3 * 1.3 * var(--text-large) + 0.5rem);
+  }
+
   .call-head .call-status {
     min-height: calc(2 * 1.3em);
   }
