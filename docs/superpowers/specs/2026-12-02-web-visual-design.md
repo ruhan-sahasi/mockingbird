@@ -310,9 +310,9 @@ Server hops  Hop                                                              Me
   gutter (by CSS counters, so the row text stays as it is). In one column the numbers move inside
   the row and the hop names hang clear of them.
 - Under the hops table, one thin bar shows where the time goes: each hop's median, in hop order,
-  as an ink part 0.5rem tall, 2px of paper between parts, the bar rounded at both ends, each part
-  at least 2px wide. Each hop's number sits under the start of its part, hidden (by a container
-  query) when the part is narrower than 1.25rem; the table has every number. The bar works from
+  as an ink part 1rem tall, 2px of paper between parts, square at both ends like the tape's
+  blocks, each part at least 2px wide. Each hop's number sits centered under its part, hidden (by
+  a container query) when the part is narrower than 1.25rem; the table has every number. The bar works from
   the medians as the table shows them, whole ms, so its caption, "Sum of the five hop medians: 1801
   ms", is the sum of the column above it. Medians come from different turns and need not add up
   to any one reply, so the caption says only what the bar is. A hop that rounds to 0 ms has no
