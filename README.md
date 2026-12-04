@@ -309,8 +309,8 @@ terraform -chdir=infra init -backend=false
 terraform -chdir=infra validate
 ```
 
-Counts from a run on this branch on 2026-12-02: `uv run pytest -q` printed
-`807 passed, 66 skipped`, and `npm test` printed `374 passed (374)` across 24 test files. The
+Counts from a run on this branch on 2026-12-03: `uv run pytest -q` printed
+`807 passed, 66 skipped`, and `npm test` printed `405 passed (405)` across 25 test files. The
 66 skipped tests are the PostgresStore tests in `server/tests/test_store.py`, which run only when
 `TEST_DATABASE_URL` points at a Postgres database (a direct connection, for example
 `postgresql://postgres:postgres@localhost:5432/postgres`).
@@ -369,7 +369,7 @@ deployed.
 - [Vapi contract](docs/vapi-contract.md): what Vapi really sends and expects, measured on live
   calls.
 - [Web visual design](docs/superpowers/specs/2026-12-02-web-visual-design.md): how the four pages
-  look and why, and the calls made after two design reviews and a code review.
+  look and why, and the calls made after its design and code reviews.
 
 The spec describes the whole design, and phase 1 builds a thin slice of it. Where the two
 differ, the code is current: for example, phase 1 grades the text Vapi transcribed during the
