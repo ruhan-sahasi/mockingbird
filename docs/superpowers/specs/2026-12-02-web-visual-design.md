@@ -114,9 +114,10 @@ the example's band never starts or ends on one stray word, even where balancing 
 
 A margin grid. On screens 49.5em and wider a page is two columns: a 9rem margin for labels and a
 main column of at most 36rem, 2rem apart. The block is centered, so the text column sits right of
-center, with the labels hanging to its left. Narrower, it is one column and each label sits above
-its content. A media query measures in the browser's own text size, not the page's 18px, so 49.5em
-is 792px at the default size: where the margin, the gutter and a 30rem main column still fit. The
+center, with the labels hanging to its left. Narrower, it is one column, at most the same 36rem
+and centered, so no line runs longer than it does beside the margin, and each label sits above its
+content. A media query measures in the browser's own text size, not the page's 18px, so 49.5em is
+792px at the default size: where the margin, the gutter and a 30rem main column still fit. The
 queries use range syntax, so 792px matches exactly one layout.
 
 ```

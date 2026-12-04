@@ -194,8 +194,9 @@ li {
 /* Page frame. On a wide screen a page is two columns: a narrow margin where labels hang, the way
    speaker names hang in a transcript, and a main column of readable width. The block is
    centered, so the text sits right of center with its labels to its left. Narrower than 49.5em
-   there is one column, and each label sits above its content. Both columns keep their names
-   there, so nothing has to be placed again.
+   there is one column, at most the same 36rem and centered, so no line runs longer than it does
+   beside the margin, and each label sits above its content. Both columns keep their names there,
+   so nothing has to be placed again.
 
    A media query measures in the browser's own text size, not the page's 18px, so 49.5em is
    792px at the default size: where the margin, the gutter and a 30rem main column still fit. */
@@ -217,7 +218,7 @@ li {
 
 @media (width < 49.5em) {
   .page {
-    grid-template-columns: [margin-start main-start] minmax(0, 1fr) [margin-end main-end];
+    grid-template-columns: [margin-start main-start] minmax(0, var(--measure)) [margin-end main-end];
   }
 }
 
