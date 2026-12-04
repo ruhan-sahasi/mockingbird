@@ -75,14 +75,15 @@ mark {
    (a negative indent, on the example's answer and on each quote in the report). Its box is as wide
    as the mark, and a negative margin as wide gives that room back, so it takes no room on the
    line: a quote never wraps to make room for it, and a word broken to fit never leaves it alone on
-   a line. On a full line it reaches 0.41em, about 11px, past the column into the page's margin,
-   and nothing scrolls sideways. The box covers the mark, so a selection dragged past the end of a
-   quote takes the mark with it. The box sets its own indent to 0: it would inherit the negative
-   one, which would pull the mark back over the last letter. It sets its own color, the one it
-   would inherit, so a copy keeps it. Pasted into an editor that keeps styles, a mark element takes
-   the browser's black, and a closing mark copied from the dark page would take it too, on the dark
-   page color the copy brings. What a box costs: Chrome's find does not match across the mark, and
-   an editor that keeps the styles of pasted text keeps the box. */
+   a line. On a full line it reaches 0.41em, about 11px (0.54em, about 15px, after an f, see
+   .quote-close-f), past the column into the page's margin, and nothing scrolls sideways. The box
+   covers the mark, so a selection dragged past the end of a quote takes the mark with it. The box
+   sets its own indent to 0: it would inherit the negative one, which would pull the mark back over
+   the last letter. It sets its own color, the one it would inherit, so a copy keeps it. Pasted into
+   an editor that keeps styles, a mark element takes the browser's black, and a closing mark copied
+   from the dark page would take it too, on the dark page color the copy brings. What a box costs:
+   Chrome's find does not match across the mark, and an editor that keeps the styles of pasted text
+   keeps the box. */
 .quote-close {
   display: inline-block;
   width: 0.41em;
@@ -91,13 +92,24 @@ mark {
   color: var(--ink);
 }
 
+/* After an f the box starts 0.133em later. That is the space Newsreader's own kerning puts between
+   f and a closing quote, which the box loses: without it the mark runs into the f's hook. The
+   right margin takes the same amount back, so the mark still takes no room on the line. Only this
+   kern is kept: the font's other kerns pull the mark back over the last letter, where the
+   forced-colors backplate would hide half a period. */
+.quote-close-f {
+  margin-left: 0.133em;
+  margin-right: calc(-0.41em - 0.133em);
+}
+
 /* Where the system sets the colors it drops background images, and the highlight is one, so the
    highlight takes the system's own colors for marked text instead. A mark is kept out of the
    system's colors, which would paint all of it as marked text, and keeps the page's text color.
    The closing quote mark inside it is left to the system again, like the opening mark, so both
    are drawn and selected in the system's colors. Behind it the system draws the page's color,
-   which covers the highlight's reach past the last letter and the tail of a last f. This block
-   comes after the rule above, which it overrides. */
+   which covers the highlight's reach past the last letter. After an f the box starts clear of the
+   letter (.quote-close-f), so there the reach shows and the f keeps its whole hook. This block
+   comes after the rules above, which it overrides. */
 @media (forced-colors: active) {
   mark {
     forced-color-adjust: none;

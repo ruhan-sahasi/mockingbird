@@ -90,12 +90,14 @@ look for phrases. Both quote marks hang outside the column, the opening one by a
 the closing one in a box as wide as the mark, with a negative margin as wide, so it takes no room on
 the line: a quote never wraps just to make room for its closing mark, and a word broken to fit never
 leaves that mark alone on a line. On a full line the closing mark reaches 0.41em into the page's
-margin. The box covers the mark, so a selection dragged past the end of a quote takes the mark with
-it. Being a box has two costs: Chrome's find does not match text that runs into the closing mark,
-and an editor that keeps the styles of pasted text keeps the box, so words typed right after a
-pasted quote can stack inside it. The box sets its own color, the one it would inherit, so a quote
-copied from the dark page into such an editor keeps its closing mark light rather than taking the
-browser's black for marked text. A quote's last two words stay on one line with the closing mark
+margin, or 0.54em after an f: there the box starts 0.133em after the letter, the space Newsreader's
+own kerning sets between f and a closing quote, which a box of its own would lose, so the mark
+clears the f's hook. The box covers the mark, so a selection dragged past the end of a quote takes
+the mark with it. Being a box has two costs: Chrome's find does not match text that runs into the
+closing mark, and an editor that keeps the styles of pasted text keeps the box, so words typed right
+after a pasted quote can stack inside it. The box sets its own color, the one it would inherit, so a
+quote copied from the dark page into such an editor keeps its closing mark light rather than taking
+the browser's black for marked text. A quote's last two words stay on one line with the closing mark
 when they come to 20 characters or fewer, wherever the window is 22em (352px) or wider. The column
 there is 307px, or 290px beside a classic scroll bar, and holds the widest real pairs, which run
 about 287px at 27px ("commonwealth members"). Narrower, as on a zoomed phone, the pair wraps like
