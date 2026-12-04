@@ -93,7 +93,9 @@ leaves that mark alone on a line. On a full line the closing mark reaches 0.41em
 margin. The box covers the mark, so a selection dragged past the end of a quote takes the mark with
 it. Being a box has two costs: Chrome's find does not match text that runs into the closing mark,
 and an editor that keeps the styles of pasted text keeps the box, so words typed right after a
-pasted quote can stack inside it. A quote's last two words stay on one line with the closing mark
+pasted quote can stack inside it. The box sets its own color, the one it would inherit, so a quote
+copied from the dark page into such an editor keeps its closing mark light rather than taking the
+browser's black for marked text. A quote's last two words stay on one line with the closing mark
 when they come to 20 characters or fewer, wherever the window is 22em (352px) or wider. The column
 there is 307px, or 290px beside a classic scroll bar, and holds the widest real pairs, which run
 about 287px at 27px ("commonwealth members"). Narrower, as on a zoomed phone, the pair wraps like
@@ -404,7 +406,8 @@ down 1px while pressed. Nothing fades, slides, sweeps, breathes or pulses, on lo
   the only mark of the scored sentence, a cost recorded under Calls made after review.
 - Under `forced-colors: active` the checkbox is native; the tape, the time bar and the score steps
   use the system's text color (an empty step is outlined in it); the highlight uses the system's
-  `Mark` and `MarkText`; and buttons, whose fill the system drops, get a 2px `ButtonText` border
+  `Mark` and `MarkText`, and the quote marks either side of it the system's text color, as the
+  system draws them; and buttons, whose fill the system drops, get a 2px `ButtonText` border
   (`GrayText` when disabled).
 
 ## Copy
