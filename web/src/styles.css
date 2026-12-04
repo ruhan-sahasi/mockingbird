@@ -134,14 +134,14 @@ body {
   color: var(--ink);
 }
 
-/* Links are ink, underlined in slate a little below the text; pointing at one darkens and
-   thickens the line. */
+/* Links are ink, underlined in slate below the descenders of p, q, y and g; pointing at one
+   darkens and thickens the line. */
 a {
   color: var(--ink);
   text-decoration-line: underline;
   text-decoration-color: var(--slate);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.28em;
 }
 
 a:hover {
@@ -292,7 +292,7 @@ li {
   color: var(--paper);
   text-decoration: none;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.28em;
   cursor: pointer;
 }
 

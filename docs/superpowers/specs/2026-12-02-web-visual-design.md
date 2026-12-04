@@ -58,8 +58,8 @@ anything a reader must see to understand the page. The dark iris is the light on
 solid color, not mixed into the paper, which had turned it khaki.
 
 Interactive color is ink, not a brand hue: the Start button is a charcoal slab with paper text.
-Links are ink with a 1px slate underline set 0.2em below the text; pointing at one turns the line
-ink and 2px.
+Links are ink with a 1px slate underline set 0.28em below the text, clear of the descenders (p, q
+and y reach 0.19em, g 0.2em); pointing at one turns the line ink and 2px.
 
 ## Type
 
@@ -363,7 +363,7 @@ Server hops  Hop                                                              Me
   candidate's below it, in ink, with no tile and no yellow. Every edge is on an even unit, so it
   stays sharp at 16px, and it switches to the light ink on a dark tab bar.
 - **Button:** charcoal slab, paper text, 600, line height 1.25, a 2px corner, padding 0.85rem by
-  1.5rem. Pointing at it underlines its label (1px, 0.2em below), the way links answer; the fill
+  1.5rem. Pointing at it underlines its label (1px, 0.28em below), the way links answer; the fill
   does not change and nothing fades. Active presses 1px. Disabled is transparent with a 2px slate
   ring, slate text and a not-allowed cursor, so it still reads as the page's button. The quiet
   button (End interview) is transparent with a 2px ink ring. Every ring is drawn inside, so a
