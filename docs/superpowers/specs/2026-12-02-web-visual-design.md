@@ -276,12 +276,13 @@ evidence
 
 - The title is 2rem 600. Each question opens with a 1px ink rule across both columns and 4rem
   above it, its number in the margin and its text at 1.333rem 600.
-- Item name (1rem 600) and score hang in the margin, on the baseline of the rationale's first
-  line. The score is "3 of 4" in words, the numeral at 1.167rem 600 ink in tabular figures and
-  "of 4" small in slate, then four upright marks as tall as the capitals of "of 4" (0.3em by
-  0.7em, 0.15em apart, the width and gap rounded to whole pixels where the browser has `round()`,
-  so all four snap alike on a 1x screen), standing on its baseline: scored marks ink, the rest
-  `--mid`.
+- Item name (1rem 600) and score hang in the margin: the name on the baseline of the rationale's
+  first line, and the score one line under it, at the rationale's line height, so where the
+  rationale wraps the score sits on its second baseline. The score is "3 of 4" in words, the
+  numeral at 1.167rem 600 ink in tabular figures and "of 4" small in slate, then four upright
+  marks as tall as the capitals of "of 4" (0.3em by 0.7em, 0.15em apart, the width and gap
+  rounded to whole pixels where the browser has `round()`, so all four snap alike on a 1x
+  screen), standing on its baseline: scored marks ink, the rest `--mid`.
   The marks are `aria-hidden`; the words carry the score.
 - Quotes are Newsreader at 1.5rem, line height 1.4, 0.75rem apart, each on the highlight, so the
   candidate's voice has the same size as on the landing page. The opening quote mark hangs by its

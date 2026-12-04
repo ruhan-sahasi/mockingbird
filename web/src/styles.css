@@ -801,11 +801,12 @@ li {
   font-weight: 600;
 }
 
-/* "3 of 4" in words, then four steps that only repeat them. */
+/* "3 of 4" in words, then four steps that only repeat them. It sits one line under the item's
+   name, at the line height of the reason beside it, so where the reason wraps the score is level
+   with its second line. */
 .score {
   display: flex;
   align-items: baseline;
-  margin-top: 0.2rem;
   font-size: var(--text-small);
   color: var(--slate);
 }
