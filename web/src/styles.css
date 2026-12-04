@@ -801,9 +801,9 @@ li {
   font-weight: 600;
 }
 
-/* "3 of 4" in words, then four steps that only repeat them. It sits one line under the item's
-   name, at the line height of the reason beside it, so where the reason wraps the score is level
-   with its second line. */
+/* "3 of 4" in words, then four steps that only repeat them. Where the names hang, it sits one
+   line under the item's name, at the line height of the reason beside it, so where the reason
+   wraps the score is level with its second line. */
 .score {
   display: flex;
   align-items: baseline;
@@ -920,7 +920,9 @@ li {
   position: relative;
 }
 
-/* In one column the names no longer hang, so a line marks where each part of the answer starts. */
+/* In one column the names no longer hang, so a line marks where each part of the answer starts,
+   and each part opens on one line: its name, then its score on the same baseline, the way the
+   landing's note sets "Action, 3 of 4". */
 @media (width < 49.5em) {
   .item + .item {
     margin-top: 1.5rem;
@@ -930,6 +932,17 @@ li {
 
   .item-body {
     margin-top: 0.5rem;
+  }
+
+  .item-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.75rem;
+  }
+
+  .item-head .score {
+    margin-top: 0;
   }
 }
 

@@ -292,7 +292,9 @@ evidence
   element, drawn as pieces of highlight. When the last two words are tied, they are a piece of their
   own, with the closing mark after them in the tie, and the pieces meet with no seam (see Type).
 - 2rem between items. In one column a 1px `--rule` line also separates items, since the labels no
-  longer hang.
+  longer hang. There an item's name and its score share one line, the score 0.75rem after the name
+  and on its baseline, as the landing's note sets "Action, 3 of 4"; where the two do not fit, the
+  score wraps under the name.
 - Status pages (looking, grading, not found, no answers, grading failed) show one sentence. The
   waiting ones already say the page updates by itself, so they need no moving sign of life. When
   a check fails while the page waits, a hint under the sentence says "The server did not answer
