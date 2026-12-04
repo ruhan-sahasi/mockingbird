@@ -1,7 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import type { ItemReport, Report } from '../api'
-import { ReportView, type Shown } from './Report'
+import type { Shown } from '../reportPoll'
+import { ReportView } from './Report'
 
 const QUESTION = 'Tell me about a time you got feedback you did not agree with.'
 
@@ -55,6 +56,63 @@ describe('ReportView', () => {
     expect(text).toContain(SCORED.rationale)
     for (const quote of SCORED.quotes) expect(text).toContain(quote)
     expect(text).not.toContain('Not enough evidence')
+  })
+
+  it('marks each quote once, its quotation marks outside the highlight', () => {
+    expect(render(graded(SCORED)).html).toContain(
+      '<li class="quote"><span class="quote-open">“</span><mark>' +
+        '<span class="highlight">I wrote the cutover </span><span class="tie">' +
+        '<span class="highlight">plan myself</span><span class="quote-close">”</span>' +
+        '</span></mark></li>',
+    )
+  })
+
+  it('keeps the last two words of a quote together only when they are short', () => {
+    const long: ItemReport = { ...SCORED, quotes: ['it was internationalization overall'] }
+    expect(render(graded(long)).html).toContain(
+      '<mark><span class="highlight">it was internationalization overall</span>' +
+        '<span class="quote-close">”</span></mark></li>',
+    )
+  })
+
+  it('draws no empty highlight before a quote of two words', () => {
+    const two: ItemReport = { ...SCORED, quotes: ['plan myself'] }
+    expect(render(graded(two)).html).toContain(
+      '<span class="quote-open">“</span><mark><span class="tie">' +
+        '<span class="highlight">plan myself</span>',
+    )
+  })
+
+  it('sets the straight marks the grader and speech to text write as print sets them', () => {
+    const typed: ItemReport = {
+      ...SCORED,
+      rationale: "Names a fix, but not the candidate's own part in it, only 'we handled it'.",
+      quotes: ['we called it "the big switch"', "I didn't wait for the lead"],
+    }
+    const question = "Tell me about a time you couldn't agree on a plan."
+    const { html } = render({
+      status: 'graded',
+      questions: [{ question_idx: 0, question_text: question, items: [typed] }],
+    })
+    expect(html).toContain('<h2 class="question-text">Tell me about a time you couldn’t agree')
+    expect(html).toContain(
+      'Names a fix, but not the candidate’s own part in it, only ‘we handled it’.',
+    )
+    expect(html).toContain(
+      '<span class="highlight">we called it ‘the </span><span class="tie">' +
+        '<span class="highlight">big switch’</span>',
+    )
+    expect(html).toContain(
+      '<span class="highlight">I didn’t wait for </span><span class="tie">' +
+        '<span class="highlight">the lead</span>',
+    )
+  })
+
+  it('draws the score as marks that repeat the words, hidden from screen readers', () => {
+    const { html } = render(graded(SCORED))
+    const meter = /<span class="meter" aria-hidden="true">(.*?)<\/span><\/p>/.exec(html)?.[1]
+    const steps = [...(meter ?? '').matchAll(/data-filled="(true|false)"/g)].map((m) => m[1])
+    expect(steps).toEqual(['true', 'true', 'true', 'false'])
   })
 
   it('never shows a quote that failed the check against the transcript', () => {
@@ -111,6 +169,14 @@ describe('ReportView', () => {
     expect(text).toBe('Your report')
   })
 
+  it('has an h1 for focus to land on after a page change, whatever it shows', () => {
+    for (const result of [null, { status: 'grading' } as const, graded(SCORED)]) {
+      expect(render(result).html).toContain(
+        '<h1 class="report-title wide" tabindex="-1">Your report</h1>',
+      )
+    }
+  })
+
   it('says it is grading while the report is on its way', () => {
     const { text } = render({ status: 'grading' })
     expect(text).toContain('Grading your answers.')
@@ -123,12 +189,75 @@ describe('ReportView', () => {
 
   it('says it is still looking, not that there is no report, while 404s are within the grace', () => {
     const { text } = render({ status: 'not_yet' })
-    expect(text).toContain("Looking for this interview's report.")
+    expect(text).toContain('Looking for this interview’s report.')
     expect(text).not.toContain('There is no report')
+  })
+
+  it.each(['not_found', 'no_answers', 'grading_failed'] as const)(
+    'gives a %s report a way back, since nothing more will come',
+    (status) => {
+      const shown: Shown =
+        status === 'not_found' ? { status } : { status, questions: [] }
+      const { html, text } = render(shown)
+      expect(text).toContain('Back to the first page')
+      expect(html).toContain('href="#/"')
+    },
+  )
+
+  it('ends a graded report under a closing rule with the way back', () => {
+    expect(render(graded(SCORED)).html).toMatch(
+      /<div class="report-end span"><p><a href="#\/">Back to the first page<\/a><\/p><\/div>$/,
+    )
+  })
+
+  it('offers no way back while the report is still coming', () => {
+    expect(render({ status: 'grading' }).text).not.toContain('Back to the first page')
+    expect(render({ status: 'not_yet' }).text).not.toContain('Back to the first page')
   })
 
   it('says a check failed while it is still looking', () => {
     const html = renderToStaticMarkup(<ReportView result={{ status: 'not_yet' }} retrying />)
     expect(html).toContain('Still trying.')
   })
+
+  it('reads out a failed check while it waits, in the same live region as the sentence', () => {
+    const html = renderToStaticMarkup(<ReportView result={{ status: 'grading' }} retrying />)
+    expect(html).toContain(
+      '<div role="status"><p class="notice">Grading your answers. This page updates by itself ' +
+        'when the report is ready.</p><p class="hint">The server did not answer the last check. ' +
+        'Still trying.</p></div>',
+    )
+  })
+
+  it('has the live region there before the first answer, so a failed check is read out', () => {
+    expect(render(null).html).toContain(
+      '<div class="report-status"><div role="status"></div></div>',
+    )
+    const html = renderToStaticMarkup(<ReportView result={null} retrying />)
+    expect(html).toContain(
+      '<div role="status"><p class="notice">The server did not answer the last check. Still ' +
+        'trying.</p></div>',
+    )
+  })
+
+  it('keeps the way back out of the live region, so only the sentence is read out', () => {
+    expect(render({ status: 'not_found' }).html).toContain(
+      '<div role="status"><p class="notice">There is no report for this interview.</p></div>' +
+        '<p class="call-leave"><a href="#/">Back to the first page</a></p>',
+    )
+  })
+
+  it('lets code focus its first line, for a report that arrives while the page waits', () => {
+    expect(render(graded(SCORED)).html).toContain('<p class="lede" tabindex="-1">')
+  })
+
+  it.each(['not_found', 'no_answers', 'grading_failed'] as const)(
+    'never says a %s report is still trying after a failed check, since nothing more will come',
+    (status) => {
+      const shown: Shown = status === 'not_found' ? { status } : { status, questions: [] }
+      const html = renderToStaticMarkup(<ReportView result={shown} retrying />)
+      expect(html).not.toContain('Still trying.')
+      expect(html).toContain('<p class="call-leave"><a href="#/">Back to the first page</a></p>')
+    },
+  )
 })

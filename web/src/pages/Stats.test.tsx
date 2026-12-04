@@ -8,6 +8,7 @@ const STATS: Stats = {
   turns: 4,
   stop_to_audible_ms: { p50: 1420.4, p95: 2100, n: 3 },
   hops_ms: {
+    last_candidate_audio_to_request: 912.5,
     request_to_first_token: 410.2,
     first_token_to_first_chunk: 2,
     first_chunk_to_assistant_started: 380,
@@ -22,6 +23,7 @@ const EMPTY: Stats = {
   turns: 0,
   stop_to_audible_ms: { p50: null, p95: null, n: 0 },
   hops_ms: {
+    last_candidate_audio_to_request: null,
     request_to_first_token: null,
     first_token_to_first_chunk: null,
     first_chunk_to_assistant_started: null,
@@ -62,6 +64,7 @@ describe('StatsView', () => {
 
   it('shows the median of each server hop', () => {
     const { rows } = render(STATS)
+    expect(rows).toContain('Last candidate speech at the server to brain request | 913 ms')
     expect(rows).toContain('Brain request to first token from Claude | 410 ms')
     expect(rows).toContain('First token to first chunk sent to Vapi | 2 ms')
     expect(rows).toContain('First chunk to Vapi starting to speak | 380 ms')
@@ -72,6 +75,8 @@ describe('StatsView', () => {
     const { text } = render(STATS)
     expect(text).toContain('4 interviewer replies traced in the last 7 days.')
     expect(text).toContain('Cut-in rate: 25%')
+    expect(text).toContain('within 1.5 s of hearing it start')
+    expect(text).toContain('they catch only about the first 1 s')
   })
 
   it('shows n/a for a number with nothing measured, never 0 ms', () => {
@@ -113,6 +118,64 @@ describe('StatsView', () => {
 
   it('shows only the title before the server has answered', () => {
     expect(render(null).text).toBe('Latency')
+  })
+
+  it('has an h1 for focus to land on after a page change, whatever it shows', () => {
+    for (const html of [render(null).html, render(STATS).html, render(null, true).html]) {
+      expect(html).toContain('<h1 class="report-title wide" tabindex="-1">Latency</h1>')
+    }
+  })
+
+  it('names each table with the heading beside it, in a box the page can scroll', () => {
+    const { html } = render(STATS)
+    // The heading's id, then the same id on the table right after it. The box around the table
+    // is plain until a narrow screen makes it scroll.
+    const named = (name: string, table: string) =>
+      new RegExp(
+        `<h2 class="stats-name label" id="([^"]+)">${name}</h2>` +
+          `<div class="stats-scroll"><table class="${table}" aria-labelledby="\\1">`,
+      )
+    expect(html).toMatch(named('Measured in the browser', 'stats-table'))
+    expect(html).toMatch(named('Server hops', 'stats-table stats-hops'))
+  })
+
+  it('draws the hop medians as one bar, in hop order, sized as the table shows them', () => {
+    const { html, text } = render(STATS)
+    // 913 + 410 + 2 + 380 + 96, the column as shown, not the 1800.3 the raw medians make.
+    expect(text).toContain('Sum of the five hop medians: 1801 ms')
+    const parts = [...html.matchAll(/class="time-bar-part" style="flex-grow:(\d+)"/g)].map(
+      (part) => Number(part[1]),
+    )
+    expect(parts).toEqual([913, 410, 2, 380, 96])
+    const numbers = [...html.matchAll(/class="time-bar-number">(\d)</g)].map((n) => n[1])
+    expect(numbers).toEqual(['1', '2', '3', '4', '5'])
+  })
+
+  it('hides the bar itself from screen readers, which read the table and the caption', () => {
+    const { html } = render(STATS)
+    expect(html).toContain(
+      '<div class="time-bar"><p class="time-bar-caption">Sum of the five hop medians: 1801 ms' +
+        '</p><div aria-hidden="true">',
+    )
+  })
+
+  it('draws no part for a hop that rounds to 0 ms, and keeps the other numbers', () => {
+    const { html, text } = render({
+      ...STATS,
+      hops_ms: { ...STATS.hops_ms, first_token_to_first_chunk: 0.4 },
+    })
+    const numbers = [...html.matchAll(/class="time-bar-number">(\d)</g)].map((n) => n[1])
+    expect(numbers).toEqual(['1', '2', '4', '5'])
+    expect(text).toContain('Sum of the five hop medians: 1799 ms')
+  })
+
+  it('draws no bar while any hop has no median', () => {
+    const { html, text } = render({
+      ...STATS,
+      hops_ms: { ...STATS.hops_ms, request_to_first_token: null },
+    })
+    expect(html).not.toContain('time-bar')
+    expect(text).not.toContain('Sum of the five hop medians')
   })
 
   it('has no apostrophes and no em or en dashes in its copy', () => {
