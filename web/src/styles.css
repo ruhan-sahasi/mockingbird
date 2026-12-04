@@ -719,8 +719,13 @@ li {
   margin-top: 1.5rem;
 }
 
-/* A call that ended early: what happened, then the way on. The report comes first when there is
-   one, since what was said before the drop is still graded. */
+/* A call that ended early: its title, what happened 2rem under it as on the report's dead ends,
+   then the way on. The report comes first when there is one, since what was said before the drop
+   is still graded. */
+.ended {
+  margin-top: 2rem;
+}
+
 .ended .notice {
   margin-top: 0;
 }

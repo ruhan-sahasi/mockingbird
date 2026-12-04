@@ -195,7 +195,7 @@ describe('InterviewScreen during the call', () => {
 describe('InterviewScreen after a failure', () => {
   it('calls a call that dropped after it went live ended, and offers its report', () => {
     const html = render({ name: 'failed', message: DROPPED, reportId: 'abc' })
-    expect(html).toContain('<h1 class="visually-hidden" tabindex="-1">Interview ended</h1>')
+    expect(html).toContain('<h1 class="report-title wide" tabindex="-1">Interview ended</h1>')
     expect(html).toContain(`<p class="notice" role="alert">${DROPPED}</p>`)
     expect(html).toContain('<a class="button" href="#/report/abc">See the report</a>')
     expect(html).toContain(BACK)
@@ -204,7 +204,7 @@ describe('InterviewScreen after a failure', () => {
   it('calls a failure before the call not started, with no report to offer', () => {
     const message = micProblem(new DOMException('', 'NotAllowedError'))
     const html = render({ name: 'failed', message })
-    expect(html).toContain('<h1 class="visually-hidden" tabindex="-1">Interview not started</h1>')
+    expect(html).toContain('<h1 class="report-title wide" tabindex="-1">Interview not started</h1>')
     expect(html).not.toContain('See the report')
     expect(html).toContain(BACK)
   })

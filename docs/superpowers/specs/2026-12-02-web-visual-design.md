@@ -237,9 +237,10 @@ You                ##########     #####|
   with the call's audio.
 - The candidate's speech comes from the mic's VAD, which the session already runs for turn timing.
   The session passes it on as an event, backdated the way timing backdates it.
-- A visually hidden h1 says "Interview in progress". After a failure it says "Interview ended"
-  when the call went live and left a report, and "Interview not started" when it never did. The
-  tab title follows it.
+- A visually hidden h1 says "Interview in progress". After a failure the h1 is shown as the
+  page's title, 2rem 600 across both columns as on the report's dead ends: "Interview ended" when
+  the call went live and left a report, and "Interview not started" when it never did. The tab
+  title follows it.
 
 ### Waiting and failure
 
@@ -250,10 +251,11 @@ You                ##########     #####|
   page is the interview itself. While the browser is asking for the mic, "Back to the first page"
   sits under the tape, since nothing has started yet. From the moment the interviewer is being
   called, End interview and its note sit there, where they stay once the call is live.
-- A failure message is set at 1.167rem in the main column. When the call left a report, "See the
-  report" is the charcoal button and "Back to the first page" a plain link under it. The tab title
-  changes to "Interview ended, Mockingbird", or "Interview not started, Mockingbird" when no call
-  went live.
+- A failure shows the page title, then its message 2rem under it at 1.167rem in the main column,
+  as the report's dead ends do (title and message baselines at 141.9 and 209.3px at 1280 on
+  both). When the call left a report, "See the report" is the charcoal button and "Back to the
+  first page" a plain link under it. The tab title changes to "Interview ended, Mockingbird", or
+  "Interview not started, Mockingbird" when no call went live.
 
 ### Report
 
@@ -418,11 +420,12 @@ down 1px while pressed. Nothing fades, slides, sweeps, breathes or pulses, on lo
 
 ## Copy
 
-Unchanged except the example exchange and its note, the tab titles, the visually hidden interview
-heading ("Interview in progress", "Interview ended", "Interview not started"), the lane names
-"Interviewer" and "You", the mic sentences ("The mic has not heard you yet." and "The mic has heard
-you."), the countdown's "left", the time bar caption, and "Back to the first page" while the browser
-asks for the mic, on the report dead ends and at the end of a graded report. New copy has no em or
+Unchanged except the example exchange and its note, the tab titles, the interview heading
+("Interview in progress", visually hidden, and "Interview ended" or "Interview not started", shown
+as the page title after a failure), the lane names "Interviewer" and "You", the mic sentences
+("The mic has not heard you yet." and "The mic has heard you."), the countdown's "left", the time
+bar caption, and "Back to the first page" while the browser asks for the mic, on the report dead
+ends and at the end of a graded report. New copy has no em or
 en dashes and no apostrophes. The apostrophes in the existing copy are set as ’, and so are the
 straight marks in what the server sends (the questions, the grader's reasons and the quotes). A pair
 of single quotes becomes ‘ ’ (the grader quotes a phrase in single marks, as the rubric it reads
