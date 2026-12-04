@@ -755,8 +755,15 @@ li {
   margin-top: 2rem;
 }
 
+/* What the page says while there is no report is read as one unit, so it is balanced like the
+   quotes: on a phone "Grading your answers. / This page updates by itself / when the report is
+   ready.", not a full line over "is ready.". The call's and the stats page's notices stay pretty:
+   balanced, several break inside a phrase ("No / interview was started") where pretty breaks at
+   the sentence. The retry hint under this one stays pretty too, since from 360px wide it breaks at
+   its sentence as it is. */
 .report-status .notice {
   margin-top: 0;
+  text-wrap: balance;
 }
 
 /* One rule across both columns between questions, none between items. */

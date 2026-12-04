@@ -85,8 +85,9 @@ candidate's words are a size up because Newsreader's lowercase is a fifth shorte
 set a size up the two voices look like one size. Body line height 1.55 in the grotesk and 1.4 in the
 serif. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`. Lines that are read as
 one unit are balanced too, so they come out about even rather than a full line over a short one: the
-example question, the report's quotes and the stats row names. Balancing evens lengths; it does not
-look for phrases. Both quote marks hang outside the column, the opening one by a negative indent and
+example question, the report's quotes, the stats row names and what the report page says while
+there is no report. Balancing evens lengths; it does not look for phrases.
+Both quote marks hang outside the column, the opening one by a negative indent and
 the closing one in a box as wide as the mark, with a negative margin as wide, so it takes no room on
 the line: a quote never wraps just to make room for its closing mark, and a word broken to fit never
 leaves that mark alone on a line. On a full line the closing mark reaches 0.41em into the page's
