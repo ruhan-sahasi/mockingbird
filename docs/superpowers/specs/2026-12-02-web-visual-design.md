@@ -431,10 +431,11 @@ quotation in another. So the most carefully set words on the page show no typewr
 double quote with no partner on its line, which stays straight because which way it faces cannot be
 told. A year cut short to two figures ('19) cannot be told from a quoted figure, so with a closing
 mark later in the text it opens a pair, and so does round cut short ('round the clients' offices). A
-word cut short opens a pair that runs to the next closing mark, past another such word, so it does
-when it stands bare before a quote that opens on one (the '90s and 'til Friday') or before a word
-cut short at its end ('cause we were goin' crazy). A quoted phrase that opens on a word cut short
-and ends on an s ('cause of the tests') is set as that word, cut short.
+word cut short opens a pair that runs to the next closing mark it can take, so it does when it
+stands bare before a quote that opens on one (the '90s and 'til Friday') or that holds a word cut
+short at its end (the '90s and 'we were goin' crazy'), or before a word cut short at its end ('cause
+we were goin' crazy). A quoted phrase that opens on a word cut short and ends on an s ('cause of the
+tests') is set as that word, cut short.
 
 ## What this avoids
 

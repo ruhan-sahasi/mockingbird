@@ -33,6 +33,23 @@ describe('curlQuotes', () => {
     )
   })
 
+  it('opens a pair after a bracket, a slash, a dash or a double quote', () => {
+    expect(curlQuotes("Says it once ('I owned it') and moves on.")).toBe(
+      'Says it once (‘I owned it’) and moves on.',
+    )
+    expect(curlQuotes("Switches between 'we'/'I' throughout.")).toBe(
+      'Switches between ‘we’/‘I’ throughout.',
+    )
+    expect(curlQuotes("Names one step\u2014'I wrote the plan'\u2014and no result.")).toBe(
+      'Names one step\u2014‘I wrote the plan’\u2014and no result.',
+    )
+    expect(curlQuotes("Names one step\u2013'I wrote the plan'.")).toBe(
+      'Names one step\u2013‘I wrote the plan’.',
+    )
+    expect(curlQuotes('she said "\'no\' to it"')).toBe('she said “‘no’ to it”')
+    expect(curlQuotes("she said “'no' to it”")).toBe('she said “‘no’ to it”')
+  })
+
   it('opens no pair on a mark with a space after it', () => {
     expect(curlQuotes("a ' mark, then 'we'")).toBe('a ’ mark, then ‘we’')
   })
@@ -82,6 +99,12 @@ describe('curlQuotes', () => {
       'Gives ‘cause they said ‘no’ twice’ as the reason.',
     )
     expect(curlQuotes("'cause we told 'em it was done'")).toBe('‘cause we told ’em it was done’')
+    expect(curlQuotes("Gives 'I told 'em we were just talkin'' as the only detail.")).toBe(
+      'Gives ‘I told ’em we were just talkin’’ as the only detail.',
+    )
+    expect(curlQuotes("Says 'we kept 'em runnin'' as the reason.")).toBe(
+      'Says ‘we kept ’em runnin’’ as the reason.',
+    )
   })
 
   it('still sets the cases its doc names as wrong, the way the doc says', () => {
@@ -89,6 +112,9 @@ describe('curlQuotes', () => {
     expect(curlQuotes("goes 'round the clients' offices")).toBe('goes ‘round the clients’ offices')
     expect(curlQuotes("Mentions the '90s and 'til Friday' as the deadline.")).toBe(
       'Mentions the ‘90s and ’til Friday’ as the deadline.',
+    )
+    expect(curlQuotes("Describes the '90s stack and says 'we were goin' crazy'.")).toBe(
+      'Describes the ‘90s stack and says ‘we were goin’ crazy’.',
     )
     expect(curlQuotes("'cause we were goin' crazy")).toBe('‘cause we were goin’ crazy')
   })
