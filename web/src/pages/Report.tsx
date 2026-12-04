@@ -4,45 +4,49 @@
 // The page can be opened before the server has marked the interview ended, and until then the
 // server says 404. pollReport keeps asking through those for a while (NOT_FOUND_GRACE_MS), and
 // the page says it is still looking rather than that there is no report.
+//
+// What the page knows while it waits, and when the report takes focus, are worked out step by
+// step in reportPoll.ts. Until the report arrives, what the page says is in one live region, there
+// from the first paint, so each change to it is read out.
 
-import { useEffect, useState } from 'react'
-import { pollReport, type ItemReport, type QuestionReport, type ReportResult } from '../api'
+import { useEffect, useReducer, useRef, type ReactNode, type Ref } from 'react'
+import { pollReport, type ItemReport, type QuestionReport } from '../api'
+import Masthead from '../Masthead'
+import { usePageTitle } from '../page'
+import { FIRST_POLL, focusesReport, nextPoll, type Shown } from '../reportPoll'
 import { LANDING_HASH } from '../route'
-
-/** What the page shows: an answer from the server, or "not_yet" for a 404 within the grace. */
-export type Shown = ReportResult | { status: 'not_yet' }
+import Score from '../Score'
+import { curlNested, curlQuotes, splitLastWords } from '../typeset'
 
 export default function Report({ id }: { id: string }) {
-  // null until the server first answers. App keys this page by id, so another report starts over.
-  const [result, setResult] = useState<Shown | null>(null)
-  const [retrying, setRetrying] = useState(false)
+  // App keys this page by id, so another report starts over from FIRST_POLL.
+  const [poll, dispatch] = useReducer(nextPoll, FIRST_POLL)
+  usePageTitle('Your report')
+
+  const lede = useRef<HTMLParagraphElement>(null)
+  useEffect(() => {
+    if (focusesReport(poll)) lede.current?.focus()
+  }, [poll])
 
   useEffect(() => {
     const controller = new AbortController()
     pollReport(id, controller.signal, {
-      onGrading: () => {
-        setResult({ status: 'grading' })
-        setRetrying(false)
+      onGrading: () => dispatch({ type: 'grading' }),
+      onNotYet: () => dispatch({ type: 'not_yet' }),
+      onRetry: () => dispatch({ type: 'retry' }),
+    }).then(
+      (result) => dispatch({ type: 'done', result }),
+      () => {
+        // Aborted: the page has gone.
       },
-      onNotYet: () => {
-        setResult({ status: 'not_yet' })
-        setRetrying(false)
-      },
-      onRetry: () => setRetrying(true),
-    }).then(setResult, () => {
-      // Aborted: the page has gone.
-    })
+    )
     return () => controller.abort()
   }, [id])
 
   return (
     <main className="page report">
-      <header className="masthead">
-        <a className="wordmark" href={LANDING_HASH}>
-          Mockingbird
-        </a>
-      </header>
-      <ReportView result={result} retrying={retrying} />
+      <Masthead />
+      <ReportView result={poll.result} retrying={poll.retrying} ledeRef={lede} />
     </main>
   )
 }
@@ -56,50 +60,80 @@ const ITEM_NAMES: Record<string, string> = {
   ownership: 'Ownership',
 }
 
-const MAX_SCORE = 4
-
 /**
  * The report, or what to say while there is none. `result` is null before the server has
- * answered, and `retrying` says the last request failed.
+ * answered, and `retrying` says the last request failed. `ledeRef` is the report's first line,
+ * which takes focus when the report arrives.
  */
 export function ReportView({
   result,
   retrying = false,
+  ledeRef,
 }: {
   result: Shown | null
   retrying?: boolean
+  ledeRef?: Ref<HTMLParagraphElement>
 }) {
   return (
     <>
-      <h1 className="report-title">Your report</h1>
-      {result === null ? (
-        retrying && <p className="notice">{RETRYING}</p>
-      ) : result.status === 'graded' ? (
+      <h1 className="report-title wide" tabIndex={-1}>
+        Your report
+      </h1>
+      {result?.status === 'graded' ? (
         <>
-          <p className="lede">
+          <p className="lede" ref={ledeRef} tabIndex={-1}>
             Each answer is scored from 1 to 4 on six parts of a strong answer. A score is shown only
             when words you said back it up, and those words are quoted under it.
           </p>
           {result.questions.map((question) => (
             <Question key={question.question_idx} question={question} />
           ))}
+          {/* The report closes the way each question opens, then gives the way on. */}
+          <div className="report-end span">
+            <p>
+              <a href={LANDING_HASH}>Back to the first page</a>
+            </p>
+          </div>
         </>
       ) : (
-        <div className="notice" role="status">
-          <p>{STATUS_SENTENCES[result.status]}</p>
-          {(result.status === 'grading' || result.status === 'not_yet') && retrying && (
-            <p className="hint">{RETRYING}</p>
-          )}
-        </div>
+        <ReportStatus result={result} retrying={retrying} />
       )}
     </>
+  )
+}
+
+/** Every answer but a graded report, or null before the first one. */
+type Unfinished = Exclude<Shown, { status: 'graded' }> | null
+
+/**
+ * What the page says while there is no report to show. It is one live region with the same shape
+ * from before the first answer to the last, so every change is read out: the sentence, and a
+ * failed check while the page waits. With no sentence yet, the failed check is the notice. A
+ * report that will not come offers the way back, outside the region.
+ */
+function ReportStatus({ result, retrying }: { result: Unfinished; retrying: boolean }) {
+  const waiting = result === null || result.status === 'grading' || result.status === 'not_yet'
+  return (
+    <div className="report-status">
+      <div role="status">
+        {result !== null && <p className="notice">{STATUS_SENTENCES[result.status]}</p>}
+        {waiting && retrying && (
+          <p className={result === null ? 'notice' : 'hint'}>{RETRYING}</p>
+        )}
+      </div>
+      {!waiting && (
+        <p className="call-leave">
+          <a href={LANDING_HASH}>Back to the first page</a>
+        </p>
+      )}
+    </div>
   )
 }
 
 const RETRYING = 'The server did not answer the last check. Still trying.'
 
 const STATUS_SENTENCES = {
-  not_yet: "Looking for this interview's report. This page updates by itself.",
+  not_yet: 'Looking for this interview’s report. This page updates by itself.',
   grading: 'Grading your answers. This page updates by itself when the report is ready.',
   not_found: 'There is no report for this interview.',
   no_answers: 'No answer was recorded, so there was nothing to grade.',
@@ -108,10 +142,10 @@ const STATUS_SENTENCES = {
 
 function Question({ question }: { question: QuestionReport }) {
   return (
-    <section className="question">
-      <p className="question-number">Question {question.question_idx + 1}</p>
-      <h2 className="question-text">{question.question_text}</h2>
-      <ul className="items">
+    <section className="question span">
+      <p className="question-number label">Question {question.question_idx + 1}</p>
+      <h2 className="question-text">{curlQuotes(question.question_text)}</h2>
+      <ul className="items span">
         {question.items.map((item, i) => (
           <Item key={`${item.item}-${i}`} item={item} />
         ))}
@@ -120,44 +154,64 @@ function Question({ question }: { question: QuestionReport }) {
   )
 }
 
+/**
+ * A quote's words and its closing quote mark, in one `mark` element so a screen reader names the
+ * highlight once, with pieces inside it drawing the highlight. When the last two words come to 20
+ * characters or fewer (splitLastWords), they are a piece of their own, in a `tie` with the closing
+ * mark after them. The tie keeps them on one line from 22em (352px), where the column has room for
+ * them (styles.css). Narrower, or when the pair is longer, a quote can end on one word. The
+ * closing mark is inside the tie so that no line can break before it. Placed after the tie, it can
+ * sit alone on the next line in Safari, which lets the tied words run up to about 6px past the
+ * column. Drawn in one piece with the words before them, the tied words run past the column in
+ * Safari the same way.
+ */
+function marked(text: string): ReactNode {
+  const close = <span className="quote-close">”</span>
+  const split = splitLastWords(text)
+  if (split === null) {
+    return (
+      <mark>
+        <span className="highlight">{text}</span>
+        {close}
+      </mark>
+    )
+  }
+  return (
+    <mark>
+      {split[0] !== '' && <span className="highlight">{split[0]}</span>}
+      <span className="tie">
+        <span className="highlight">{split[1]}</span>
+        {close}
+      </span>
+    </mark>
+  )
+}
+
 function Item({ item }: { item: ItemReport }) {
   const score = item.status === 'scored' ? item.score : null
   return (
-    <li className="item">
-      <div className="item-head">
+    <li className="item span">
+      <div className="item-head label">
         <h3 className="item-name">{ITEM_NAMES[item.item] ?? item.item}</h3>
         {score !== null ? (
-          <p className="score">
-            <span className="score-value">{score}</span>
-            <span className="score-of"> of {MAX_SCORE}</span>
-            <Meter score={score} />
-          </p>
+          <Score score={score} />
         ) : (
           <p className="score score-missing">Not enough evidence</p>
         )}
       </div>
       <div className="item-body">
-        <p className="rationale">{item.rationale}</p>
+        <p className="rationale">{curlQuotes(item.rationale)}</p>
         {item.quotes.length > 0 && (
           <ul className="quotes" aria-label="What you said">
             {item.quotes.map((quote, i) => (
               <li key={i} className="quote">
-                “{quote}”
+                <span className="quote-open">“</span>
+                {marked(curlNested(quote))}
               </li>
             ))}
           </ul>
         )}
       </div>
     </li>
-  )
-}
-
-function Meter({ score }: { score: number }) {
-  return (
-    <span className="meter" aria-hidden="true">
-      {Array.from({ length: MAX_SCORE }, (_, i) => (
-        <span key={i} className="meter-step" data-filled={i < score} />
-      ))}
-    </span>
   )
 }
