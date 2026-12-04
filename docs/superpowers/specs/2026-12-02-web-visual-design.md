@@ -129,8 +129,10 @@ label        content content content
 
 Every label shares the first baseline of the content beside it (the rows are a subgrid with
 `align-items: baseline`), so a 16px label and a 24px line still sit on one line. Page padding is
-2rem at the top, 1.25rem at the sides and 5rem at the bottom. The wordmark and page titles start at
-the left edge of the margin column.
+2rem at the top, 1.25rem at the sides and 5rem at the bottom. On screens 780px tall or less, from
+49.5em wide, the top padding is 1.25rem on every page, not only the landing, so the wordmark stays
+in one place (its baseline at 42.5px) as the landing closes up. The wordmark and page titles start
+at the left edge of the margin column.
 
 ### Landing
 

@@ -427,9 +427,10 @@ li {
 }
 
 /* On a short screen (a 1366 by 768 laptop, say) the gaps close up, so Start is still in view
-   when the page opens. */
+   when the landing opens. The top padding closes on every page, so the wordmark stays in one
+   place when the call starts or the report opens. */
 @media (height <= 780px) and (width >= 49.5em) {
-  .landing {
+  .page {
     padding-top: 1.25rem;
   }
 
