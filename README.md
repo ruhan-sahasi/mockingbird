@@ -247,6 +247,10 @@ and stops all three on Ctrl-C. Open http://localhost:5173 in Chrome. The page st
 5 minute demo, so the demo limits apply: one per visitor per day. With the in-memory store,
 restarting `dev.sh` resets them.
 
+To look at every screen without making a call, run `npm run dev` in `web/` and open
+http://localhost:5173/gallery.html. It draws each page in each of its states from sample data,
+and it is never built into the app.
+
 ### The smoke call
 
 ```bash
@@ -305,8 +309,8 @@ terraform -chdir=infra init -backend=false
 terraform -chdir=infra validate
 ```
 
-Counts from a run on this branch on 2026-12-02: `uv run pytest -q` printed
-`807 passed, 66 skipped`, and `npm test` printed `291 passed (291)` across 19 test files. The
+Counts from a run on this branch on 2026-12-03: `uv run pytest -q` printed
+`807 passed, 66 skipped`, and `npm test` printed `408 passed (408)` across 25 test files. The
 66 skipped tests are the PostgresStore tests in `server/tests/test_store.py`, which run only when
 `TEST_DATABASE_URL` points at a Postgres database (a direct connection, for example
 `postgresql://postgres:postgres@localhost:5432/postgres`).
@@ -364,6 +368,8 @@ deployed.
   task by task. Its Amendment 1 records how measuring Vapi changed the plan.
 - [Vapi contract](docs/vapi-contract.md): what Vapi really sends and expects, measured on live
   calls.
+- [Web visual design](docs/superpowers/specs/2026-12-02-web-visual-design.md): how the four pages
+  look and why, and the calls made after its design and code reviews.
 
 The spec describes the whole design, and phase 1 builds a thin slice of it. Where the two
 differ, the code is current: for example, phase 1 grades the text Vapi transcribed during the

@@ -3,10 +3,14 @@
 // The interview page opens only after the Start button, which is where consent is given. A
 // reload, a typed #/interview or the Forward button lands on the first page instead, so the mic
 // never turns on without a fresh Start. Those rules are screenFor and startHolds in route.ts.
+//
+// After each change of page (not on the first load) focus moves to the new page's start, so a
+// screen reader announces it (page.ts).
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { LimitReason } from './api'
 import { isPhone } from './device'
+import { focusStart } from './page'
 import Interview from './pages/Interview'
 import Landing from './pages/Landing'
 import Report from './pages/Report'
@@ -47,6 +51,15 @@ export default function App() {
   useEffect(() => {
     if (blocked) window.location.replace(LANDING_HASH)
   }, [blocked])
+
+  // Which page is shown. A report for another interview counts as another page.
+  const shownKey = screen.page === 'report' ? `report/${screen.id}` : screen.page
+  const lastShown = useRef(shownKey)
+  useEffect(() => {
+    if (lastShown.current === shownKey) return
+    lastShown.current = shownKey
+    focusStart()
+  }, [shownKey])
 
   if (screen.page === 'report') return <Report key={screen.id} id={screen.id} />
   if (screen.page === 'stats') return <Stats />

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The tape from the interview page: the interviewer's turn above the line, then the
+       candidate's below it. Every edge is on an even unit, so it stays sharp at 16px. -->
+  <style>
+    path { fill: #1b1f22; }
+    @media (prefers-color-scheme: dark) { path { fill: #e6eaed; } }
+  </style>
+  <path d="M2 14h28v2H2zM4 4h10v8H4zM16 18h12v8H16z"/>
+</svg>
