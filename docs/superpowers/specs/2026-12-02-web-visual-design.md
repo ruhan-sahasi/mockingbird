@@ -115,6 +115,9 @@ for the same reason: inside one highlight with the words before them, they run p
 Safari the same way. A word longer than the column breaks rather than running past it. "I wrote" and
 "with it" in the example's highlight are joined by no-break spaces, short enough to fit anywhere, so
 the example's band never starts or ends on one stray word, even where balancing is not supported.
+In the stats notes a figure and its unit symbol (1.5 s, 1 s, 300 ms) are joined by a no-break
+space, so a line never opens on a unit. The table cells never wrap, and the time bar caption keeps
+a plain space, since tied it breaks as "Sum of the five hop / medians" at 300 to 320px.
 
 ## Layout
 

@@ -127,13 +127,14 @@ export function StatsView({
           </section>
           <p className="stats-note">
             Cut-in rate: {percent(stats.cut_in_rate)}. A cut-in is the candidate talking over a
-            reply within 1.5 s of hearing it start, as the page times it. For a reply the page sent
-            no timing for, two Vapi events stand in, and they catch only about the first 1 s.
+            reply within 1.5&nbsp;s of hearing it start, as the page times it. For a reply the page
+            sent no timing for, two Vapi events stand in, and they catch only about the first
+            1&nbsp;s.
           </p>
           {stats.consider_ducking && (
             <p className="stats-note">
-              Interrupt to silence p95 is above 300 ms, so consider ducking the interviewer audio in
-              the browser as soon as the candidate starts talking.
+              Interrupt to silence p95 is above 300&nbsp;ms, so consider ducking the interviewer
+              audio in the browser as soon as the candidate starts talking.
             </p>
           )}
         </>
