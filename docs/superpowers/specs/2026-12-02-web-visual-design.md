@@ -383,9 +383,12 @@ light colors whatever the system's scheme. The margin grid is kept, a size down:
 about an A4 page's width inside its 16mm by 18mm margins. The page prints as blocks, each band its
 own grid on the same columns, because Chrome does not move a subgrid's later rows down when a box
 in an earlier one moves to the next page. A browser prints no backgrounds unless asked, so the
-highlight, the score steps, the time bar and the tape ask for exact colors. No item, stats table,
-time bar or note is split across two pages, and a question's number and text and a table's name
-stay with what follows them. The report closes with its ink rule drawn 4rem under the last item,
+highlight, the score steps, the time bar and the tape ask for exact colors. On paper the
+highlight's band is one solid color placed on the same 18% to 92% of the line, since Safari writes
+the screen gradient's transparent ends into a PDF as black bars. No item, stats table, time bar or
+note is split across two pages, and a question's number and text and a table's name stay with what
+follows them. Safari is the exception: it does not break pages inside a grid, so it can still cut
+an item, now and then through a line, as it did before the page was set for paper. The report closes with its ink rule drawn 4rem under the last item,
 so it moves with that item and never starts a page alone; the way back, a link with nowhere to go
 on paper, is left off, and so are focus rings. In Chrome the gallery report prints on 2 pages on
 A4 and on Letter, a six-question report on 5 (A4) or 6 (Letter), and the stats on 1. The landing

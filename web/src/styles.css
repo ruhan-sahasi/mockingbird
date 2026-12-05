@@ -1262,6 +1262,14 @@ li {
     print-color-adjust: exact;
   }
 
+  /* On paper the highlight's band is one solid color, sized and placed to the same 18% to 92% of
+     the line as on screen: a band 74% tall placed at 69.23% starts (100% - 74%) x 69.23% = 18%
+     down. The screen's gradient has transparent ends, and Safari writes those into a PDF as solid
+     black, so every printed highlight sat between two black bars. */
+  .highlight {
+    background: linear-gradient(var(--iris), var(--iris)) 0 69.23% / 100% 74% no-repeat;
+  }
+
   .item,
   .stats-section,
   .time-bar,
