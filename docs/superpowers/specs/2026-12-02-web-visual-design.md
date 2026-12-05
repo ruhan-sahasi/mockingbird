@@ -377,6 +377,10 @@ Server hops  Hop                                                              Me
 - **Favicon:** the interview page's tape in miniature: the interviewer's block above a line, the
   candidate's below it, in ink, with no tile and no yellow. Every edge is on an even unit, so it
   stays sharp at 16px, and it switches to the light ink on a dark tab bar.
+- **Home-screen icon:** the same tape at 4.5px a unit on a 180px square of the light paper
+  (`apple-touch-icon.png`), since a home-screen icon must be opaque. Every edge is on a multiple of
+  3px (centered across, 1.5px above center), so it stays sharp at 180px and at the 120px a 2x phone
+  shows. iOS rounds its corners; nothing is drawn around the mark.
 - **Button:** charcoal slab, paper text, 600, line height 1.25, a 2px corner, padding 0.85rem by
   1.5rem. Pointing at it underlines its label (1px, 0.28em below), the way links answer; the fill
   does not change and nothing fades. Active presses 1px. On a touch screen a press shows the
