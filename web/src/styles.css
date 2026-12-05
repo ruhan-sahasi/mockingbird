@@ -210,10 +210,11 @@ li {
 
 /* Page frame. On a wide screen a page is two columns: a narrow margin where labels hang, the way
    speaker names hang in a transcript, and a main column of readable width. The block is
-   centered, so the text sits right of center with its labels to its left. Narrower than 49.5em
-   there is one column, at most the same 36rem and centered, so no line runs longer than it does
-   beside the margin, and each label sits above its content. Both columns keep their names there,
-   so nothing has to be placed again.
+   centered, so the text sits right of center with its labels to its left. On a screen narrower
+   than 49.5em there is one column, at most the same 36rem and centered, so no line runs longer
+   than it does beside the margin, and each label sits above its content. Both columns keep their
+   names there, so nothing has to be placed again. A printed page keeps both columns (see Print,
+   at the end of the file).
 
    A media query measures in the browser's own text size, not the page's 18px, so 49.5em is
    792px at the default size: where the margin, the gutter and a 30rem main column still fit. */
@@ -233,7 +234,7 @@ li {
   padding: 2rem 1.25rem 5rem;
 }
 
-@media (width < 49.5em) {
+@media screen and (width < 49.5em) {
   .page {
     grid-template-columns: [margin-start main-start] minmax(0, var(--measure)) [margin-end main-end];
   }
@@ -424,7 +425,7 @@ li {
 }
 
 /* In one column each speaker's name sits above their words, and the note follows the answer. */
-@media (width < 49.5em) {
+@media screen and (width < 49.5em) {
   .example > .label {
     margin-top: 1.5rem;
   }
@@ -730,7 +731,7 @@ li {
 }
 
 /* In one column the lane names stay beside their lanes, at the start of each. */
-@media (width < 49.5em) {
+@media screen and (width < 49.5em) {
   .span.tape {
     grid-template-columns: [margin-start] auto [margin-end main-start] minmax(0, 1fr) [main-end];
     column-gap: 0.75rem;
@@ -970,7 +971,7 @@ li {
 /* In one column the names no longer hang, so a line marks where each part of the answer starts,
    and each part opens on one line: its name, then its score on the same baseline, the way the
    landing's note sets "Action, 3 of 4". */
-@media (width < 49.5em) {
+@media screen and (width < 49.5em) {
   .item + .item {
     margin-top: 1.5rem;
     padding-top: 1.5rem;
@@ -1147,7 +1148,7 @@ li {
 
 /* In one column the column heads may wrap and sit on the ink line, and the hop numbers move
    inside the row, each hop name hanging clear of its number. */
-@media (width < 49.5em) {
+@media screen and (width < 49.5em) {
   .stats-name {
     margin-bottom: 0.75rem;
   }
@@ -1191,5 +1192,104 @@ li {
   .stats-hops tbody th::before {
     right: auto;
     left: 0;
+  }
+}
+
+/* Print. A printed or saved report, or the stats, is set like the page, on white paper: the margin
+   grid kept (a sheet is narrower than 49.5em, so the one-column rules above are for screens only),
+   the type a size down to fit it, and what a browser leaves out of a print drawn anyway. A browser
+   prints no backgrounds unless asked, and the highlight, the score steps, the time bar and the tape
+   are backgrounds. No item, table or bar is cut across two pages, and a question never ends a page
+   on its own. */
+@page {
+  margin: 16mm 18mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --paper: #ffffff;
+    --ink: #1b1f22;
+    --slate: #5d646a;
+    --mid: #81878c;
+    --rule: #d4d8db;
+    --iris: #f2d35b;
+    --wing: #ffffff;
+    /* 14px with the browser's default size: text at 10.5pt and the candidate's words at 15.75pt.
+       The margin, gutter and column come to 658px, about the width of an A4 page inside these
+       margins. */
+    font-size: 87.5%;
+  }
+
+  /* The page runs as blocks, each band its own grid on the same columns, rather than one grid of
+     subgrids: Chrome does not move a grid's later rows down when a box nested in an earlier one is
+     pushed to the next page, and they would print over it. */
+  .page {
+    display: block;
+    max-width: calc(var(--margin) + var(--gutter) + var(--measure));
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .page > * {
+    margin-left: calc(var(--margin) + var(--gutter));
+  }
+
+  .page > .wide,
+  .page > .span {
+    margin-left: 0;
+  }
+
+  .page > .span,
+  .span > .span {
+    grid-template-columns:
+      [margin-start] var(--margin)
+      [margin-end main-start] minmax(0, var(--measure))
+      [main-end];
+    column-gap: var(--gutter);
+  }
+
+  .highlight,
+  .meter-step,
+  .time-bar-part,
+  .tape-mark,
+  .tape-line,
+  .tape-line::after,
+  .tape-tick,
+  .tape-played,
+  .tape-playhead {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .item,
+  .stats-section,
+  .time-bar,
+  .stats-note {
+    break-inside: avoid;
+  }
+
+  .question-number,
+  .question-text,
+  .stats-name {
+    break-after: avoid;
+  }
+
+  /* On paper the report closes with its rule drawn 4rem under the last item, which is never split,
+     so the rule can never start a page on its own. The way back, a link with nowhere to go on
+     paper, is left off. */
+  .page > .report-end {
+    display: none;
+  }
+
+  .question:last-of-type .item:last-child::after {
+    content: '';
+    grid-column: margin-start / main-end;
+    margin-top: 4rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  :focus-visible {
+    outline: none;
   }
 }

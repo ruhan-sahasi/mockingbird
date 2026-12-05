@@ -120,11 +120,12 @@ the example's band never starts or ends on one stray word, even where balancing 
 
 A margin grid. On screens 49.5em and wider a page is two columns: a 9rem margin for labels and a
 main column of at most 36rem, 2rem apart. The block is centered, so the text column sits right of
-center, with the labels hanging to its left. Narrower, it is one column, at most the same 36rem
-and centered, so no line runs longer than it does beside the margin, and each label sits above its
-content. A media query measures in the browser's own text size, not the page's 18px, so 49.5em is
-792px at the default size: where the margin, the gutter and a 30rem main column still fit. The
-queries use range syntax, so 792px matches exactly one layout.
+center, with the labels hanging to its left. On a screen narrower than that it is one column, at
+most the same 36rem and centered, so no line runs longer than it does beside the margin, and each
+label sits above its content; a printed page keeps both columns (see Print). A media query measures
+in the browser's own text size, not the page's 18px, so 49.5em is 792px at the default size: where
+the margin, the gutter and a 30rem main column still fit. The queries use range syntax, so 792px
+matches exactly one layout on screen; paper always takes the margin grid.
 
 ```
 Mockingbird
@@ -136,10 +137,11 @@ label        content content content
 
 Every label shares the first baseline of the content beside it (the rows are a subgrid with
 `align-items: baseline`), so a 16px label and a 24px line still sit on one line. Page padding is
-2rem at the top, 1.25rem at the sides and 5rem at the bottom. On screens 780px tall or less, from
-49.5em wide, the top padding is 1.25rem on every page, not only the landing, so the wordmark stays
-in one place (its baseline at 42.5px) as the landing closes up. The wordmark and page titles start
-at the left edge of the margin column.
+2rem at the top, 1.25rem at the sides and 5rem at the bottom, and none in print, where the sheet's
+16mm by 18mm margins frame the page. On screens 780px tall or less, from 49.5em wide, the top
+padding is 1.25rem on every page, not only the landing, so the wordmark stays in one place (its
+baseline at 42.5px) as the landing closes up. The wordmark and page titles start at the left edge of
+the margin column.
 
 ### Landing
 
@@ -369,6 +371,22 @@ Server hops  Hop                                                              Me
   sides). Anything narrower scrolls the table sideways in its own box, not the page. While it does,
   the box is a region named by the table's heading and in the tab order, so a keyboard can scroll
   it. When the table fits, it is neither.
+
+### Print
+
+A report or the stats, printed or saved as a PDF, is set like the page on white paper, in the
+light colors whatever the system's scheme. The margin grid is kept, a size down: the root is 87.5%
+(text at 10.5pt, the candidate's words at 15.75pt), so the margin, gutter and column come to 658px,
+about an A4 page's width inside its 16mm by 18mm margins. The page prints as blocks, each band its
+own grid on the same columns, because Chrome does not move a subgrid's later rows down when a box
+in an earlier one moves to the next page. A browser prints no backgrounds unless asked, so the
+highlight, the score steps, the time bar and the tape ask for exact colors. No item, stats table,
+time bar or note is split across two pages, and a question's number and text and a table's name
+stay with what follows them. The report closes with its ink rule drawn 4rem under the last item,
+so it moves with that item and never starts a page alone; the way back, a link with nowhere to go
+on paper, is left off, and so are focus rings. In Chrome the gallery report prints on 2 pages on
+A4 and on Letter, a six-question report on 5 (A4) or 6 (Letter), and the stats on 1. The landing
+and the interview are not set for paper: an ink button prints with no fill.
 
 ## Components
 
