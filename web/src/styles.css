@@ -35,6 +35,12 @@
   font-size: 112.5%;
   font-family: var(--sans);
   line-height: 1.55;
+  /* On a touch screen the browser draws its own box over whatever is pressed, a translucent
+     blue on Android and a grey on iOS, and fades it out. That would be a second color and a
+     fade, so it is not drawn. A press still answers in ink: touch browsers apply the pointing
+     state on a tap, so a link's line turns ink and 2px, a button's label underlines, and a
+     button moves down 1px. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (prefers-color-scheme: dark) {

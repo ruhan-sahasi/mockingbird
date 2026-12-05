@@ -373,10 +373,11 @@ Server hops  Hop                                                              Me
   stays sharp at 16px, and it switches to the light ink on a dark tab bar.
 - **Button:** charcoal slab, paper text, 600, line height 1.25, a 2px corner, padding 0.85rem by
   1.5rem. Pointing at it underlines its label (1px, 0.28em below), the way links answer; the fill
-  does not change and nothing fades. Active presses 1px. Disabled is transparent with a 2px slate
-  ring, slate text and a not-allowed cursor, so it still reads as the page's button. The quiet
-  button (End interview) is transparent with a 2px ink ring. Every ring is drawn inside, so a
-  button keeps its size when it changes state.
+  does not change and nothing fades. Active presses 1px. On a touch screen a press shows the
+  pointing state; the browser's tap box is off. Disabled is transparent with a 2px slate ring, slate
+  text and a not-allowed cursor, so it still reads as the page's button. The quiet button (End
+  interview) is transparent with a 2px ink ring. Every ring is drawn inside, so a button keeps its
+  size when it changes state.
 - **Checkbox:** the native input with `appearance: none`, 1.111rem, a 2px inside ink ring, a 2px
   corner and the wing face; checked is an ink square with a paper tick drawn with `::before`. It
   sits centered on the first line of the consent text. The global focus ring lands on the input
@@ -395,6 +396,8 @@ Server hops  Hop                                                              Me
 Nothing animates. The tape grows and the playhead moves because the call goes on, every 250ms;
 that is data, not decoration, so it stays with `prefers-reduced-motion: reduce`. A button moves
 down 1px while pressed. Nothing fades, slides, sweeps, breathes or pulses, on load or after.
+Touch browsers draw no tap box of their own (`-webkit-tap-highlight-color: transparent`): it was a
+second color, and it faded. A tap shows the states pointing does.
 
 ## Accessibility
 
