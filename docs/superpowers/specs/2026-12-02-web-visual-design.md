@@ -392,7 +392,9 @@ an item, now and then through a line, as it did before the page was set for pape
 so it moves with that item and never starts a page alone; the way back, a link with nowhere to go
 on paper, is left off, and so are focus rings. In Chrome the gallery report prints on 2 pages on
 A4 and on Letter, a six-question report on 5 (A4) or 6 (Letter), and the stats on 1. The landing
-and the interview are not set for paper: an ink button prints with no fill.
+and the interview are not set for paper, but a button prints as it looks: the ink button asks for
+exact colors too, since without its fill its label, the color of the paper, would print white on
+white.
 
 ## Components
 

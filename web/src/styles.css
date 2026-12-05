@@ -1199,8 +1199,8 @@ li {
    grid kept (a sheet is narrower than 49.5em, so the one-column rules above are for screens only),
    the type a size down to fit it, and what a browser leaves out of a print drawn anyway. A browser
    prints no backgrounds unless asked, and the highlight, the score steps, the time bar and the tape
-   are backgrounds. No item, table or bar is cut across two pages, and a question never ends a page
-   on its own. */
+   are backgrounds, and so is the ink button's fill, under a label the color of the paper. No item,
+   table or bar is cut across two pages, and a question never ends a page on its own. */
 @page {
   margin: 16mm 18mm;
 }
@@ -1250,6 +1250,7 @@ li {
   }
 
   .highlight,
+  .button,
   .meter-step,
   .time-bar-part,
   .tape-mark,
