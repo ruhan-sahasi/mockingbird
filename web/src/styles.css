@@ -35,6 +35,12 @@
   font-size: 112.5%;
   font-family: var(--sans);
   line-height: 1.55;
+  /* On a touch screen the browser draws its own box over whatever is pressed, a translucent
+     blue on Android and a grey on iOS, and fades it out. That would be a second color and a
+     fade, so it is not drawn. A press still answers in ink: touch browsers apply the pointing
+     state on a tap, so a link's line turns ink and 2px, a button's label underlines, and a
+     button moves down 1px. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -75,14 +81,15 @@ mark {
    (a negative indent, on the example's answer and on each quote in the report). Its box is as wide
    as the mark, and a negative margin as wide gives that room back, so it takes no room on the
    line: a quote never wraps to make room for it, and a word broken to fit never leaves it alone on
-   a line. On a full line it reaches 0.41em, about 11px, past the column into the page's margin,
-   and nothing scrolls sideways. The box covers the mark, so a selection dragged past the end of a
-   quote takes the mark with it. The box sets its own indent to 0: it would inherit the negative
-   one, which would pull the mark back over the last letter. It sets its own color, the one it
-   would inherit, so a copy keeps it. Pasted into an editor that keeps styles, a mark element takes
-   the browser's black, and a closing mark copied from the dark page would take it too, on the dark
-   page color the copy brings. What a box costs: Chrome's find does not match across the mark, and
-   an editor that keeps the styles of pasted text keeps the box. */
+   a line. On a full line it reaches 0.41em, about 11px (0.54em, about 15px, after an f, see
+   .quote-close-f), past the column into the page's margin, and nothing scrolls sideways. The box
+   covers the mark, so a selection dragged past the end of a quote takes the mark with it. The box
+   sets its own indent to 0: it would inherit the negative one, which would pull the mark back over
+   the last letter. It sets its own color, the one it would inherit, so a copy keeps it. Pasted into
+   an editor that keeps styles, a mark element takes the browser's black, and a closing mark copied
+   from the dark page would take it too, on the dark page color the copy brings. What a box costs:
+   Chrome's find does not match across the mark, and an editor that keeps the styles of pasted text
+   keeps the box. */
 .quote-close {
   display: inline-block;
   width: 0.41em;
@@ -91,13 +98,24 @@ mark {
   color: var(--ink);
 }
 
+/* After an f the box starts 0.133em later. That is the space Newsreader's own kerning puts between
+   f and a closing quote, which the box loses: without it the mark runs into the f's hook. The
+   right margin takes the same amount back, so the mark still takes no room on the line. Only this
+   kern is kept: the font's other kerns pull the mark back over the last letter, where the
+   forced-colors backplate would hide half a period. */
+.quote-close-f {
+  margin-left: 0.133em;
+  margin-right: calc(-0.41em - 0.133em);
+}
+
 /* Where the system sets the colors it drops background images, and the highlight is one, so the
    highlight takes the system's own colors for marked text instead. A mark is kept out of the
    system's colors, which would paint all of it as marked text, and keeps the page's text color.
    The closing quote mark inside it is left to the system again, like the opening mark, so both
    are drawn and selected in the system's colors. Behind it the system draws the page's color,
-   which covers the highlight's reach past the last letter and the tail of a last f. This block
-   comes after the rule above, which it overrides. */
+   which covers the highlight's reach past the last letter. After an f the box starts clear of the
+   letter (.quote-close-f), so there the reach shows and the f keeps its whole hook. This block
+   comes after the rules above, which it overrides. */
 @media (forced-colors: active) {
   mark {
     forced-color-adjust: none;
@@ -122,14 +140,25 @@ body {
   color: var(--ink);
 }
 
-/* Links are ink, underlined in slate a little below the text; pointing at one darkens and
-   thickens the line. */
+/* Light text on a dark ground looks a weight heavier than the same text dark on light: it glows
+   into the dark around it, and macOS thickens every stem on top of that. So text that is light on
+   dark is drawn without the thickening. Only macOS browsers read these; elsewhere nothing
+   changes. */
+@media (prefers-color-scheme: dark) {
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Links are ink, underlined in slate below the descenders of p, q, y and g; pointing at one
+   darkens and thickens the line. */
 a {
   color: var(--ink);
   text-decoration-line: underline;
   text-decoration-color: var(--slate);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.28em;
 }
 
 a:hover {
@@ -181,9 +210,11 @@ li {
 
 /* Page frame. On a wide screen a page is two columns: a narrow margin where labels hang, the way
    speaker names hang in a transcript, and a main column of readable width. The block is
-   centered, so the text sits right of center with its labels to its left. Narrower than 49.5em
-   there is one column, and each label sits above its content. Both columns keep their names
-   there, so nothing has to be placed again.
+   centered, so the text sits right of center with its labels to its left. On a screen narrower
+   than 49.5em there is one column, at most the same 36rem and centered, so no line runs longer
+   than it does beside the margin, and each label sits above its content. Both columns keep their
+   names there, so nothing has to be placed again. A printed page keeps both columns (see Print,
+   at the end of the file).
 
    A media query measures in the browser's own text size, not the page's 18px, so 49.5em is
    792px at the default size: where the margin, the gutter and a 30rem main column still fit. */
@@ -203,9 +234,9 @@ li {
   padding: 2rem 1.25rem 5rem;
 }
 
-@media (width < 49.5em) {
+@media screen and (width < 49.5em) {
   .page {
-    grid-template-columns: [margin-start main-start] minmax(0, 1fr) [margin-end main-end];
+    grid-template-columns: [margin-start main-start] minmax(0, var(--measure)) [margin-end main-end];
   }
 }
 
@@ -280,7 +311,7 @@ li {
   color: var(--paper);
   text-decoration: none;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.28em;
   cursor: pointer;
 }
 
@@ -305,6 +336,22 @@ li {
   background: transparent;
   color: var(--ink);
   box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* The ink slab turns its label the other way round from the page: light on dark in the light
+   theme, dark on light in the dark one. */
+@media (prefers-color-scheme: light) {
+  .button:not(:disabled, .button-quiet) {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .button:not(:disabled, .button-quiet) {
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+  }
 }
 
 /* Where the system sets the colors, the fill and the inset outlines are gone, so every button
@@ -378,7 +425,7 @@ li {
 }
 
 /* In one column each speaker's name sits above their words, and the note follows the answer. */
-@media (width < 49.5em) {
+@media screen and (width < 49.5em) {
   .example > .label {
     margin-top: 1.5rem;
   }
@@ -415,9 +462,10 @@ li {
 }
 
 /* On a short screen (a 1366 by 768 laptop, say) the gaps close up, so Start is still in view
-   when the page opens. */
+   when the landing opens. The top padding closes on every page, so the wordmark stays in one
+   place when the call starts or the report opens. */
 @media (height <= 780px) and (width >= 49.5em) {
-  .landing {
+  .page {
     padding-top: 1.25rem;
   }
 
@@ -683,7 +731,7 @@ li {
 }
 
 /* In one column the lane names stay beside their lanes, at the start of each. */
-@media (width < 49.5em) {
+@media screen and (width < 49.5em) {
   .span.tape {
     grid-template-columns: [margin-start] auto [margin-end main-start] minmax(0, 1fr) [main-end];
     column-gap: 0.75rem;
@@ -707,8 +755,13 @@ li {
   margin-top: 1.5rem;
 }
 
-/* A call that ended early: what happened, then the way on. The report comes first when there is
-   one, since what was said before the drop is still graded. */
+/* A call that ended early: its title, what happened 2rem under it as on the report's dead ends,
+   then the way on. The report comes first when there is one, since what was said before the drop
+   is still graded. */
+.ended {
+  margin-top: 2rem;
+}
+
 .ended .notice {
   margin-top: 0;
 }
@@ -743,8 +796,15 @@ li {
   margin-top: 2rem;
 }
 
+/* What the page says while there is no report is read as one unit, so it is balanced like the
+   quotes: on a phone "Grading your answers. / This page updates by itself / when the report is
+   ready.", not a full line over "is ready.". The call's and the stats page's notices stay pretty:
+   balanced, several break inside a phrase ("No / interview was started") where pretty breaks at
+   the sentence. The retry hint under this one stays pretty too, since from 360px wide it breaks at
+   its sentence as it is. */
 .report-status .notice {
   margin-top: 0;
+  text-wrap: balance;
 }
 
 /* One rule across both columns between questions, none between items. */
@@ -789,11 +849,12 @@ li {
   font-weight: 600;
 }
 
-/* "3 of 4" in words, then four steps that only repeat them. */
+/* "3 of 4" in words, then four steps that only repeat them. Where the names hang, it sits one
+   line under the item's name, at the line height of the reason beside it, so where the reason
+   wraps the score is level with its second line. */
 .score {
   display: flex;
   align-items: baseline;
-  margin-top: 0.2rem;
   font-size: var(--text-small);
   color: var(--slate);
 }
@@ -907,8 +968,10 @@ li {
   position: relative;
 }
 
-/* In one column the names no longer hang, so a line marks where each part of the answer starts. */
-@media (width < 49.5em) {
+/* In one column the names no longer hang, so a line marks where each part of the answer starts,
+   and each part opens on one line: its name, then its score on the same baseline, the way the
+   landing's note sets "Action, 3 of 4". */
+@media screen and (width < 49.5em) {
   .item + .item {
     margin-top: 1.5rem;
     padding-top: 1.5rem;
@@ -917,6 +980,17 @@ li {
 
   .item-body {
     margin-top: 0.5rem;
+  }
+
+  .item-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.75rem;
+  }
+
+  .item-head .score {
+    margin-top: 0;
   }
 }
 
@@ -1074,7 +1148,7 @@ li {
 
 /* In one column the column heads may wrap and sit on the ink line, and the hop numbers move
    inside the row, each hop name hanging clear of its number. */
-@media (width < 49.5em) {
+@media screen and (width < 49.5em) {
   .stats-name {
     margin-bottom: 0.75rem;
   }
@@ -1118,5 +1192,113 @@ li {
   .stats-hops tbody th::before {
     right: auto;
     left: 0;
+  }
+}
+
+/* Print. A printed or saved report, or the stats, is set like the page, on white paper: the margin
+   grid kept (a sheet is narrower than 49.5em, so the one-column rules above are for screens only),
+   the type a size down to fit it, and what a browser leaves out of a print drawn anyway. A browser
+   prints no backgrounds unless asked, and the highlight, the score steps, the time bar and the tape
+   are backgrounds, and so is the ink button's fill, under a label the color of the paper. No item,
+   table or bar is cut across two pages, and a question never ends a page on its own. */
+@page {
+  margin: 16mm 18mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --paper: #ffffff;
+    --ink: #1b1f22;
+    --slate: #5d646a;
+    --mid: #81878c;
+    --rule: #d4d8db;
+    --iris: #f2d35b;
+    --wing: #ffffff;
+    /* 14px with the browser's default size: text at 10.5pt and the candidate's words at 15.75pt.
+       The margin, gutter and column come to 658px, about the width of an A4 page inside these
+       margins. */
+    font-size: 87.5%;
+  }
+
+  /* The page runs as blocks, each band its own grid on the same columns, rather than one grid of
+     subgrids: Chrome does not move a grid's later rows down when a box nested in an earlier one is
+     pushed to the next page, and they would print over it. */
+  .page {
+    display: block;
+    max-width: calc(var(--margin) + var(--gutter) + var(--measure));
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .page > * {
+    margin-left: calc(var(--margin) + var(--gutter));
+  }
+
+  .page > .wide,
+  .page > .span {
+    margin-left: 0;
+  }
+
+  .page > .span,
+  .span > .span {
+    grid-template-columns:
+      [margin-start] var(--margin)
+      [margin-end main-start] minmax(0, var(--measure))
+      [main-end];
+    column-gap: var(--gutter);
+  }
+
+  .highlight,
+  .button,
+  .meter-step,
+  .time-bar-part,
+  .tape-mark,
+  .tape-line,
+  .tape-line::after,
+  .tape-tick,
+  .tape-played,
+  .tape-playhead {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* On paper the highlight's band is one solid color, sized and placed to the same 18% to 92% of
+     the line as on screen: a band 74% tall placed at 69.23% starts (100% - 74%) x 69.23% = 18%
+     down. The screen's gradient has transparent ends, and Safari writes those into a PDF as solid
+     black, so every printed highlight sat between two black bars. */
+  .highlight {
+    background: linear-gradient(var(--iris), var(--iris)) 0 69.23% / 100% 74% no-repeat;
+  }
+
+  .item,
+  .stats-section,
+  .time-bar,
+  .stats-note {
+    break-inside: avoid;
+  }
+
+  .question-number,
+  .question-text,
+  .stats-name {
+    break-after: avoid;
+  }
+
+  /* On paper the report closes with its rule drawn 4rem under the last item, which is never split,
+     so the rule can never start a page on its own. The way back, a link with nowhere to go on
+     paper, is left off. */
+  .page > .report-end {
+    display: none;
+  }
+
+  .question:last-of-type .item:last-child::after {
+    content: '';
+    grid-column: margin-start / main-end;
+    margin-top: 4rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  :focus-visible {
+    outline: none;
   }
 }

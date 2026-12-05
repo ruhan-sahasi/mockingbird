@@ -163,10 +163,13 @@ function Question({ question }: { question: QuestionReport }) {
  * closing mark is inside the tie so that no line can break before it. Placed after the tie, it can
  * sit alone on the next line in Safari, which lets the tied words run up to about 6px past the
  * column. Drawn in one piece with the words before them, the tied words run past the column in
- * Safari the same way.
+ * Safari the same way. A quote that ends in f gets quote-close-f, which sets the mark off the f
+ * by the font's own kern (styles.css).
  */
 function marked(text: string): ReactNode {
-  const close = <span className="quote-close">”</span>
+  const close = (
+    <span className={text.endsWith('f') ? 'quote-close quote-close-f' : 'quote-close'}>”</span>
+  )
   const split = splitLastWords(text)
   if (split === null) {
     return (

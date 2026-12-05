@@ -120,7 +120,10 @@ export function InterviewScreen({
   return (
     <main className="page interview">
       <Masthead as="text" />
-      <h1 className="visually-hidden" tabIndex={-1}>
+      <h1
+        className={phase.name === 'failed' ? 'report-title wide' : 'visually-hidden'}
+        tabIndex={-1}
+      >
         {interviewTitle(phase)}
       </h1>
       {phase.name === 'failed' ? (
@@ -288,9 +291,9 @@ function Countdown({ seconds }: { seconds: number }) {
 }
 
 /**
- * The page's name for a phase, in the tab title and in the heading screen readers land on. A call
- * that failed after it went live is the only failure with a report; every other failure happened
- * before the interview started.
+ * The page's name for a phase, in the tab title and in the page's h1, which screen readers land on
+ * and which a failure shows as the page title. A call that failed after it went live is the only
+ * failure with a report; every other failure happened before the interview started.
  */
 function interviewTitle(phase: Phase): string {
   if (phase.name !== 'failed') return 'Interview in progress'

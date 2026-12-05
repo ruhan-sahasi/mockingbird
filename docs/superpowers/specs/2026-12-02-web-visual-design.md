@@ -58,8 +58,8 @@ anything a reader must see to understand the page. The dark iris is the light on
 solid color, not mixed into the paper, which had turned it khaki.
 
 Interactive color is ink, not a brand hue: the Start button is a charcoal slab with paper text.
-Links are ink with a 1px slate underline set 0.2em below the text; pointing at one turns the line
-ink and 2px.
+Links are ink with a 1px slate underline set 0.28em below the text, clear of the descenders (p, q
+and y reach 0.19em, g 0.2em); pointing at one turns the line ink and 2px.
 
 ## Type
 
@@ -76,6 +76,12 @@ ink and 2px.
 
 Both are self-hosted through fontsource, as before: no third-party font service.
 
+On a dark ground, the whole dark page and the label of the light page's ink button, text is drawn
+without macOS stem darkening (`-webkit-font-smoothing: antialiased`,
+`-moz-osx-font-smoothing: grayscale`): light text glows into the dark, and with the darkening the
+dark page read a weight heavier than the light one. The dark page's ink button keeps the system's
+smoothing, since its label is dark on light. Other systems ignore both properties.
+
 Scale at an 18px root (the classic 16, 18, 21, 24, 36 steps, plus 27 for the serif): 0.889rem (16px)
 for notes, hints and captions; 1rem for text, speaker names and item names; 1.167rem (21px) for the
 wordmark and messages; 1.333rem (24px) for the interviewer's questions and the live call's status
@@ -85,17 +91,20 @@ candidate's words are a size up because Newsreader's lowercase is a fifth shorte
 set a size up the two voices look like one size. Body line height 1.55 in the grotesk and 1.4 in the
 serif. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`. Lines that are read as
 one unit are balanced too, so they come out about even rather than a full line over a short one: the
-example question, the report's quotes and the stats row names. Balancing evens lengths; it does not
-look for phrases. Both quote marks hang outside the column, the opening one by a negative indent and
+example question, the report's quotes, the stats row names and what the report page says while
+there is no report. Balancing evens lengths; it does not look for phrases.
+Both quote marks hang outside the column, the opening one by a negative indent and
 the closing one in a box as wide as the mark, with a negative margin as wide, so it takes no room on
 the line: a quote never wraps just to make room for its closing mark, and a word broken to fit never
 leaves that mark alone on a line. On a full line the closing mark reaches 0.41em into the page's
-margin. The box covers the mark, so a selection dragged past the end of a quote takes the mark with
-it. Being a box has two costs: Chrome's find does not match text that runs into the closing mark,
-and an editor that keeps the styles of pasted text keeps the box, so words typed right after a
-pasted quote can stack inside it. The box sets its own color, the one it would inherit, so a quote
-copied from the dark page into such an editor keeps its closing mark light rather than taking the
-browser's black for marked text. A quote's last two words stay on one line with the closing mark
+margin, or 0.54em after an f: there the box starts 0.133em after the letter, the space Newsreader's
+own kerning sets between f and a closing quote, which a box of its own would lose, so the mark
+clears the f's hook. The box covers the mark, so a selection dragged past the end of a quote takes
+the mark with it. Being a box has two costs: Chrome's find does not match text that runs into the
+closing mark, and an editor that keeps the styles of pasted text keeps the box, so words typed right
+after a pasted quote can stack inside it. The box sets its own color, the one it would inherit, so a
+quote copied from the dark page into such an editor keeps its closing mark light rather than taking
+the browser's black for marked text. A quote's last two words stay on one line with the closing mark
 when they come to 20 characters or fewer, wherever the window is 22em (352px) or wider. The column
 there is 307px, or 290px beside a classic scroll bar, and holds the widest real pairs, which run
 about 287px at 27px ("commonwealth members"). Narrower, as on a zoomed phone, the pair wraps like
@@ -106,15 +115,20 @@ for the same reason: inside one highlight with the words before them, they run p
 Safari the same way. A word longer than the column breaks rather than running past it. "I wrote" and
 "with it" in the example's highlight are joined by no-break spaces, short enough to fit anywhere, so
 the example's band never starts or ends on one stray word, even where balancing is not supported.
+In the stats notes a figure and its unit symbol (1.5 s, 1 s, 300 ms) are joined by a no-break
+space, so a line never opens on a unit. The table cells never wrap, and the time bar caption keeps
+a plain space, since tied it breaks as "Sum of the five hop / medians" at 300 to 320px.
 
 ## Layout
 
 A margin grid. On screens 49.5em and wider a page is two columns: a 9rem margin for labels and a
 main column of at most 36rem, 2rem apart. The block is centered, so the text column sits right of
-center, with the labels hanging to its left. Narrower, it is one column and each label sits above
-its content. A media query measures in the browser's own text size, not the page's 18px, so 49.5em
-is 792px at the default size: where the margin, the gutter and a 30rem main column still fit. The
-queries use range syntax, so 792px matches exactly one layout.
+center, with the labels hanging to its left. On a screen narrower than that it is one column, at
+most the same 36rem and centered, so no line runs longer than it does beside the margin, and each
+label sits above its content; a printed page keeps both columns (see Print). A media query measures
+in the browser's own text size, not the page's 18px, so 49.5em is 792px at the default size: where
+the margin, the gutter and a 30rem main column still fit. The queries use range syntax, so 792px
+matches exactly one layout on screen; paper always takes the margin grid.
 
 ```
 Mockingbird
@@ -126,8 +140,11 @@ label        content content content
 
 Every label shares the first baseline of the content beside it (the rows are a subgrid with
 `align-items: baseline`), so a 16px label and a 24px line still sit on one line. Page padding is
-2rem at the top, 1.25rem at the sides and 5rem at the bottom. The wordmark and page titles start at
-the left edge of the margin column.
+2rem at the top, 1.25rem at the sides and 5rem at the bottom, and none in print, where the sheet's
+16mm by 18mm margins frame the page. On screens 780px tall or less, from 49.5em wide, the top
+padding is 1.25rem on every page, not only the landing, so the wordmark stays in one place (its
+baseline at 42.5px) as the landing closes up. The wordmark and page titles start at the left edge of
+the margin column.
 
 ### Landing
 
@@ -234,9 +251,10 @@ You                ##########     #####|
   with the call's audio.
 - The candidate's speech comes from the mic's VAD, which the session already runs for turn timing.
   The session passes it on as an event, backdated the way timing backdates it.
-- A visually hidden h1 says "Interview in progress". After a failure it says "Interview ended"
-  when the call went live and left a report, and "Interview not started" when it never did. The
-  tab title follows it.
+- A visually hidden h1 says "Interview in progress". After a failure the h1 is shown as the
+  page's title, 2rem 600 across both columns as on the report's dead ends: "Interview ended" when
+  the call went live and left a report, and "Interview not started" when it never did. The tab
+  title follows it.
 
 ### Waiting and failure
 
@@ -247,10 +265,11 @@ You                ##########     #####|
   page is the interview itself. While the browser is asking for the mic, "Back to the first page"
   sits under the tape, since nothing has started yet. From the moment the interviewer is being
   called, End interview and its note sit there, where they stay once the call is live.
-- A failure message is set at 1.167rem in the main column. When the call left a report, "See the
-  report" is the charcoal button and "Back to the first page" a plain link under it. The tab title
-  changes to "Interview ended, Mockingbird", or "Interview not started, Mockingbird" when no call
-  went live.
+- A failure shows the page title, then its message 2rem under it at 1.167rem in the main column,
+  as the report's dead ends do (title and message baselines at 141.9 and 209.3px at 1280 on
+  both). When the call left a report, "See the report" is the charcoal button and "Back to the
+  first page" a plain link under it. The tab title changes to "Interview ended, Mockingbird", or
+  "Interview not started, Mockingbird" when no call went live.
 
 ### Report
 
@@ -274,12 +293,13 @@ evidence
 
 - The title is 2rem 600. Each question opens with a 1px ink rule across both columns and 4rem
   above it, its number in the margin and its text at 1.333rem 600.
-- Item name (1rem 600) and score hang in the margin, on the baseline of the rationale's first
-  line. The score is "3 of 4" in words, the numeral at 1.167rem 600 ink in tabular figures and
-  "of 4" small in slate, then four upright marks as tall as the capitals of "of 4" (0.3em by
-  0.7em, 0.15em apart, the width and gap rounded to whole pixels where the browser has `round()`,
-  so all four snap alike on a 1x screen), standing on its baseline: scored marks ink, the rest
-  `--mid`.
+- Item name (1rem 600) and score hang in the margin: the name on the baseline of the rationale's
+  first line, and the score one line under it, at the rationale's line height, so where the
+  rationale wraps the score sits on its second baseline. The score is "3 of 4" in words, the
+  numeral at 1.167rem 600 ink in tabular figures and "of 4" small in slate, then four upright
+  marks as tall as the capitals of "of 4" (0.3em by 0.7em, 0.15em apart, the width and gap
+  rounded to whole pixels where the browser has `round()`, so all four snap alike on a 1x
+  screen), standing on its baseline: scored marks ink, the rest `--mid`.
   The marks are `aria-hidden`; the words carry the score.
 - Quotes are Newsreader at 1.5rem, line height 1.4, 0.75rem apart, each on the highlight, so the
   candidate's voice has the same size as on the landing page. The opening quote mark hangs by its
@@ -289,7 +309,9 @@ evidence
   element, drawn as pieces of highlight. When the last two words are tied, they are a piece of their
   own, with the closing mark after them in the tie, and the pieces meet with no seam (see Type).
 - 2rem between items. In one column a 1px `--rule` line also separates items, since the labels no
-  longer hang.
+  longer hang. There an item's name and its score share one line, the score 0.75rem after the name
+  and on its baseline, as the landing's note sets "Action, 3 of 4"; where the two do not fit, the
+  score wraps under the name.
 - Status pages (looking, grading, not found, no answers, grading failed) show one sentence. The
   waiting ones already say the page updates by itself, so they need no moving sign of life. When
   a check fails while the page waits, a hint under the sentence says "The server did not answer
@@ -353,6 +375,27 @@ Server hops  Hop                                                              Me
   the box is a region named by the table's heading and in the tab order, so a keyboard can scroll
   it. When the table fits, it is neither.
 
+### Print
+
+A report or the stats, printed or saved as a PDF, is set like the page on white paper, in the
+light colors whatever the system's scheme. The margin grid is kept, a size down: the root is 87.5%
+(text at 10.5pt, the candidate's words at 15.75pt), so the margin, gutter and column come to 658px,
+about an A4 page's width inside its 16mm by 18mm margins. The page prints as blocks, each band its
+own grid on the same columns, because Chrome does not move a subgrid's later rows down when a box
+in an earlier one moves to the next page. A browser prints no backgrounds unless asked, so the
+highlight, the score steps, the time bar and the tape ask for exact colors. On paper the
+highlight's band is one solid color placed on the same 18% to 92% of the line, since Safari writes
+the screen gradient's transparent ends into a PDF as black bars. No item, stats table, time bar or
+note is split across two pages, and a question's number and text and a table's name stay with what
+follows them. Safari is the exception: it does not break pages inside a grid, so it can still cut
+an item, now and then through a line, as it did before the page was set for paper. The report closes with its ink rule drawn 4rem under the last item,
+so it moves with that item and never starts a page alone; the way back, a link with nowhere to go
+on paper, is left off, and so are focus rings. In Chrome the gallery report prints on 2 pages on
+A4 and on Letter, a six-question report on 5 (A4) or 6 (Letter), and the stats on 1. The landing
+and the interview are not set for paper, but a button prints as it looks: the ink button asks for
+exact colors too, since without its fill its label, the color of the paper, would print white on
+white.
+
 ## Components
 
 - **Wordmark:** "Mockingbird" in the grotesk at 600, 1.167rem, normal tracking. On the landing
@@ -360,12 +403,17 @@ Server hops  Hop                                                              Me
 - **Favicon:** the interview page's tape in miniature: the interviewer's block above a line, the
   candidate's below it, in ink, with no tile and no yellow. Every edge is on an even unit, so it
   stays sharp at 16px, and it switches to the light ink on a dark tab bar.
+- **Home-screen icon:** the same tape at 4.5px a unit on a 180px square of the light paper
+  (`apple-touch-icon.png`), since a home-screen icon must be opaque. Every edge is on a multiple of
+  3px (centered across, 1.5px above center), so it stays sharp at 180px and at the 120px a 2x phone
+  shows. iOS rounds its corners; nothing is drawn around the mark.
 - **Button:** charcoal slab, paper text, 600, line height 1.25, a 2px corner, padding 0.85rem by
-  1.5rem. Pointing at it underlines its label (1px, 0.2em below), the way links answer; the fill
-  does not change and nothing fades. Active presses 1px. Disabled is transparent with a 2px slate
-  ring, slate text and a not-allowed cursor, so it still reads as the page's button. The quiet
-  button (End interview) is transparent with a 2px ink ring. Every ring is drawn inside, so a
-  button keeps its size when it changes state.
+  1.5rem. Pointing at it underlines its label (1px, 0.28em below), the way links answer; the fill
+  does not change and nothing fades. Active presses 1px. On a touch screen a press shows the
+  pointing state; the browser's tap box is off. Disabled is transparent with a 2px slate ring, slate
+  text and a not-allowed cursor, so it still reads as the page's button. The quiet button (End
+  interview) is transparent with a 2px ink ring. Every ring is drawn inside, so a button keeps its
+  size when it changes state.
 - **Checkbox:** the native input with `appearance: none`, 1.111rem, a 2px inside ink ring, a 2px
   corner and the wing face; checked is an ink square with a paper tick drawn with `::before`. It
   sits centered on the first line of the consent text. The global focus ring lands on the input
@@ -384,6 +432,8 @@ Server hops  Hop                                                              Me
 Nothing animates. The tape grows and the playhead moves because the call goes on, every 250ms;
 that is data, not decoration, so it stays with `prefers-reduced-motion: reduce`. A button moves
 down 1px while pressed. Nothing fades, slides, sweeps, breathes or pulses, on load or after.
+Touch browsers draw no tap box of their own (`-webkit-tap-highlight-color: transparent`): it was a
+second color, and it faded. A tap shows the states pointing does.
 
 ## Accessibility
 
@@ -412,11 +462,12 @@ down 1px while pressed. Nothing fades, slides, sweeps, breathes or pulses, on lo
 
 ## Copy
 
-Unchanged except the example exchange and its note, the tab titles, the visually hidden interview
-heading ("Interview in progress", "Interview ended", "Interview not started"), the lane names
-"Interviewer" and "You", the mic sentences ("The mic has not heard you yet." and "The mic has heard
-you."), the countdown's "left", the time bar caption, and "Back to the first page" while the browser
-asks for the mic, on the report dead ends and at the end of a graded report. New copy has no em or
+Unchanged except the example exchange and its note, the tab titles, the interview heading
+("Interview in progress", visually hidden, and "Interview ended" or "Interview not started", shown
+as the page title after a failure), the lane names "Interviewer" and "You", the mic sentences
+("The mic has not heard you yet." and "The mic has heard you."), the countdown's "left", the time
+bar caption, and "Back to the first page" while the browser asks for the mic, on the report dead
+ends and at the end of a graded report. New copy has no em or
 en dashes and no apostrophes. The apostrophes in the existing copy are set as ’, and so are the
 straight marks in what the server sends (the questions, the grader's reasons and the quotes). A pair
 of single quotes becomes ‘ ’ (the grader quotes a phrase in single marks, as the rubric it reads

@@ -72,11 +72,14 @@ describe('StatsView', () => {
   })
 
   it('shows how many replies were traced and the cut-in rate', () => {
-    const { text } = render(STATS)
+    const { html, text } = render(STATS)
     expect(text).toContain('4 interviewer replies traced in the last 7 days.')
     expect(text).toContain('Cut-in rate: 25%')
     expect(text).toContain('within 1.5 s of hearing it start')
     expect(text).toContain('they catch only about the first 1 s')
+    // A no-break space keeps each figure on one line with its unit.
+    expect(html).toContain('within 1.5\u00a0s of hearing it start')
+    expect(html).toContain('the first 1\u00a0s.')
   })
 
   it('shows n/a for a number with nothing measured, never 0 ms', () => {
@@ -93,11 +96,12 @@ describe('StatsView', () => {
   })
 
   it('says in one sentence to consider ducking when interrupt to silence p95 > 300 ms', () => {
-    const { text } = render({ ...STATS, consider_ducking: true })
+    const { html, text } = render({ ...STATS, consider_ducking: true })
     expect(text).toContain(
       'Interrupt to silence p95 is above 300 ms, so consider ducking the interviewer audio in ' +
         'the browser as soon as the candidate starts talking.',
     )
+    expect(html).toContain('above 300\u00a0ms')
   })
 
   it('says nothing about ducking when it is not needed', () => {

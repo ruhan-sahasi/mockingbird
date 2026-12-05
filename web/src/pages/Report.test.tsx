@@ -62,7 +62,8 @@ describe('ReportView', () => {
     expect(render(graded(SCORED)).html).toContain(
       '<li class="quote"><span class="quote-open">“</span><mark>' +
         '<span class="highlight">I wrote the cutover </span><span class="tie">' +
-        '<span class="highlight">plan myself</span><span class="quote-close">”</span>' +
+        '<span class="highlight">plan myself</span>' +
+        '<span class="quote-close quote-close-f">”</span>' +
         '</span></mark></li>',
     )
   })
