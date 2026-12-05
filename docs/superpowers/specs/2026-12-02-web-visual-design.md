@@ -76,6 +76,12 @@ and y reach 0.19em, g 0.2em); pointing at one turns the line ink and 2px.
 
 Both are self-hosted through fontsource, as before: no third-party font service.
 
+On a dark ground, the whole dark page and the label of the light page's ink button, text is drawn
+without macOS stem darkening (`-webkit-font-smoothing: antialiased`,
+`-moz-osx-font-smoothing: grayscale`): light text glows into the dark, and with the darkening the
+dark page read a weight heavier than the light one. The dark page's ink button keeps the system's
+smoothing, since its label is dark on light. Other systems ignore both properties.
+
 Scale at an 18px root (the classic 16, 18, 21, 24, 36 steps, plus 27 for the serif): 0.889rem (16px)
 for notes, hints and captions; 1rem for text, speaker names and item names; 1.167rem (21px) for the
 wordmark and messages; 1.333rem (24px) for the interviewer's questions and the live call's status

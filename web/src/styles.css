@@ -140,6 +140,17 @@ body {
   color: var(--ink);
 }
 
+/* Light text on a dark ground looks a weight heavier than the same text dark on light: it glows
+   into the dark around it, and macOS thickens every stem on top of that. So text that is light on
+   dark is drawn without the thickening. Only macOS browsers read these; elsewhere nothing
+   changes. */
+@media (prefers-color-scheme: dark) {
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
 /* Links are ink, underlined in slate below the descenders of p, q, y and g; pointing at one
    darkens and thickens the line. */
 a {
@@ -324,6 +335,22 @@ li {
   background: transparent;
   color: var(--ink);
   box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* The ink slab turns its label the other way round from the page: light on dark in the light
+   theme, dark on light in the dark one. */
+@media (prefers-color-scheme: light) {
+  .button:not(:disabled, .button-quiet) {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .button:not(:disabled, .button-quiet) {
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+  }
 }
 
 /* Where the system sets the colors, the fill and the inset outlines are gone, so every button
