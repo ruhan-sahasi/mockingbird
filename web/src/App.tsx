@@ -37,9 +37,7 @@ export default function App() {
   const route = parseRoute(useSyncExternalStore(subscribe, currentHash))
   const [started, setStarted] = useState(false)
   const [limit, setLimit] = useState<LimitReason | null>(null)
-  const [phone] = useState(() =>
-    isPhone(navigator.userAgent, navigator.maxTouchPoints, window.innerWidth),
-  )
+  const [phone] = useState(() => isPhone(window))
 
   // Leaving the interview page uses up the Start that opened it.
   const lastPage = useRef(route.page)

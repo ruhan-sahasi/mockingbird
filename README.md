@@ -310,7 +310,7 @@ terraform -chdir=infra validate
 ```
 
 Counts from a run on this branch on 2026-12-03: `uv run pytest -q` printed
-`807 passed, 66 skipped`, and `npm test` printed `405 passed (405)` across 25 test files. The
+`807 passed, 66 skipped`, and `npm test` printed `408 passed (408)` across 25 test files. The
 66 skipped tests are the PostgresStore tests in `server/tests/test_store.py`, which run only when
 `TEST_DATABASE_URL` points at a Postgres database (a direct connection, for example
 `postgresql://postgres:postgres@localhost:5432/postgres`).
